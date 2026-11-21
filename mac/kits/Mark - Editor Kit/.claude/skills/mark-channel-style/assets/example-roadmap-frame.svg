@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<style>@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&amp;display=swap');
+text{font-family:'IBM Plex Mono',monospace}</style>
+<defs><radialGradient id="stage" cx="50%" cy="44%" r="75%"><stop offset="0" stop-color="#FAF8F2"/><stop offset="1" stop-color="#EAE4D7"/></radialGradient>
+<filter id="blur" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<rect width="1920" height="1080" fill="url(#stage)"/>
+<circle cx="160" cy="137" r="5.5" fill="#B3261E"/><text x="180" y="150" font-size="38" font-weight="500" fill="#B3261E" letter-spacing="2">STRATEGY 04</text>
+<text x="146" y="236" font-size="62" font-weight="600" fill="#0E2425" letter-spacing="-1">Tax credits</text>
+<rect x="150" y="330" width="340" height="168" rx="22" fill="#FBFAF6" stroke="#DDD5C6" stroke-width="2"/>
+<text x="176" y="382" font-size="30" font-weight="700" fill="#2D6A5B">01</text>
+<text x="176" y="434" font-size="28" font-weight="500" fill="#0E2425">Entity design</text>
+<rect x="514" y="330" width="340" height="168" rx="22" fill="#FBFAF6" stroke="#DDD5C6" stroke-width="2"/>
+<text x="540" y="382" font-size="30" font-weight="700" fill="#2D6A5B">02</text>
+<text x="540" y="434" font-size="28" font-weight="500" fill="#0E2425">Flow of funds</text>
+<rect x="878" y="330" width="340" height="168" rx="22" fill="#FBFAF6" stroke="#DDD5C6" stroke-width="2"/>
+<text x="904" y="382" font-size="30" font-weight="700" fill="#2D6A5B">03</text>
+<text x="904" y="434" font-size="28" font-weight="500" fill="#0E2425">Tax elections</text>
+<rect x="150" y="522" width="340" height="168" rx="22" fill="#E0A458" stroke="#DDD5C6" stroke-width="2"/>
+<text x="176" y="574" font-size="30" font-weight="700" fill="#2D6A5B">04</text>
+<text x="176" y="626" font-size="28" font-weight="500" fill="#0E2425">Tax credits</text>
+<rect x="514" y="522" width="340" height="168" rx="22" fill="#FBFAF6" stroke="#DDD5C6" stroke-width="2"/>
+<text x="540" y="574" font-size="30" font-weight="700" fill="#2D6A5B">05</text>
+<text x="540" y="626" font-size="28" font-weight="500" fill="#0E2425" filter="url(#blur)">Asset purchases</text>
+<rect x="878" y="522" width="340" height="168" rx="22" fill="#FBFAF6" stroke="#DDD5C6" stroke-width="2"/>
+<text x="904" y="574" font-size="30" font-weight="700" fill="#2D6A5B">06</text>
+<text x="904" y="626" font-size="28" font-weight="500" fill="#0E2425" filter="url(#blur)">Capital gains</text>
+<text x="904" y="662" font-size="28" font-weight="500" fill="#0E2425" filter="url(#blur)">planning</text>
+<rect x="150" y="714" width="340" height="168" rx="22" fill="#FBFAF6" stroke="#DDD5C6" stroke-width="2"/>
+<text x="176" y="766" font-size="30" font-weight="700" fill="#2D6A5B">07</text>
+<text x="176" y="818" font-size="28" font-weight="500" fill="#0E2425" filter="url(#blur)">Trusts &amp; estate</text>
+<text x="176" y="854" font-size="28" font-weight="500" fill="#0E2425" filter="url(#blur)">planning</text>
+<rect x="514" y="714" width="340" height="168" rx="22" fill="#FBFAF6" stroke="#DDD5C6" stroke-width="2"/>
+<text x="540" y="766" font-size="30" font-weight="700" fill="#2D6A5B">08</text>
+<text x="540" y="818" font-size="28" font-weight="500" fill="#0E2425" filter="url(#blur)">Business objective</text>
+<text x="540" y="854" font-size="28" font-weight="500" fill="#0E2425" filter="url(#blur)">planning</text>
+<rect x="878" y="714" width="340" height="168" rx="22" fill="#FBFAF6" stroke="#DDD5C6" stroke-width="2"/>
+<text x="904" y="766" font-size="30" font-weight="700" fill="#2D6A5B">09</text>
+<text x="904" y="818" font-size="28" font-weight="500" fill="#0E2425" filter="url(#blur)">Everyday</text>
+<text x="904" y="854" font-size="28" font-weight="500" fill="#0E2425" filter="url(#blur)">write-offs</text>
+<path d="M105 612 C 95 511, 280 476, 440 494 S 565 566, 535 656 S 480 731, 290 738 S 120 716, 92 576" fill="none" stroke="#B3261E" stroke-width="7" stroke-linecap="round" opacity="0.92"/>
+<text x="150" y="1040" font-size="22" fill="#5A3E2B">Frame B (end state): ways 01-03 sharp (covered), 04 unblurs + amber + red-pen circle, 05-09 names blurred</text>
+</svg>

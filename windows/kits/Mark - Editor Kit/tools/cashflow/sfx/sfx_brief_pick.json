@@ -1,0 +1,65 @@
+{
+ "cap_a.wav": {
+  "src": "D:/Botanica v4 520+ SFX, Presets, and a Smart Extension to Create Faster/Botanica v4 520+ SFX, Presets, and a Smart Extension to Create Faster/Botanica V4/Botanica V4/Button \ud83d\udd18/Magnetic, Button (8).wav",
+  "ss": null,
+  "dur": 0.221,
+  "lufs": -31.1,
+  "peak": 0.04
+ },
+ "cap_b.wav": {
+  "src": "D:/Botanica v4 520+ SFX, Presets, and a Smart Extension to Create Faster/Botanica v4 520+ SFX, Presets, and a Smart Extension to Create Faster/Botanica V4/Botanica V4/Button \ud83d\udd18/Mechanical, Click (5).wav",
+  "ss": null,
+  "dur": 0.383,
+  "lufs": -30.7,
+  "peak": 0.15
+ },
+ "page_b.wav": {
+  "src": "D:/Botanica v4 520+ SFX, Presets, and a Smart Extension to Create Faster/Botanica v4 520+ SFX, Presets, and a Smart Extension to Create Faster/Botanica V4/Botanica V4/Foley \ud83d\udc63/Paper Flip (1).wav",
+  "ss": null,
+  "dur": 1.833,
+  "lufs": -21.1,
+  "peak": 1.32
+ },
+ "page_c.wav": {
+  "src": "D:/Botanica v4 520+ SFX, Presets, and a Smart Extension to Create Faster/Botanica v4 520+ SFX, Presets, and a Smart Extension to Create Faster/Botanica V4/Botanica V4/Foley \ud83d\udc63/Paper Flip (2).wav",
+  "ss": null,
+  "dur": 0.7,
+  "lufs": -23.4,
+  "peak": 0.26
+ },
+ "page_a.wav": {
+  "src": "F:/1000 sfx by WoneX/1000 sfx by Unknown Helper/Turning Page - Sound Effect [HD](MP3_128K).mp3",
+  "ss": 0.95,
+  "dur": 0.85,
+  "lufs": -15.3,
+  "peak": 0.48
+ },
+ "marker_1.wav": {
+  "src": "F:/1000 sfx by WoneX/1000 sfx by Unknown Helper/Drawing  - Sound Effect [HD](MP3_128K).mp3",
+  "ss": 0.56,
+  "dur": 0.5,
+  "lufs": -23.6,
+  "peak": 0.37
+ },
+ "marker_2.wav": {
+  "src": "F:/1000 sfx by WoneX/1000 sfx by Unknown Helper/Drawing  - Sound Effect [HD](MP3_128K).mp3",
+  "ss": 1.66,
+  "dur": 0.52,
+  "lufs": -21.8,
+  "peak": 0.37
+ },
+ "marker_3.wav": {
+  "src": "F:/1000 sfx by WoneX/1000 sfx by Unknown Helper/Drawing  - Sound Effect [HD](MP3_128K).mp3",
+  "ss": 2.76,
+  "dur": 0.48,
+  "lufs": -17.9,
+  "peak": 0.26
+ },
+ "marker_4.wav": {
+  "src": "F:/1000 sfx by WoneX/1000 sfx by Unknown Helper/Drawing  - Sound Effect [HD](MP3_128K).mp3",
+  "ss": 3.86,
+  "dur": 0.5,
+  "lufs": -18.4,
+  "peak": 0.32
+ }
+}

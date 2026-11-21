@@ -1,0 +1,47 @@
+# Bad takes / false starts / doubled words for the Cashflow A-roll (word ids from data/transcript_ids.txt)
+# reverted (whisper hallucinated a doubled word / bad boundary): 85-87        # "before you change," -> "Talk to a CPA before you make any major changes"
+107-112      # "companies run into cash crisis, that" -> "five reasons that companies go into cash crisis mode"
+119-125      # "For all the factors in this business," (retake: "for all the factors in this video")
+245-263      # 1st take "the number of days ... a dollar of profit." -> keep "The number of days ... cash in your bank account"
+409-424      # 1st take "which is just an insanely long time to be able to turn your profit into cashflow,"
+# reverted (whisper hallucinated a doubled word / bad boundary): 790          # "the the example"
+# reverted (whisper hallucinated a doubled word / bad boundary): 958-959      # "And this This is the actual target" -> "This is the actual target"
+# reverted (whisper hallucinated a doubled word / bad boundary): 1257         # "not not expecting"
+1298-1307    # 1st take "And about 70% of that was in one quarter." (retake: "70% of the year was in one quarter")
+# replaced by cut a 774.62 781.05: 1436-1440    # "and that one, that one," -> "didn't go well, that one weekend or that one month"
+# reverted (whisper hallucinated a doubled word / bad boundary): 1556         # "what I I want"
+1624-1818    # wrong-math take of the cashflow dip ("$5 million ... scratch that last part. I think I did some math wrong.")
+# reverted (whisper hallucinated a doubled word / bad boundary): 2209         # "outside outside"
+2305-2382    # 1st CapEx take at the end of clip 1 (re-done at the start of clip 2)
+2459-2486    # dumpster-rental false starts -> "As an example, I once built a financial forecast for a company going into..."
+# reverted (whisper hallucinated a doubled word / bad boundary): 2493         # "forecast forecast"
+# reverted (whisper hallucinated a doubled word / bad boundary): 2592         # "going to to have"
+2631-2649    # 1st take "So this is really something ... requires equipment." + "Mango, come on."
+3065-3074    # "So operating leverage is the percentage of your total costs." (redefined right after)
+# reverted (whisper hallucinated a doubled word / bad boundary): 3427         # "that's the a more realistic number"
+# reverted (whisper hallucinated a doubled word / bad boundary): 3531         # "you're you're paying"
+
+# --- source-time fixes from QA (qa_diff.txt) + forced alignment (py/align_probe.py) ---
+cut a 144.00 145.15     # tail of "...in this business," leaking before "for all the factors in this video"
+cut a 185.60 188.80     # untranscribed 1st take "These are all the things that make your P&L,"
+cut a 750.80 752.38     # "pick pick" -> "and pick lobsters"
+cut a 753.70 755.70     # "um" after "out of the ocean"
+cut a 979.70 981.33     # "um" before "So let's talk about how to calculate this cashflow dip"
+cut a 1173.10 1174.19   # "once you, uh," -> "And then once you optimize"
+cut b 90.36 91.02       # "But but what we actually saw"
+cut a 414.70 415.04     # "you have, uh, terms"
+# reverted (only one "and then" in the audio): cut a 856.97 857.28     # "and then, and you're going to" -> "and then you're going to"
+cut a 1159.76 1160.63   # "use some, some temporary" -> "use some temporary"
+cut a 1161.40 1161.70   # "temporary, uh, labor"
+cut b 277.255 277.42    # "And if, if the market"
+ext a 545.40 546.05     # "position." was clipped (next word mis-timed over it)
+
+# --- v2 (2026-10-16): replacements checked by windowed re-transcription + energy ---
+cut a 108.92 111.40     # "before you change, before" -> "Talk to a CPA | before you make" (CPA was clipped)
+ext a 579.90 580.05     # "10 percent." tail was clipped
+cut a 774.62 781.05     # "and that one, uh, that one," -> "didn't go well, | that one weekend"
+# reverted (clipped "seasons"; silence removal handles it): cut a 1142.38 1143.26   # "off seasons outside, | outside of the typical" (seasons was clipped)
+cut a 192.20 193.90     # repeated "says it should." (not in the transcript)
+cut b 359.06 360.20     # "You have a high," restart -> "durable revenue, | you have a high risk"
+cut b 487.40 488.40     # "and divide" restart -> "EBITDA | and divide it by your debt service"
+cut a 344.98 346.55     # "like a simple time," restart -> "like a simple timeline" (found by the large-v3 body pass)

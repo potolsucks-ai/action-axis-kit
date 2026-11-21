@@ -1,0 +1,91 @@
+[
+ {
+  "id": "HOOK_01_OPEN",
+  "type": "host",
+  "t0": 0.0,
+  "t1": 2.44,
+  "caps": [
+   [
+    "Your business today is at one of eight levels,",
+    [
+     0.04,
+     0.22,
+     0.58,
+     1.12,
+     1.24,
+     1.46,
+     1.58,
+     1.76,
+     1.921
+    ]
+   ]
+  ],
+  "dur": 2.44
+ },
+ {
+  "id": "HOOK_02_LADDER",
+  "type": "ladder",
+  "t0": 2.44,
+  "tLevel": 2.641,
+  "tDecides": 3.561,
+  "tAtAll": 4.301,
+  "tMillions": 5.782,
+  "t1": 6.6,
+  "dur": 4.16
+ },
+ {
+  "id": "HOOK_03_NAMETAG",
+  "type": "nametag",
+  "t0": 6.6,
+  "tName": 7.287,
+  "tCPA": 8.167,
+  "tDeals": 9.507,
+  "tMA": 10.407,
+  "tBuyers": 11.107,
+  "tSellers": 11.648,
+  "t1": 12.16,
+  "dur": 5.56
+ },
+ {
+  "id": "HOOK_04_ROADMAP",
+  "type": "roadmap",
+  "t0": 12.16,
+  "tEight": 13.569,
+  "tLook": 16.51,
+  "tWorth": 18.23,
+  "tNumbers": 19.071,
+  "tBlocker": 20.212,
+  "tNext": 22.613,
+  "t1": 23.28,
+  "dur": 11.12
+ },
+ {
+  "id": "HOOK_05_DISCLAIMER",
+  "type": "host",
+  "t0": 23.28,
+  "tEdu": 24.395,
+  "tAdv": 25.956,
+  "tClient": 28.097,
+  "tPro": 29.558,
+  "tBuy": 31.54,
+  "t1": 32.96,
+  "dur": 9.68
+ },
+ {
+  "id": "HOOK_06_CTA",
+  "type": "host",
+  "t0": 32.96,
+  "tWork": 33.302,
+  "tBelow": 34.502,
+  "t1": 35.12,
+  "dur": 2.16
+ },
+ {
+  "id": "HOOK_07_JUMP",
+  "type": "roadmap",
+  "t0": 35.12,
+  "tJump": 35.886,
+  "t1": 37.24,
+  "dur": 2.12
+ }
+]

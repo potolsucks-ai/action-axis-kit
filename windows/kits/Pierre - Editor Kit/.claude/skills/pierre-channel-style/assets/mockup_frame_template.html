@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierre Scene Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Pierre tokens - see references/01_palette.md and 02_typography.md */
+:root{
+  --stage:#E8E8E8; --glow:#F6F6F6; --accent:#550411; --accent-stroke:#8A0A22;
+  --ink:#141414; --pill:#2D2D2D; --kicker:#262626; --sec:#555555; --muted:#9B9B9B;
+  --rule:#C4C4C4; --card:#FFFFFF;
+  --hook-stage:#ECE9E4; --paper:#F6F4F1; --hook-accent:#5B0B18;
+  --shadow:0 10px 50px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1b1b1b;color:#eee;font-family:Inter,Arial,sans-serif;padding:24px 16px}
+.wrap{max-width:1200px;margin:0 auto}
+.viewport{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:6px}
+/* the real 1920x1080 artboard, scaled to fit by the script below */
+.frame{width:1920px;height:1080px;position:absolute;left:0;top:0;transform-origin:0 0;
+  background:radial-gradient(ellipse at 50% 45%,var(--glow) 0%,var(--stage) 60%);color:var(--ink);font-family:Inter,Arial,sans-serif}
+.abs{position:absolute}
+.title{left:120px;top:150px;font-size:84px;font-weight:700;letter-spacing:-2px;line-height:1.05}
+.kicker{left:120px;top:110px;font-size:28px;font-weight:600;color:var(--kicker);letter-spacing:.5px}
+.pill{background:var(--pill);color:#fff;border-radius:999px;font-weight:600;font-size:38px;padding:0 40px;height:70px;
+  display:flex;align-items:center}
+.pill.active{background:var(--accent)}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow)}
+.host{right:120px;top:190px;width:480px;height:700px;border-radius:28px;background:#2a2a2a;color:#888;
+  display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:600;box-shadow:var(--shadow)}
+.marker{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-size:24px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+.notes{margin-top:20px;background:#111;border:1px solid #333;border-radius:6px;padding:18px;
+  font-family:Consolas,monospace;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-x:auto}
+h1{font-size:18px;font-weight:600;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>S00_SceneName - TC 00:00:00:00 - 00:00:00:00</h1>
+
+  <div class="viewport" id="vp">
+    <div class="frame" id="frame">
+      <!-- EDIT BELOW: replace with the scene layout. Keep sizes in real 1920x1080 pixels. -->
+      <div class="abs kicker">STEP 2</div>
+      <div class="abs title">Clear ownership</div>
+
+      <div class="abs pill" style="left:120px;top:420px">Founder</div>
+      <div class="abs pill active" style="left:120px;top:520px">Head of media</div>
+      <div class="abs pill" style="left:120px;top:620px">Content team</div>
+
+      <div class="abs card" style="left:640px;top:400px;width:620px;height:320px;padding:40px">
+        <div style="font-size:30px;color:var(--sec);font-weight:500">Owner</div>
+        <div style="font-size:64px;font-weight:700;letter-spacing:-1.5px;margin-top:8px">1 person per task</div>
+      </div>
+
+      <div class="abs marker" style="left:70px;top:433px">1</div>
+      <div class="abs marker" style="left:70px;top:533px">2</div>
+      <div class="abs marker" style="left:590px;top:380px">3</div>
+
+      <div class="abs host">HOST</div>
+      <!-- EDIT ABOVE -->
+    </div>
+  </div>
+
+  <div class="notes">SCENE   S00_SceneName            TC  00:00:00:00 - 00:00:00:00 (25 fps)
+SPOKEN  "[exact words he says]"
+IDEA    [one line: what the graphic explains]
+WHY     [one line: why it communicates]
+LAYOUT  [composition + host layout from 05_layouts_host.md]
+
+AFTER EFFECTS NOTES
+Comp     S00_SceneName, 1920x1080, 25 fps, duration = shot length; CTRL_ null (Accent #550411, Ink, Card, Pill, Stage)
+Layers   [bottom to top: stage > CARD_ > TXT_ > FX_ > HOST_ (top)]
+Keys     t = "[word]": [layer] [move] ([duration])
+Ease     temporal ease 0 speed, influence 70 (position 80, opacity 60); motion blur on
+Exit     straight cut on the A-roll cut
+SFX      [category + frame + level, see 07_sound_design.md]
+Check    nothing over the face; one active item at a time; host centred</div>
+</div>
+<script>
+// scale the 1920x1080 artboard to the viewport width
+function fit(){var vp=document.getElementById('vp'),f=document.getElementById('frame');
+  f.style.transform='scale('+(vp.clientWidth/1920)+')';}
+window.addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

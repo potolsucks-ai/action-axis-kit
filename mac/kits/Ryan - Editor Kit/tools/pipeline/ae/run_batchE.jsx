@@ -1,0 +1,1 @@
+var P2=["BODY_09_QUESTION","BODY_11_AI","BODY_14_OUTRO","BODY_15_FUNNEL","BODY_17_CTA"]; var P2TAG="E"; var P2DIR="premE"; var __e = $.evalFile(new File("F:/Adobe PR X Claude/template/_pipeline/ae/run_premium2.jsx")); UI.CUES = []; __e + " ## " + $.evalFile(new File("F:/Adobe PR X Claude/template/_pipeline/ae/run_premium1.jsx"));

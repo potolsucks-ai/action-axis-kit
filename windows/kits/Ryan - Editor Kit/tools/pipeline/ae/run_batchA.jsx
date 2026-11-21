@@ -1,0 +1,1 @@
+var P2=["BODY_07_PLAN_BULLETS"]; var P2TAG="A7"; var P2DIR="premA7"; $.evalFile(new File("F:/Adobe PR X Claude/template/_pipeline/ae/run_premium2.jsx"));

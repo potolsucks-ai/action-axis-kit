@@ -1,0 +1,2185 @@
+{
+ "cues": [
+  {
+   "name": "01_Hook_Title",
+   "type": "caption",
+   "start": 0.0,
+   "dur": 2.36,
+   "text": "This is 7 years of brutal trading advice",
+   "size": 64,
+   "hi": [
+    3,
+    4
+   ],
+   "times": [
+    0.063,
+    0.763,
+    0.763,
+    0.763,
+    1.173,
+    1.173,
+    1.483,
+    1.763
+   ],
+   "track": 3
+  },
+  {
+   "name": "02_Hook_WeekPnL",
+   "type": "weekbars",
+   "start": 4.08,
+   "dur": 3.08,
+   "kicker": "My week, day trading",
+   "ky": 170,
+   "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri"
+   ],
+   "values": [
+    1800,
+    2600,
+    1200,
+    2900,
+    1500
+   ],
+   "total": 10000,
+   "totalY": 300,
+   "tStart": 0.76,
+   "track": 2
+  },
+  {
+   "name": "03_Hook_Students",
+   "type": "avatars",
+   "start": 7.16,
+   "dur": 4.36,
+   "title": "Dozens of traders I coach",
+   "ty": 250,
+   "tag": "+$10K / mo",
+   "tStart": 0.0,
+   "tTags": 1.873,
+   "titleTimes": [
+    0.003,
+    0.583,
+    0.583,
+    0.983,
+    1.143
+   ],
+   "track": 2
+  },
+  {
+   "name": "04_Hook_98pct",
+   "type": "dots",
+   "start": 11.52,
+   "dur": 4.04,
+   "label": "never make it",
+   "tNum": 1.277,
+   "tGrid": 0.0,
+   "tTwo": 3.287,
+   "tLabel": 3.287,
+   "track": 2
+  },
+  {
+   "name": "05_Hook_Roadmap",
+   "type": "roadmap",
+   "start": 19.12,
+   "dur": 9.12,
+   "title": "9 lessons",
+   "titleTimes": [
+    0.92,
+    1.157
+   ],
+   "tNodes": 0.0,
+   "chips": [
+    {
+     "text": "Picking a strategy",
+     "t": 1.617
+    },
+    {
+     "text": "How much to risk",
+     "t": 2.877
+    },
+    {
+     "text": "The first 2 years",
+     "t": 5.817
+    }
+   ],
+   "track": 2
+  },
+  {
+   "name": "06_L1_Card",
+   "type": "chapter",
+   "start": 28.96,
+   "dur": 3.56,
+   "n": 1,
+   "title": "Every strategy works",
+   "size": 84,
+   "times": [
+    1.183,
+    2.273,
+    2.713
+   ],
+   "track": 2
+  },
+  {
+   "name": "07_L1_StrategyHopping",
+   "type": "hop",
+   "start": 37.44,
+   "dur": 16.64,
+   "kicker": "One trader, one year",
+   "ky": 170,
+   "title": "A new strategy every few days",
+   "ty": 260,
+   "titleTimes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "label": "strategies in 12 months",
+   "n": 40,
+   "stepF": 2.75,
+   "tStart": 0.3,
+   "track": 2,
+   "pdur": 7.52
+  },
+  {
+   "name": "08_L1_Sub_NoConsistency",
+   "type": "caption",
+   "start": 50.04,
+   "dur": 7.04,
+   "text": "There is no way that you can be consistent",
+   "size": 60,
+   "hi": [],
+   "times": [
+    4.23,
+    4.66,
+    4.66,
+    4.98,
+    5.34,
+    5.72,
+    5.72,
+    6.05,
+    6.05
+   ],
+   "track": 3
+  },
+  {
+   "name": "09_L1_Golf_40Swings",
+   "type": "fan",
+   "start": 60.08,
+   "dur": 13.28,
+   "kicker": "Learning golf, 40 ways",
+   "ky": 150,
+   "n": 40,
+   "label": "different ways to swing",
+   "tStart": 0.3,
+   "track": 2,
+   "stepF": 5.24
+  },
+  {
+   "name": "10_L1_Indicators_Chart",
+   "type": "indicators",
+   "start": 73.36,
+   "dur": 19.88,
+   "kicker": "Everything people chase",
+   "ky": 150,
+   "marks": {
+    "ict": 6.717,
+    "bb": 7.937,
+    "rsi": 9.087,
+    "sr": 11.257,
+    "sd": 11.617
+   },
+   "revealF": 165,
+   "track": 2,
+   "pdur": 14.4
+  },
+  {
+   "name": "11_L1_Sub_AllWork",
+   "type": "caption",
+   "start": 93.24,
+   "dur": 7.08,
+   "text": "Every single strategy works",
+   "size": 60,
+   "hi": [
+    5
+   ],
+   "times": [
+    4.89,
+    5.24,
+    5.58,
+    6.1
+   ],
+   "track": 3
+  },
+  {
+   "name": "12_L1_Bubble_ICT",
+   "type": "bubble",
+   "start": 100.32,
+   "dur": 4.92,
+   "who": "Online",
+   "text": "If you don't trade ICT,\nyou're going to fail.",
+   "times": [
+    1.53,
+    1.74,
+    1.74,
+    1.92,
+    2.22,
+    3.76,
+    3.76,
+    4.05,
+    4.05
+   ],
+   "track": 3
+  },
+  {
+   "name": "13_L1_Curve_StickWithIt",
+   "type": "curve",
+   "start": 106.08,
+   "dur": 6.92,
+   "kicker": "What actually matters",
+   "ky": 150,
+   "xLabel": "time with ONE strategy",
+   "yLabel": "results",
+   "label": "consistency",
+   "tDraw": 0.3,
+   "drawF": 160,
+   "track": 2
+  },
+  {
+   "name": "14_L1_Cycle_Switching",
+   "type": "cycle",
+   "start": 113.0,
+   "dur": 10.4,
+   "kicker": "The switching loop",
+   "ky": 130,
+   "center": "repeat",
+   "nodes": [
+    {
+     "text": "Try a strategy",
+     "t": 5.33
+    },
+    {
+     "text": "It doesn't work",
+     "t": 6.98
+    },
+    {
+     "text": "Switch",
+     "t": 9.59
+    }
+   ],
+   "track": 2
+  },
+  {
+   "name": "15_L1_Sub_DontJump",
+   "type": "caption",
+   "start": 123.4,
+   "dur": 11.48,
+   "text": "Don't jump to the next system",
+   "size": 60,
+   "hi": [],
+   "times": [
+    9.41,
+    9.62,
+    10.23,
+    10.23,
+    10.23,
+    10.61
+   ],
+   "track": 3
+  },
+  {
+   "name": "16_L1_Timeline_OneYear",
+   "type": "timeline",
+   "start": 141.64,
+   "dur": 11.88,
+   "title": "One system. Every day. One year.",
+   "titleTimes": [
+    2.26,
+    2.64,
+    3.22,
+    3.85,
+    4.69,
+    4.69
+   ],
+   "labelA": "Switching every few months",
+   "tA": 8.83,
+   "labelB": "One system, every day",
+   "tB": 3.22,
+   "track": 2
+  },
+  {
+   "name": "17_L2_Card",
+   "type": "chapter",
+   "start": 424.16,
+   "dur": 3.96,
+   "n": 2,
+   "title": "There's no such thing as\n\"trying\" trading",
+   "size": 84,
+   "times": [
+    0.94,
+    1.26,
+    1.58,
+    1.93,
+    2.45,
+    2.45,
+    3.17
+   ],
+   "track": 2
+  },
+  {
+   "name": "18_L2_Bubble_TryTrading",
+   "type": "bubble",
+   "start": 431.28,
+   "dur": 8.88,
+   "who": "On a call",
+   "text": "I want to try trading,\nto know if it's good for me.",
+   "times": [
+    4.93,
+    5.1,
+    5.64,
+    5.64,
+    6.35,
+    7.27,
+    7.27,
+    7.41,
+    7.72,
+    7.72,
+    8.11,
+    8.11
+   ],
+   "track": 3
+  },
+  {
+   "name": "19_L2_Expectation_Reality",
+   "type": "expect",
+   "start": 440.16,
+   "dur": 13.56,
+   "kicker": "Just trying it",
+   "ky": 150,
+   "tA": 5.967,
+   "tB": 10.563,
+   "drawF": 60,
+   "track": 2,
+   "m0": 0.3
+  },
+  {
+   "name": "20_L2_Gauge_Commitment",
+   "type": "gauge",
+   "start": 458.96,
+   "dur": 13.28,
+   "x": 380,
+   "y": 600,
+   "value": 20,
+   "max": 100,
+   "post": "%",
+   "label": "Commitment",
+   "lo": "a shot",
+   "hi": "all in",
+   "tV": 10.307,
+   "track": 3
+  },
+  {
+   "name": "21_L2_Balance_40k",
+   "type": "balance",
+   "start": 474.56,
+   "dur": 15.68,
+   "kicker": "One trader who \"tried\"",
+   "ky": 170,
+   "label": "-$40,000",
+   "to": 40000,
+   "sub": "lost by just giving it a shot",
+   "zeroLabel": "start",
+   "tDraw": 0.0,
+   "drawF": 242,
+   "track": 2,
+   "pdur": 12.48
+  },
+  {
+   "name": "22_L2_Gauge_FullPort",
+   "type": "gauge",
+   "start": 490.24,
+   "dur": 7.2,
+   "x": 380,
+   "y": 600,
+   "value": 100,
+   "max": 100,
+   "post": "%",
+   "label": "of his account in",
+   "lo": "0",
+   "hi": "100",
+   "tV": 3.12,
+   "track": 3
+  },
+  {
+   "name": "23_L2_Bubble_ITried",
+   "type": "bubble",
+   "start": 497.44,
+   "dur": 4.08,
+   "who": "Him, later",
+   "text": "I tried,\nit didn't work.",
+   "times": [
+    2.123,
+    2.273,
+    3.183,
+    3.183,
+    3.523
+   ],
+   "track": 3
+  },
+  {
+   "name": "24_L2_Gauge_Fastball",
+   "type": "gauge",
+   "start": 508.76,
+   "dur": 15.44,
+   "kicker": "\"Just trying\" baseball",
+   "ky": 150,
+   "value": 90,
+   "max": 100,
+   "post": " mph",
+   "label": "first time at bat",
+   "lo": "0",
+   "hi": "100",
+   "tV": 5.653,
+   "track": 2,
+   "m0": 0.3,
+   "pdur": 8.84
+  },
+  {
+   "name": "25_L2_Sub_DeepEnd",
+   "type": "caption",
+   "start": 518.88,
+   "dur": 8.72,
+   "text": "It will throw you into the deep end",
+   "size": 60,
+   "hi": [],
+   "times": [
+    6.93,
+    6.93,
+    7.17,
+    7.65,
+    7.65,
+    8.02,
+    8.02,
+    8.26
+   ],
+   "track": 3
+  },
+  {
+   "name": "26_L2_Sub_CannotTry",
+   "type": "caption",
+   "start": 532.04,
+   "dur": 4.24,
+   "text": "You cannot try as a trader",
+   "size": 60,
+   "hi": [
+    2,
+    3
+   ],
+   "times": [
+    1.637,
+    1.637,
+    2.427,
+    3.607,
+    3.607,
+    3.607
+   ],
+   "track": 3
+  },
+  {
+   "name": "27_L2_Sub_LoveTheGame",
+   "type": "caption",
+   "start": 536.28,
+   "dur": 6.0,
+   "text": "Love the difficulty of the game",
+   "size": 60,
+   "hi": [],
+   "times": [
+    3.547,
+    4.477,
+    4.477,
+    5.497,
+    5.497,
+    5.497
+   ],
+   "track": 3
+  },
+  {
+   "name": "28_L2_Sub_Rewarding",
+   "type": "caption",
+   "start": 549.6,
+   "dur": 3.44,
+   "text": "Trading is one of the most rewarding things I've ever done",
+   "size": 60,
+   "hi": [],
+   "times": [
+    0.217,
+    0.917,
+    0.917,
+    1.357,
+    1.357,
+    1.357,
+    1.647,
+    2.277,
+    2.637,
+    2.817,
+    3.057
+   ],
+   "track": 3
+  },
+  {
+   "name": "29_L2_Clock_OneHour",
+   "type": "clock",
+   "start": 553.04,
+   "dur": 9.68,
+   "kicker": "My trading day",
+   "ky": 150,
+   "big": "1 hour",
+   "sub": "a day, on my computer",
+   "note": "freedom for the rest of my life",
+   "tArc": 3.58,
+   "tNote": 6.23,
+   "hours": 1,
+   "startHour": 14,
+   "track": 2
+  },
+  {
+   "name": "30_L2_Education_Progress",
+   "type": "progress",
+   "start": 568.88,
+   "dur": 8.36,
+   "kicker": "Invested in my own education",
+   "ky": 330,
+   "max": 50000,
+   "steps": 5,
+   "plus": true,
+   "tStart": 0.3,
+   "fillF": 94,
+   "track": 2
+  },
+  {
+   "name": "31_L2_Curve_Devoted",
+   "type": "curve",
+   "start": 577.24,
+   "dur": 5.84,
+   "kicker": "Devoted to the craft",
+   "ky": 150,
+   "xLabel": "time",
+   "yLabel": "skill",
+   "label": "it compounds",
+   "tDraw": 0.3,
+   "drawF": 110,
+   "track": 2
+  },
+  {
+   "name": "32_L2_Habit_EveryDay",
+   "type": "habit",
+   "start": 583.08,
+   "dur": 13.2,
+   "kicker": "Effort, every single day",
+   "ky": 170,
+   "n": 28,
+   "cols": 7,
+   "mode": "fill",
+   "tStart": 0.3,
+   "tEnd": 12.573,
+   "label": "you get better over time",
+   "tLabel": 12.253,
+   "track": 2
+  },
+  {
+   "name": "33_L2_Sub_DontQuit",
+   "type": "caption",
+   "start": 597.28,
+   "dur": 1.64,
+   "text": "Do not quit if it's hard",
+   "size": 60,
+   "hi": [
+    2,
+    3
+   ],
+   "times": [
+    0.06,
+    0.62,
+    0.62,
+    0.81,
+    1.12,
+    1.12
+   ],
+   "track": 3
+  },
+  {
+   "name": "34_L3_Card",
+   "type": "chapter",
+   "start": 604.84,
+   "dur": 9.44,
+   "n": 3,
+   "title": "The most underrated move:\nget a coach",
+   "size": 84,
+   "times": [
+    3.89,
+    3.89,
+    4.22,
+    7.9,
+    7.9,
+    8.46,
+    8.46
+   ],
+   "track": 2
+  },
+  {
+   "name": "35_L3_Signals_Subscription",
+   "type": "subscription",
+   "start": 621.72,
+   "dur": 10.24,
+   "kicker": "Signal group: $5,000 / month to copy trades",
+   "ky": 230,
+   "each": "$5K",
+   "total": 60000,
+   "totalLabel": "$60,000 a year",
+   "tStart": 0.3,
+   "stepF": 3.46,
+   "track": 2,
+   "pdur": 4.76
+  },
+  {
+   "name": "36_L3_Bubble_CopyMe",
+   "type": "bubble",
+   "start": 636.36,
+   "dur": 3.52,
+   "who": "Signal seller",
+   "text": "Copy me forever\nand you'll just be rich.",
+   "times": [
+    1.043,
+    1.423,
+    1.623,
+    2.233,
+    2.233,
+    2.453,
+    2.843,
+    2.843
+   ],
+   "track": 3
+  },
+  {
+   "name": "37_L3_PriceTag_20k",
+   "type": "pricetag",
+   "start": 643.16,
+   "dur": 6.6,
+   "price": "$20,000",
+   "count": 20000,
+   "pre": "$",
+   "label": "just to copy\nsomeone's trades",
+   "tPrice": 2.34,
+   "track": 3
+  },
+  {
+   "name": "38_L3_Phone_Signals",
+   "type": "phone",
+   "start": 655.52,
+   "dur": 17.52,
+   "kicker": "My friend's phone",
+   "ky": 130,
+   "notes": [
+    {
+     "text": "BUY  NQ  @ 18,250",
+     "t": 1.363
+    },
+    {
+     "text": "Payment  -$5,000",
+     "t": 2.883
+    },
+    {
+     "text": "SELL  ES  @ 5,120",
+     "t": 7.347
+    },
+    {
+     "text": "BUY  GC  @ 2,410",
+     "t": 14.743
+    }
+   ],
+   "side": "-$5,000",
+   "sideCount": 5000,
+   "sidePre": "-$",
+   "sideSub": "every single month",
+   "tSide": 6.067,
+   "sideColor": "off",
+   "track": 2
+  },
+  {
+   "name": "39_L3_Sub_50Grand",
+   "type": "caption",
+   "start": 679.76,
+   "dur": 5.72,
+   "text": "I've paid over 50 grand into my own education",
+   "size": 60,
+   "hi": [],
+   "times": [
+    2.147,
+    2.407,
+    3.107,
+    3.377,
+    3.607,
+    4.107,
+    4.507,
+    4.607,
+    4.817
+   ],
+   "track": 3
+  },
+  {
+   "name": "40_L3_Balance_Friend20k",
+   "type": "balance",
+   "start": 685.48,
+   "dur": 10.12,
+   "kicker": "My friend, on signals",
+   "ky": 170,
+   "label": "-$20,000",
+   "to": 20000,
+   "sub": "copying someone else's trades",
+   "zeroLabel": "start",
+   "tDraw": 0.0,
+   "drawF": 150,
+   "track": 2,
+   "pdur": 8.8
+  },
+  {
+   "name": "41_L3_Versus_Accountability",
+   "type": "versus",
+   "start": 696.64,
+   "dur": 11.72,
+   "title": "What actually works",
+   "titleTimes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "vs": "vs",
+   "left": {
+    "kick": "Signal groups",
+    "title": "Copy trades",
+    "sub": "you never learn the skill",
+    "t": 0.16,
+    "markT": 1.11
+   },
+   "right": {
+    "kick": "A real coach",
+    "title": "Accountability",
+    "sub": "1-on-1, every single day",
+    "t": 5.233,
+    "win": true,
+    "markT": 8.313
+   },
+   "track": 2
+  },
+  {
+   "name": "42_L3_Phone_FlashyFeed",
+   "type": "phone",
+   "start": 708.36,
+   "dur": 24.84,
+   "kicker": "What they post",
+   "ky": 130,
+   "notes": [
+    {
+     "text": "Join my coaching",
+     "t": 3.653
+    },
+    {
+     "text": "New Lambo",
+     "t": 14.34
+    },
+    {
+     "text": "McLaren weekend",
+     "t": 15.17
+    },
+    {
+     "text": "Trading from the beach",
+     "t": 17.94
+    }
+   ],
+   "side": "Lifestyle",
+   "sideSize": 110,
+   "sideSub": "not trading results",
+   "tSide": 11.43,
+   "track": 2
+  },
+  {
+   "name": "43_L3_Flow_FundLifestyle",
+   "type": "flow",
+   "start": 733.2,
+   "dur": 4.52,
+   "kicker": "Where your money goes",
+   "ky": 150,
+   "fromLabel": "Your money",
+   "toLabel": "Their lifestyle",
+   "fromIcon": "person",
+   "toIcon": "car",
+   "tFlow": 1.12,
+   "track": 2
+  },
+  {
+   "name": "44_L3_List_DontTrade",
+   "type": "list",
+   "start": 737.72,
+   "dur": 10.68,
+   "title": "What many \"mentors\" don't do",
+   "titleTimes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tsize": 60,
+   "x0": 620,
+   "items": [
+    {
+     "text": "Actually trade",
+     "t": 4.407,
+     "mark": "cross"
+    },
+    {
+     "text": "Do what they advertise",
+     "t": 7.217,
+     "mark": "cross"
+    },
+    {
+     "text": "Work with you 1-on-1",
+     "t": 9.337,
+     "mark": "cross"
+    }
+   ],
+   "track": 2
+  },
+  {
+   "name": "45_L3_Sub_Lifestyle",
+   "type": "caption",
+   "start": 748.4,
+   "dur": 2.24,
+   "text": "You are buying a lifestyle",
+   "size": 60,
+   "hi": [
+    5
+   ],
+   "times": [
+    0.357,
+    0.357,
+    0.587,
+    1.187,
+    1.187
+   ],
+   "track": 3
+  },
+  {
+   "name": "46_L3_Icons_NotFlashy",
+   "type": "icons",
+   "start": 750.64,
+   "dur": 15.48,
+   "kicker": "What I show you",
+   "ky": 170,
+   "items": [
+    {
+     "icon": "car",
+     "text": "No Lambos",
+     "t": 6.51
+    },
+    {
+     "icon": "house",
+     "text": "No mansions",
+     "t": 8.52
+    },
+    {
+     "icon": "chart",
+     "text": "Your results",
+     "t": 14.24
+    }
+   ],
+   "track": 2
+  },
+  {
+   "name": "47_L3_Sub_NotFlashy",
+   "type": "caption",
+   "start": 766.12,
+   "dur": 4.68,
+   "text": "Find somebody who is not flashy",
+   "size": 60,
+   "hi": [],
+   "times": [
+    2.34,
+    2.62,
+    3.41,
+    4.01,
+    4.01,
+    4.01
+   ],
+   "track": 3
+  },
+  {
+   "name": "48_L3_Checklist_Coach",
+   "type": "list",
+   "start": 776.76,
+   "dur": 22.64,
+   "title": "Before you pay a coach",
+   "titleTimes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tsize": 64,
+   "x0": 600,
+   "items": [
+    {
+     "text": "A good coach, not a lifestyle",
+     "t": 4.0,
+     "mark": "check"
+    },
+    {
+     "text": "What they say makes sense",
+     "t": 6.263,
+     "mark": "check"
+    },
+    {
+     "text": "Works with you 1-on-1",
+     "t": 10.547,
+     "mark": "check"
+    },
+    {
+     "text": "Shows real payouts",
+     "t": 18.42,
+     "mark": "check"
+    }
+   ],
+   "track": 2,
+   "pdur": 21.2
+  },
+  {
+   "name": "49_L3_Sub_ShowingMoney",
+   "type": "caption",
+   "start": 885.2,
+   "dur": 5.0,
+   "text": "Make sure they're actually showing you the money",
+   "size": 60,
+   "hi": [],
+   "times": [
+    2.947,
+    3.087,
+    3.307,
+    3.537,
+    4.057,
+    4.637,
+    4.637,
+    4.637
+   ],
+   "track": 3
+  },
+  {
+   "name": "50_L3_List_HowICoach",
+   "type": "list",
+   "start": 890.2,
+   "dur": 14.56,
+   "title": "How I coach",
+   "titleTimes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tsize": 64,
+   "x0": 620,
+   "items": [
+    {
+     "text": "1-on-1, every single day",
+     "t": 2.61,
+     "mark": "check"
+    },
+    {
+     "text": "Every payout shown",
+     "t": 6.2,
+     "mark": "check"
+    },
+    {
+     "text": "Every trade shown",
+     "t": 8.16,
+     "mark": "check"
+    },
+    {
+     "text": "Everything live",
+     "t": 9.27,
+     "mark": "check"
+    }
+   ],
+   "track": 2,
+   "pdur": 12.08
+  },
+  {
+   "name": "51_CTA_Coaching",
+   "type": "cta",
+   "start": 911.6,
+   "dur": 17.4,
+   "l1": "1-on-1 coaching with Sean",
+   "l2": "Apply: first link in the description",
+   "track": 3
+  },
+  {
+   "name": "52_L4_Card",
+   "type": "chapter",
+   "start": 929.0,
+   "dur": 5.12,
+   "n": 4,
+   "title": "Trading will test something\nyou don't know you have",
+   "size": 76,
+   "times": [
+    1.463,
+    1.863,
+    2.063,
+    2.303,
+    3.283,
+    3.283,
+    3.633,
+    3.893,
+    3.893
+   ],
+   "track": 2
+  },
+  {
+   "name": "53_L4_98pct_Callback",
+   "type": "dots",
+   "start": 934.12,
+   "dur": 10.88,
+   "label": "fail as day traders",
+   "tNum": 5.2,
+   "tGrid": 0.0,
+   "tTwo": 8.233,
+   "tLabel": 7.043,
+   "track": 2
+  },
+  {
+   "name": "54_L4_Split_80pct",
+   "type": "split",
+   "start": 947.04,
+   "dur": 4.72,
+   "kicker": "Of the traders who fail",
+   "ky": 330,
+   "a": 80,
+   "labelA": "fail in the first 2 years",
+   "labelB": "fail later",
+   "tStart": 0.36,
+   "tLabel": 3.7,
+   "track": 2
+  },
+  {
+   "name": "55_L4_List_First2Years",
+   "type": "list",
+   "start": 951.76,
+   "dur": 11.68,
+   "title": "The first 2 years",
+   "titleTimes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tsize": 64,
+   "x0": 620,
+   "items": [
+    {
+     "text": "Blow accounts",
+     "t": 3.987,
+     "mark": "dot"
+    },
+    {
+     "text": "Revenge trade",
+     "t": 5.917,
+     "mark": "dot"
+    },
+    {
+     "text": "Lose thousands of dollars",
+     "t": 6.807,
+     "mark": "dot"
+    },
+    {
+     "text": "Your biggest mistakes",
+     "t": 8.997,
+     "mark": "dot"
+    }
+   ],
+   "track": 2
+  },
+  {
+   "name": "56_L4_Sub_Money",
+   "type": "caption",
+   "start": 963.44,
+   "dur": 23.88,
+   "text": "your relationship to money",
+   "size": 60,
+   "hi": [
+    2,
+    3,
+    4
+   ],
+   "times": [
+    22.523,
+    22.523,
+    23.363,
+    23.363
+   ],
+   "track": 3
+  },
+  {
+   "name": "57_L4_Gauge_Attachment",
+   "type": "gauge",
+   "start": 987.32,
+   "dur": 27.2,
+   "kicker": "The real problem",
+   "ky": 150,
+   "value": 95,
+   "max": 100,
+   "post": "%",
+   "label": "attachment to money",
+   "lo": "healthy",
+   "hi": "blow-ups",
+   "tV": 5.927,
+   "track": 2,
+   "m0": 0.3
+  },
+  {
+   "name": "58_L4_ProspectTheory_Scale",
+   "type": "scale",
+   "start": 1014.52,
+   "dur": 14.24,
+   "kicker": "Prospect theory",
+   "ky": 170,
+   "title": "A loss and a win of the same size",
+   "ty": 260,
+   "lossText": "-$500",
+   "winText": "+$500",
+   "tLoss": 6.223,
+   "tWin": 7.483,
+   "tTilt": 9.873,
+   "note": "The loss weighs more",
+   "titleTimes": [
+    6.903,
+    6.903,
+    6.903,
+    6.903,
+    6.903,
+    6.903,
+    6.903,
+    6.903,
+    6.903
+   ],
+   "track": 2,
+   "pdur": 12.68
+  },
+  {
+   "name": "59_L4_Sub_LossLarger",
+   "type": "caption",
+   "start": 1027.2,
+   "dur": 7.0,
+   "text": "You're going to feel the loss significantly larger",
+   "size": 60,
+   "hi": [],
+   "times": [
+    4.423,
+    4.603,
+    4.913,
+    4.913,
+    5.253,
+    5.253,
+    5.633,
+    6.543
+   ],
+   "track": 3
+  },
+  {
+   "name": "60_L4_Curve_Process",
+   "type": "curve",
+   "start": 1041.44,
+   "dur": 14.44,
+   "kicker": "Enjoy the process",
+   "ky": 150,
+   "xLabel": "the process",
+   "yLabel": "you as a trader",
+   "label": "the best trader possible",
+   "tDraw": 0.3,
+   "drawF": 150,
+   "track": 2,
+   "pdur": 9.08
+  },
+  {
+   "name": "61_L4_Sub_Journey",
+   "type": "caption",
+   "start": 1050.52,
+   "dur": 10.48,
+   "text": "Focus on the journey, not the destination",
+   "size": 60,
+   "hi": [],
+   "times": [
+    6.03,
+    7.53,
+    7.53,
+    7.53,
+    9.18,
+    9.18,
+    9.18
+   ],
+   "track": 3
+  },
+  {
+   "name": "62_L4_List_NotWinsLosses",
+   "type": "list",
+   "start": 1061.0,
+   "dur": 15.6,
+   "title": "What trading is about",
+   "titleTimes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tsize": 64,
+   "x0": 620,
+   "items": [
+    {
+     "text": "The wins",
+     "t": 10.51,
+     "mark": "cross"
+    },
+    {
+     "text": "The losses",
+     "t": 11.48,
+     "mark": "cross"
+    },
+    {
+     "text": "The best version of you",
+     "t": 13.22,
+     "mark": "check"
+    }
+   ],
+   "track": 2
+  },
+  {
+   "name": "63_L5_Card",
+   "type": "chapter",
+   "start": 1076.6,
+   "dur": 5.12,
+   "n": 5,
+   "title": "Nobody knows where\nthe market is going",
+   "size": 84,
+   "times": [
+    1.307,
+    1.897,
+    2.297,
+    2.577,
+    2.577,
+    3.097,
+    3.097
+   ],
+   "track": 2
+  },
+  {
+   "name": "64_L5_Spark_StudentUp",
+   "type": "spark",
+   "start": 1087.64,
+   "dur": 5.72,
+   "kicker": "Student account",
+   "label": "growing fast",
+   "tDraw": 0.28,
+   "drawF": 70,
+   "track": 3
+  },
+  {
+   "name": "65_L5_Risk_SizedUp",
+   "type": "riskbar",
+   "start": 1093.36,
+   "dur": 4.56,
+   "kicker": "He sized up",
+   "ky": 170,
+   "pct": 25,
+   "zoom": 1,
+   "account": "his account",
+   "riskLabel": "on one trade",
+   "note": "trying to make as much as possible",
+   "tRisk": 1.417,
+   "tNote": 3.847,
+   "track": 2
+  },
+  {
+   "name": "66_L5_Week_Inauguration",
+   "type": "week",
+   "start": 1102.52,
+   "dur": 13.08,
+   "kicker": "Inauguration week",
+   "ky": 170,
+   "pin": "Inauguration",
+   "pinDay": 0,
+   "tPin": 10.28,
+   "tBar": 5.213,
+   "barLabel": "his money in the market",
+   "track": 2
+  },
+  {
+   "name": "67_L5_Gauge_Confidence",
+   "type": "gauge",
+   "start": 1116.96,
+   "dur": 6.4,
+   "x": 380,
+   "y": 600,
+   "value": 95,
+   "max": 100,
+   "post": "%",
+   "label": "Confidence",
+   "lo": "low",
+   "hi": "high",
+   "tV": 0.553,
+   "track": 3
+  },
+  {
+   "name": "68_L5_Chart_Tweet",
+   "type": "chart",
+   "start": 1127.72,
+   "dur": 21.68,
+   "tDraw": 0.0,
+   "drawF": 142,
+   "tTweet": 6.78,
+   "tweet": "1 tweet",
+   "tDrop": 11.5,
+   "tLabel": 14.963,
+   "label": "-$7,000",
+   "points": 7000,
+   "pre": "-$",
+   "post": "",
+   "kicker": "One position, one tweet",
+   "track": 2,
+   "pdur": 17.76
+  },
+  {
+   "name": "69_L5_Sub_Random",
+   "type": "caption",
+   "start": 1153.36,
+   "dur": 3.72,
+   "text": "The market is inherently random",
+   "size": 60,
+   "hi": [
+    4,
+    5
+   ],
+   "times": [
+    1.59,
+    1.59,
+    2.35,
+    2.35,
+    3.27
+   ],
+   "track": 3
+  },
+  {
+   "name": "70_L5_Shocks_Events",
+   "type": "shocks",
+   "start": 1157.08,
+   "dur": 10.6,
+   "kicker": "The market doesn't care",
+   "ky": 150,
+   "events": [
+    {
+     "text": "Breaking news",
+     "t": 5.65
+    },
+    {
+     "text": "War",
+     "t": 7.4
+    },
+    {
+     "text": "Tweet",
+     "t": 9.25
+    }
+   ],
+   "track": 2
+  },
+  {
+   "name": "71_L5_Chart_ElonTweet",
+   "type": "chart",
+   "start": 1167.68,
+   "dur": 8.68,
+   "kicker": "One tweet, Tesla",
+   "tDraw": 0.0,
+   "drawF": 42,
+   "tTweet": 2.303,
+   "tDrop": 3.263,
+   "tLabel": 5.903,
+   "label": "3,000 pts",
+   "points": 3000,
+   "pre": "",
+   "post": " pts",
+   "tweet": "1 tweet",
+   "track": 2
+  },
+  {
+   "name": "72_L5_Risk_KnowYourRisk",
+   "type": "riskbar",
+   "start": 1185.24,
+   "dur": 13.6,
+   "kicker": "The fix",
+   "ky": 170,
+   "pct": 1,
+   "zoom": 6,
+   "account": "your account",
+   "riskLabel": "the risk you accept up front",
+   "note": "sized appropriately, every trade",
+   "tRisk": 2.81,
+   "tNote": 11.507,
+   "track": 2
+  },
+  {
+   "name": "73_L5_Stop_NormalPrice",
+   "type": "stop",
+   "start": 1203.72,
+   "dur": 10.4,
+   "kicker": "With his risk accepted",
+   "ky": 150,
+   "tDraw": 0.24,
+   "tStop": 7.68,
+   "stopText": "stopped out at a normal price",
+   "ghostText": "no stop: -5,000 pts",
+   "track": 2
+  },
+  {
+   "name": "74_L5_Sub_AcceptRisk",
+   "type": "caption",
+   "start": 1216.8,
+   "dur": 6.96,
+   "text": "Accept your risk before every trade",
+   "size": 60,
+   "hi": [
+    1,
+    2,
+    3
+   ],
+   "times": [
+    4.417,
+    5.317,
+    5.317,
+    5.687,
+    6.067,
+    6.387
+   ],
+   "track": 3
+  },
+  {
+   "name": "75_L5_Sub_NoClue",
+   "type": "caption",
+   "start": 1233.04,
+   "dur": 3.08,
+   "text": "Do not imagine that you know where the market's going",
+   "size": 60,
+   "hi": [],
+   "times": [
+    0.063,
+    1.073,
+    1.073,
+    1.513,
+    1.773,
+    1.773,
+    1.893,
+    2.093,
+    2.093,
+    2.433
+   ],
+   "track": 3
+  },
+  {
+   "name": "76_L6_Card",
+   "type": "chapter",
+   "start": 1237.2,
+   "dur": 5.52,
+   "n": 6,
+   "title": "Stop trying to make\nas much money as you can",
+   "size": 80,
+   "times": [
+    1.5,
+    2.19,
+    2.64,
+    2.64,
+    3.12,
+    3.12,
+    3.27,
+    4.71,
+    4.71,
+    4.71
+   ],
+   "track": 2
+  },
+  {
+   "name": "77_L6_Pie_AllIn",
+   "type": "pie",
+   "start": 1249.32,
+   "dur": 21.24,
+   "kicker": "My first 2 years",
+   "ky": 150,
+   "pct": 100,
+   "tFill": 6.672,
+   "big": "ALL IN",
+   "sub": "whole portfolio, every trade",
+   "tBig": 17.887,
+   "track": 2,
+   "m0": 0.3
+  },
+  {
+   "name": "78_L6_Balance_37k",
+   "type": "balance",
+   "start": 1270.56,
+   "dur": 7.04,
+   "kicker": "Before I made a single dollar",
+   "ky": 170,
+   "label": "-$37,000",
+   "to": 37000,
+   "sub": "full-porting every trade",
+   "zeroLabel": "$0",
+   "tDraw": 0.0,
+   "drawF": 58,
+   "track": 2,
+   "pdur": 5.12
+  },
+  {
+   "name": "79_L6_Sub_37kOwnMoney",
+   "type": "caption",
+   "start": 1278.2,
+   "dur": 4.76,
+   "text": "$37,000 of my own blood, sweat, and tears",
+   "size": 60,
+   "hi": [],
+   "times": [
+    2.37,
+    2.37,
+    2.37,
+    2.51,
+    3.58,
+    3.84,
+    4.14,
+    4.14
+   ],
+   "track": 3
+  },
+  {
+   "name": "80_L6_Sub_AsMuchAsPossible",
+   "type": "caption",
+   "start": 1282.96,
+   "dur": 9.96,
+   "text": "I was trying to make as much money as possible",
+   "size": 60,
+   "hi": [],
+   "times": [
+    7.16,
+    7.22,
+    7.36,
+    8.13,
+    8.13,
+    8.65,
+    8.65,
+    8.92,
+    9.32,
+    9.32
+   ],
+   "track": 3
+  },
+  {
+   "name": "81_L6_Phone_SocialMedia",
+   "type": "phone",
+   "start": 1292.92,
+   "dur": 12.8,
+   "kicker": "What you see",
+   "ky": 130,
+   "notes": [
+    {
+     "text": "+$12,480 today",
+     "t": 2.13
+    },
+    {
+     "text": "+$40,000 this month",
+     "t": 7.66,
+     "good": true
+    },
+    {
+     "text": "Another green day",
+     "t": 10.143
+    }
+   ],
+   "side": "\"I can get there too\"",
+   "sideSize": 58,
+   "sideSub": "",
+   "tSide": 11.863,
+   "sideColor": "off",
+   "track": 2
+  },
+  {
+   "name": "82_L6_Balance_LoseItAll",
+   "type": "balance",
+   "start": 1305.72,
+   "dur": 7.52,
+   "kicker": "Copying the highlight reel",
+   "ky": 170,
+   "label": "-100%",
+   "to": 100,
+   "pre": "-",
+   "sub": "all of your money",
+   "zeroLabel": "start",
+   "tDraw": 0.0,
+   "drawF": 163,
+   "track": 2
+  },
+  {
+   "name": "83_L6_Spike_LuckyStreak",
+   "type": "spike",
+   "start": 1313.24,
+   "dur": 16.48,
+   "kicker": "A lucky streak",
+   "ky": 150,
+   "tPeak": 7.78,
+   "tFall": 10.98,
+   "peak": "+$20K lucky streak",
+   "afterText": "it doesn't repeat",
+   "track": 2,
+   "pdur": 15.36
+  },
+  {
+   "name": "84_L6_Sub_RandomAccepted",
+   "type": "caption",
+   "start": 1330.44,
+   "dur": 3.32,
+   "text": "You haven't accepted the market is inherently random",
+   "size": 60,
+   "hi": [],
+   "times": [
+    1.097,
+    1.097,
+    1.317,
+    1.797,
+    1.797,
+    2.117,
+    2.117,
+    2.587
+   ],
+   "track": 3
+  },
+  {
+   "name": "85_L6_Versus_Goal",
+   "type": "versus",
+   "start": 1338.64,
+   "dur": 9.72,
+   "title": "Your real goal",
+   "titleTimes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "vs": "not",
+   "left": {
+    "kick": "Wrong goal",
+    "title": "The most\nmoney ever",
+    "sub": "forced, short-term",
+    "t": 0.36,
+    "markT": 2.947
+   },
+   "right": {
+    "kick": "Right goal",
+    "title": "The best\ntrader possible",
+    "sub": "100% locked in on the process",
+    "t": 2.947,
+    "win": true,
+    "markT": 7.657
+   },
+   "track": 2
+  },
+  {
+   "name": "86_L6_List_Rules",
+   "type": "list",
+   "start": 1349.8,
+   "dur": 6.72,
+   "title": "Your rules in place",
+   "titleTimes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tsize": 64,
+   "x0": 620,
+   "items": [
+    {
+     "text": "Understand your risk",
+     "t": 1.72,
+     "mark": "check"
+    },
+    {
+     "text": "Max trades per day",
+     "t": 3.35,
+     "mark": "check"
+    },
+    {
+     "text": "Your A+ setup",
+     "t": 5.67,
+     "mark": "check"
+    }
+   ],
+   "track": 2
+  },
+  {
+   "name": "87_L6_Video_LinkEnd",
+   "type": "videocard",
+   "start": 1357.92,
+   "dur": 6.8,
+   "x": 380,
+   "y": 480,
+   "title": "Rules, risk & A+ setups",
+   "sub": "linked at the end",
+   "track": 3
+  },
+  {
+   "name": "88_L6_Icons_LongTerm",
+   "type": "icons",
+   "start": 1369.44,
+   "dur": 7.16,
+   "kicker": "What the long term looks like",
+   "ky": 170,
+   "items": [
+    {
+     "icon": "sun",
+     "text": "Freedom",
+     "t": 2.767
+    },
+    {
+     "icon": "palm",
+     "text": "Retirement",
+     "t": 4.067
+    },
+    {
+     "icon": "family",
+     "text": "Your family",
+     "t": 6.647
+    }
+   ],
+   "track": 2
+  },
+  {
+   "name": "89_L6_Curve_10Years",
+   "type": "curve",
+   "start": 1381.48,
+   "dur": 5.28,
+   "kicker": "Look 10 years ahead",
+   "ky": 150,
+   "xLabel": "10 years",
+   "yLabel": "results",
+   "label": "long-term",
+   "tDraw": 0.34,
+   "drawF": 90,
+   "track": 2
+  },
+  {
+   "name": "90_L7_Card",
+   "type": "chapter",
+   "start": 1386.76,
+   "dur": 6.8,
+   "n": 7,
+   "title": "Stop chasing huge wins\non every trade",
+   "size": 84,
+   "times": [
+    3.887,
+    4.287,
+    4.727,
+    5.137,
+    5.587,
+    5.587,
+    6.217
+   ],
+   "track": 2
+  },
+  {
+   "name": "91_L7_Sub_Drains",
+   "type": "caption",
+   "start": 1393.56,
+   "dur": 5.0,
+   "text": "Chasing them slowly drains the one thing you need",
+   "size": 60,
+   "hi": [],
+   "times": [
+    0.353,
+    0.873,
+    1.073,
+    1.753,
+    2.433,
+    2.433,
+    3.013,
+    4.323,
+    4.323
+   ],
+   "track": 3
+  },
+  {
+   "name": "92_L7_Post_40to1",
+   "type": "post",
+   "start": 1406.6,
+   "dur": 14.48,
+   "x": 390,
+   "y": 520,
+   "big": "40 : 1",
+   "label": "+$50,000 in one trade",
+   "tBig": 6.6,
+   "track": 3
+  },
+  {
+   "name": "93_L7_Post_120to1",
+   "type": "post",
+   "start": 1421.92,
+   "dur": 11.44,
+   "x": 390,
+   "y": 520,
+   "big": "120 : 1",
+   "label": "\"risk basically nothing\"",
+   "tBig": 4.44,
+   "handle": "@richtrader",
+   "track": 3
+  },
+  {
+   "name": "94_L7_Post_StayAway",
+   "type": "post",
+   "start": 1437.88,
+   "dur": 15.32,
+   "x": 390,
+   "y": 520,
+   "big": "40 : 1",
+   "label": "what you see online",
+   "tBig": 7.84,
+   "stamp": "stay away",
+   "tStamp": 9.737,
+   "handle": "@lambotrader",
+   "track": 3
+  },
+  {
+   "name": "95_L7_LosingStreak",
+   "type": "streak",
+   "start": 1453.2,
+   "dur": 17.96,
+   "kicker": "The 40 : 1 promise",
+   "ky": 170,
+   "tStart": 0.3,
+   "tWin": 7.883,
+   "track": 2,
+   "stepF": 4.86,
+   "pdur": 10.68
+  },
+  {
+   "name": "96_L7_Sub_StomachWin",
+   "type": "caption",
+   "start": 1463.88,
+   "dur": 7.72,
+   "text": "After 39 losses in a row, could you stomach that last win?",
+   "size": 60,
+   "hi": [],
+   "times": [
+    2.333,
+    2.713,
+    3.203,
+    4.163,
+    4.163,
+    4.163,
+    5.863,
+    5.863,
+    5.863,
+    6.313,
+    6.483,
+    6.853
+   ],
+   "track": 3
+  },
+  {
+   "name": "97_L7_Sub_Confidence",
+   "type": "caption",
+   "start": 1474.88,
+   "dur": 3.96,
+   "text": "It's going to slowly drain your confidence",
+   "size": 60,
+   "hi": [
+    5,
+    6,
+    7
+   ],
+   "times": [
+    1.46,
+    1.46,
+    1.65,
+    1.65,
+    2.518,
+    3.04,
+    3.04
+   ],
+   "track": 3
+  },
+  {
+   "name": "98_L7_Habit_Every3Weeks",
+   "type": "habit",
+   "start": 1478.84,
+   "dur": 9.84,
+   "kicker": "A 40:1 winner",
+   "ky": 170,
+   "n": 15,
+   "cols": 5,
+   "mode": "rare",
+   "wins": [
+    14
+   ],
+   "tStart": 0.3,
+   "tEnd": 8.077,
+   "tWin": 8.637,
+   "label": "one win every 3 weeks",
+   "tLabel": 8.637,
+   "track": 2
+  },
+  {
+   "name": "99_L7_Sub_AcceptWins",
+   "type": "caption",
+   "start": 1488.68,
+   "dur": 3.24,
+   "text": "Focus on accepting your wins",
+   "size": 60,
+   "hi": [],
+   "times": [
+    0.537,
+    1.697,
+    1.697,
+    2.517,
+    2.517
+   ],
+   "track": 3
+  },
+  {
+   "name": "100_L7_RiskReward",
+   "type": "rr",
+   "start": 1501.0,
+   "dur": 13.28,
+   "title": "How I size every trade",
+   "titleTimes": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rows": [
+    {
+     "label": "1 : 1",
+     "rew": 1,
+     "t": 2.37,
+     "good": true,
+     "mark": "check"
+    },
+    {
+     "label": "1 : 2",
+     "rew": 2,
+     "t": 4.55,
+     "good": true,
+     "mark": "check"
+    },
+    {
+     "label": "1 : 40",
+     "rew": 40,
+     "t": 7.017,
+     "mark": "cross",
+     "note": "never"
+    }
+   ],
+   "track": 2
+  },
+  {
+   "name": "101_L7_Meters_WinRateConfidence",
+   "type": "meters",
+   "start": 1514.28,
+   "dur": 17.04,
+   "kicker": "A real profitable system",
+   "ky": 150,
+   "items": [
+    {
+     "text": "Win rate",
+     "t": 4.267,
+     "from": 30,
+     "to": 70
+    },
+    {
+     "text": "Confidence",
+     "t": 5.687,
+     "from": 20,
+     "to": 85
+    }
+   ],
+   "track": 2,
+   "m0": 0.3
+  },
+  {
+   "name": "102_L8_Card",
+   "type": "chapter",
+   "start": 1531.32,
+   "dur": 4.2,
+   "n": 8,
+   "title": "Trade with a company's money,\nnot your own",
+   "size": 78,
+   "times": [
+    1.493,
+    2.033,
+    2.033,
+    2.033,
+    2.503,
+    3.343,
+    3.343,
+    3.343
+   ],
+   "track": 2
+  },
+  {
+   "name": "103_L8_Flow_CompanyMoney",
+   "type": "flow",
+   "start": 1536.16,
+   "dur": 12.36,
+   "kicker": "Trade with a company's money",
+   "ky": 150,
+   "fromLabel": "A company's money",
+   "toLabel": "Your account",
+   "fromIcon": "house",
+   "toIcon": "person",
+   "tFlow": 10.907,
+   "track": 2
+  },
+  {
+   "name": "104_CTA_TPT_Code",
+   "type": "cta",
+   "start": 1599.96,
+   "dur": 10.84,
+   "l1": "Code SOA at TPT",
+   "l2": "Link in the description",
+   "track": 3
+  },
+  {
+   "name": "105_L8_Resets_Receipts",
+   "type": "resets",
+   "start": 1754.84,
+   "dur": 17.0,
+   "kicker": "One month of resets",
+   "ky": 170,
+   "each": "$1,500",
+   "n": 7,
+   "total": 10000,
+   "sub": "spent on resets in one month",
+   "eqText": "= $10,000 lost from your own capital",
+   "tStart": 0.3,
+   "stepF": 6.95,
+   "tEq": 13.23,
+   "track": 2,
+   "pdur": 16.04
+  },
+  {
+   "name": "106_L8_ROI_Game",
+   "type": "roi",
+   "start": 1772.2,
+   "dur": 16.16,
+   "kicker": "Prop firms",
+   "ky": 150,
+   "tCost": 5.81,
+   "tPay": 6.71,
+   "tRoi": 10.8,
+   "roiText": "ROI",
+   "roiSub": "payouts vs what you spend",
+   "track": 2,
+   "m0": 0.3
+  },
+  {
+   "name": "107_L9_Card",
+   "type": "chapter",
+   "start": 1788.36,
+   "dur": 9.04,
+   "n": 9,
+   "title": "No matter what you trade:\nbe disciplined",
+   "size": 80,
+   "times": [
+    0.313,
+    0.513,
+    0.893,
+    1.593,
+    1.593,
+    8.303,
+    8.303
+   ],
+   "track": 2
+  },
+  {
+   "name": "108_L9_List_Discipline",
+   "type": "list",
+   "start": 1797.4,
+   "dur": 12.44,
+   "title": "Pin it on your monitor",
+   "tsize": 64,
+   "x0": 620,
+   "titleTimes": [
+    2.13,
+    5.26,
+    5.26,
+    5.26,
+    5.26
+   ],
+   "items": [
+    {
+     "text": "Stay disciplined",
+     "t": 7.55,
+     "mark": "check"
+    },
+    {
+     "text": "Understand your risk",
+     "t": 8.94,
+     "mark": "check"
+    },
+    {
+     "text": "The market is random",
+     "t": 11.82,
+     "mark": "check"
+    }
+   ],
+   "track": 2
+  },
+  {
+   "name": "109_L9_98pct_Be2pct",
+   "type": "dots",
+   "start": 1813.28,
+   "dur": 9.72,
+   "label": "fail. Be the 2%.",
+   "tNum": 0.08,
+   "tGrid": 0.0,
+   "tTwo": 2.8,
+   "tLabel": 2.8,
+   "track": 2,
+   "pdur": 5.6
+  },
+  {
+   "name": "110_L9_Video_EndScreen",
+   "type": "videocard",
+   "start": 1823.0,
+   "dur": 19.96,
+   "x": 1540,
+   "y": 470,
+   "title": "My full trading strategy",
+   "sub": "watch next",
+   "track": 3
+  },
+  {
+   "name": "111_CTA_Outro",
+   "type": "cta",
+   "start": 1846.64,
+   "dur": 4.72,
+   "l1": "Work with me 1-on-1",
+   "l2": "First link in the description",
+   "track": 3
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+RICHARD EDITOR KIT - WHAT VIDEOS IT WORKS BEST ON
+=================================================
+
+Built from: "Bankruptcy and Judgments in New York: What Happens in 2026" - Richard, New York bankruptcy
+            attorney. 9 min, 2 cameras (front + side), talking head, scripted: hook, disclaimer,
+            6 talking points, lead magnet, recap, CTA. 1920x1080, 29.97 fps.
+
+BEST RESULTS ON
+---------------
+1. Scripted legal explainers on bankruptcy, debt, lawsuits, judgments, liens, garnishment, levies,
+   Chapter 7 / Chapter 13 - his topics. The 12 templates were made for exactly these lines (documents,
+   timelines, money bars, lists, two-option splits, cause -> result flows).
+2. "N talking points" structure: the chapter opener ("01 / 06 TALKING POINTS" + progress dashes) carries it.
+3. Videos with numbers and procedure: years, amounts, exemptions, "file before X" timelines.
+4. Two-camera talking head (front + side): Claude switches angles by whole sentences, V3 stays as backup.
+5. Videos with a book-a-call CTA ("first link in the description") - the CTA pill is ready.
+
+WORKS, BUT CHANGE THINGS FIRST
+------------------------------
+- No script: the cue spec is written from the script; ask for it, or build the spec from the transcript and
+  confirm the talking points first.
+- Fewer or more than 6 points: change "of" in the openers.
+- Shorts / Reels (9:16): every layout is 16:9 left-aligned; rebuild for vertical and ask about captions.
+- Videos that need real photos or real documents: none were supplied on Video 1 and licences are
+  unknown - ask before using any.
+- Body animation speed: only the hook pop-outs were made faster; ask whether body scenes should be too.
+- Music: hook only, and the editor supplies the track.
+
+NOT A GOOD FIT
+--------------
+- Other clients' videos - in particular don't copy the style reference's own brand (orange, its fonts,
+  maps, photos). Use that client's kit.
+- Hype edits: bounce, shake, glows, shadows, typewriters, per-letter text, pop sounds.
+- Anything where on-screen legal statements would go beyond what Richard says.
+
+WHAT TO HAVE READY FOR A GOOD RESULT
+------------------------------------
+- Both camera files (front = live audio unless there is a mic file) and the script (.docx).
+- Oswald + Inter installed; AE restarted.
+- The hook music track (none in the kit).
+- Who signs off legal wording on screen, the target length, and the export settings (not recorded -
+  ask the senior editor).

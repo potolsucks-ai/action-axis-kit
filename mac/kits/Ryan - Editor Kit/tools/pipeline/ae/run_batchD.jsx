@@ -1,0 +1,1 @@
+var P2=["BODY_04_5P_RAIL","BODY_09_QUESTION","BODY_12_COURSE","BODY_16_RECAP","BODY_17_CTA"]; var P2TAG="D"; var P2DIR="premD"; $.evalFile(new File("F:/Adobe PR X Claude/template/_pipeline/ae/run_premium2.jsx"));

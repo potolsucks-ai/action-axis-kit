@@ -1,0 +1,13 @@
+# word-id ranges dropped from the A-roll (data/words_flat.json ids). Keep the last clean take.
+32-60       # intro take 1 "If you don't know me ... buyers and sellers." (retake 61-86 kept)
+674-680     # "You're really just worth whatever a customer," (corrected to "competitor")
+933-938     # "For example, my partner and I," (retake "my business partner and I")
+1111-1112   # "because of," false start
+1178-1187   # "Once you get past this stage, you're going to get." (retake follows)
+1632-1642   # "You may also hear this called, you may hear this call," (keep "you may hear this be called the messy middle")
+2224-2234   # "And you might, you might be trying to start, you might," (keep "you might have to start consistently...")
+2389        # doubled "several,"
+2576        # "um,"
+2599-2607   # "If you're in a crazy environment, which right now," (retake follows)
+2738        # "uh."
+184         # stray "All" before the 10 s pause ("right, so let's jump in" kept)

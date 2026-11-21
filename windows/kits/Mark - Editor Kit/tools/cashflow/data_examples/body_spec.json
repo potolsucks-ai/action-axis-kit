@@ -1,0 +1,769 @@
+[
+ {
+  "id": "BODY_01_R1_CHAPTER",
+  "type": "chapter",
+  "t0": 52.6,
+  "n": 1,
+  "icon": "cycle",
+  "title": "Cash conversion cycle",
+  "dur": 2.4,
+  "t0now": 52.48
+ },
+ {
+  "id": "BODY_02_R1_DEF",
+  "t0": 55.04,
+  "dur": 9.6,
+  "t0now": 54.92,
+  "full": true,
+  "pip": true,
+  "type": "flow02",
+  "kicker": "Cash conversion cycle",
+  "title": "Days for $1 of revenue to become cash",
+  "tTitle": 55.04,
+  "tCoin0": 56.61,
+  "tCoin1": 59.44,
+  "tCycle": 60.65,
+  "tGrow": 62.27,
+  "tPill": 63.44,
+  "pill": "Worse the faster you grow",
+  "viz": true
+ },
+ {
+  "id": "BODY_03_R1_16MO",
+  "t0": 70.28,
+  "dur": 4.44,
+  "t0now": 70.16,
+  "full": true,
+  "pip": false,
+  "type": "months16",
+  "kicker": "Construction client",
+  "sub": "to build and deliver",
+  "tFill0": 71.23,
+  "tFill1": 72.4,
+  "tDeliver": 72.98,
+  "tSub": 72.55,
+  "viz": true
+ },
+ {
+  "id": "BODY_04_R1_180D",
+  "t0": 89.96,
+  "dur": 6.04,
+  "t0now": 89.84,
+  "full": true,
+  "pip": false,
+  "type": "ring180",
+  "kicker": "Their cash conversion cycle",
+  "sub": "to turn profit into cash",
+  "tRing0": 90.47,
+  "tWait": 92.64,
+  "tSub": 93.87,
+  "viz": true
+ },
+ {
+  "id": "BODY_05_R1_TIMELINE",
+  "t0": 101.08,
+  "dur": 78.8,
+  "t0now": 100.84,
+  "full": true,
+  "pip": true,
+  "type": "cycle05",
+  "tTitle": 101.12,
+  "tPin": 103.75,
+  "tContract": 108.06,
+  "tWip0": 110.67,
+  "tWip1": 113.86,
+  "tWipLabel": 119.8,
+  "tWip30": 122.55,
+  "tPaid0": 128.77,
+  "tPaid1": 131.18,
+  "tPaid30": 134.52,
+  "t60": 138.8,
+  "tRewind": 141.53,
+  "tVendor": 147.88,
+  "t45": 150.39,
+  "t15": 154.78,
+  "t10": 168.98,
+  "t5": 170.79,
+  "tShort": 175.25,
+  "tNeg": 177.98,
+  "viz": true
+ },
+ {
+  "id": "BODY_06_R1_NUMBERS",
+  "type": "list",
+  "t0": 187.6,
+  "kicker": "Two numbers to watch",
+  "items": [
+   [
+    "Cash conversion\ncycle days",
+    188.58966666666674
+   ],
+   [
+    "Working capital\nto revenue ratio",
+    204.20466666666664
+   ]
+  ],
+  "dur": 18.72,
+  "full": true,
+  "pip": true,
+  "t0now": 186.4
+ },
+ {
+  "id": "BODY_07_R1_WORKCAP",
+  "type": "calc",
+  "t0": 211.6,
+  "kicker": "Working capital to revenue",
+  "rows": [
+   [
+    "Accounts receivable",
+    "$400K",
+    211.87866666666667
+   ],
+   [
+    "Inventory",
+    "+$100K",
+    214.38866666666667
+   ],
+   [
+    "Payables",
+    "−$50K",
+    217.6596666666667,
+    "acc"
+   ]
+  ],
+  "result": {
+   "label": "Working capital",
+   "steps": [
+    [
+     "$450K",
+     219.86666666666667
+    ]
+   ]
+  },
+  "note": "≈ 10% of revenue",
+  "tNote": 234.20466666666664,
+  "dur": 24.04,
+  "full": true,
+  "pip": true,
+  "t0now": 210.4
+ },
+ {
+  "id": "BODY_08_R1_TARGET",
+  "t0": 235.64,
+  "dur": 24.84,
+  "t0now": 234.44,
+  "full": true,
+  "pip": true,
+  "type": "gauge10",
+  "kicker": "The target",
+  "title": "Stay at or under 10% of revenue",
+  "tTitle": 235.65,
+  "tNeedle": 239.73,
+  "tBank": 242.92,
+  "t10": 250.45,
+  "tFinance": 256.78,
+  "tOwn": 259.87,
+  "viz": true
+ },
+ {
+  "id": "BODY_09_R1_FIX",
+  "type": "list",
+  "t0": 266.2,
+  "kicker": "First thing to fix",
+  "title": "Your collections process",
+  "tTitle": 267.2836666666666,
+  "items": [
+   [
+    "Fix your terms",
+    283.29566666666665
+   ],
+   [
+    "Get paid on time",
+    283.9986666666666
+   ],
+   [
+    "Don't mess around\nwith collecting cash",
+    285.08566666666667
+   ]
+  ],
+  "dur": 22.12,
+  "t0now": 265
+ },
+ {
+  "id": "BODY_10_R2_CHAPTER",
+  "type": "chapter",
+  "t0": 288.32,
+  "n": 2,
+  "icon": "wave",
+  "title": "Seasonality",
+  "dur": 2.76,
+  "t0now": 287.12
+ },
+ {
+  "id": "BODY_11_R2_SCUBA",
+  "t0": 319.16,
+  "dur": 5.88,
+  "t0now": 317.96,
+  "full": true,
+  "pip": false,
+  "type": "bars60",
+  "kicker": "Scuba diving retailer",
+  "tBig": 320.47,
+  "tSub": 321.27,
+  "tPill": 322.92,
+  "pill": "70% of the year in one quarter",
+  "viz": true
+ },
+ {
+  "id": "BODY_12_R2_HUMPS",
+  "type": "list",
+  "t0": 358.08,
+  "kicker": "Cash flow humps per year",
+  "items": [
+   [
+    "Non-seasonal: 4 or more",
+    358.71366666666677
+   ],
+   [
+    "Dual seasonality: 2",
+    368.4776666666667
+   ],
+   [
+    "Single seasonality: 1",
+    374.5186666666666
+   ]
+  ],
+  "lastNeg": true,
+  "dur": 19.48,
+  "full": true,
+  "pip": true,
+  "t0now": 356.88
+ },
+ {
+  "id": "BODY_13_R2_METRIC",
+  "t0": 383.6,
+  "dur": 15.8,
+  "t0now": 382.4,
+  "full": true,
+  "pip": true,
+  "type": "dip13",
+  "title": "Max cash flow dip",
+  "tTitle": 385.72,
+  "tLine0": 389.08,
+  "tLine1": 395.25,
+  "tHigh": 390.04,
+  "tPeak": 390.66,
+  "tSlow": 394.96,
+  "tDip": 396.55,
+  "tLow": 398.92,
+  "viz": true
+ },
+ {
+  "id": "BODY_14_R2_DIP",
+  "type": "calc",
+  "t0": 404.48,
+  "kicker": "Max cash flow dip",
+  "rows": [
+   [
+    "Monthly overhead",
+    "$50K",
+    404.93166666666656
+   ],
+   [
+    "Slow-season months",
+    "× 8",
+    414.1686666666666
+   ],
+   [
+    "Inventory build-up",
+    "+$1M",
+    429.6286666666667
+   ]
+  ],
+  "result": {
+   "label": "Cash flow dip",
+   "steps": [
+    [
+     "$400K",
+     417.5826666666665,
+     "neg"
+    ],
+    [
+     "$1.4M",
+     437.92266666666666,
+     "neg"
+    ]
+   ]
+  },
+  "dur": 36.84,
+  "full": true,
+  "pip": true,
+  "t0now": 403.28
+ },
+ {
+  "id": "BODY_15_R2_FINANCE",
+  "type": "list",
+  "t0": 444.0,
+  "kicker": "Ways to finance the dip",
+  "items": [
+   [
+    "Sales offset",
+    444.87066666666675
+   ],
+   [
+    "Payables financing",
+    450.63166666666655
+   ],
+   [
+    "Variable costs",
+    467.66266666666655
+   ],
+   [
+    "Cash or a bank partner",
+    477.46066666666667
+   ]
+  ],
+  "dur": 41.2,
+  "full": true,
+  "pip": true,
+  "t0now": 442.8
+ },
+ {
+  "id": "BODY_16_R2_PLAYBOOK",
+  "type": "list",
+  "t0": 492.48,
+  "kicker": "If I ran a seasonal business",
+  "items": [
+   [
+    "More variable costs",
+    492.82966666666664
+   ],
+   [
+    "Year-round offers",
+    500.10166666666674
+   ],
+   [
+    "Surge staffing",
+    508.0106666666667
+   ],
+   [
+    "A strong balance sheet",
+    526.5576666666668
+   ]
+  ],
+  "dur": 35.92,
+  "t0now": 491.28
+ },
+ {
+  "id": "BODY_17_R3_CHAPTER",
+  "type": "chapter",
+  "t0": 528.4,
+  "n": 3,
+  "icon": "truck",
+  "title": "CapEx",
+  "dur": 1.52,
+  "t0now": 527.2
+ },
+ {
+  "id": "BODY_18_R3_DEF",
+  "t0": 533.24,
+  "dur": 7.96,
+  "t0now": 532.04,
+  "full": true,
+  "pip": false,
+  "type": "capex18",
+  "kicker": "Capital expenditures",
+  "title": "Spend that hits the balance sheet, not the P&L",
+  "tTitle": 534.26,
+  "tBS": 534.74,
+  "tPNL": 535.9,
+  "tPill": 536.67,
+  "pill": "Sneaks up on founders",
+  "viz": true
+ },
+ {
+  "id": "BODY_19_R3_DUMPSTER",
+  "type": "calc",
+  "t0": 565.88,
+  "kicker": "Dumpster rental forecast",
+  "rows": [
+   [
+    "On paper",
+    "Very profitable",
+    568.2106666666666,
+    "acc"
+   ],
+   [
+    "Free cash flow",
+    "$0",
+    571.8896666666667,
+    "neg"
+   ]
+  ],
+  "result": {
+   "label": "For at least",
+   "steps": [
+    [
+     "5 years",
+     575.6276666666666,
+     "neg"
+    ]
+   ]
+  },
+  "dur": 12.6,
+  "full": true,
+  "pip": true,
+  "t0now": 564.68
+ },
+ {
+  "id": "BODY_20_R3_METRIC",
+  "t0": 588.8,
+  "dur": 15.92,
+  "t0now": 587.48,
+  "full": true,
+  "pip": true,
+  "type": "fcf20",
+  "title": "Free cash flow",
+  "tTitle": 590.44,
+  "tOCF": 593.09,
+  "tCap": 595.06,
+  "tFCF": 596.31,
+  "tPill": 599.51,
+  "pill": "Pay for CapEx out of profit",
+  "viz": true
+ },
+ {
+  "id": "BODY_21_R4_CHAPTER",
+  "type": "chapter",
+  "t0": 622.64,
+  "n": 4,
+  "icon": "shield",
+  "title": "Revenue durability",
+  "dur": 2.68,
+  "t0now": 621.32
+ },
+ {
+  "id": "BODY_22_R4_DEF",
+  "type": "metric",
+  "t0": 625.32,
+  "kicker": "Revenue durability",
+  "title": "How sticky is\nyour revenue?",
+  "tTitle": 626.7636666666666,
+  "dur": 2.88,
+  "t0now": 624
+ },
+ {
+  "id": "BODY_23_R4_ROOFING",
+  "t0": 638.56,
+  "dur": 4.2,
+  "t0now": 637.24,
+  "full": true,
+  "pip": false,
+  "type": "years23",
+  "kicker": "Roofing company",
+  "tOnce": 640.06,
+  "tBig": 640.6,
+  "t30": 642.02,
+  "viz": true
+ },
+ {
+  "id": "BODY_24_R4_DISCRETION",
+  "type": "list",
+  "t0": 673.64,
+  "kicker": "Recurring isn't always durable",
+  "items": [
+   [
+    "Accounting & legal:\nmandatory",
+    674.8536666666666
+   ],
+   [
+    "Marketing:\ndiscretionary",
+    680.9366666666667
+   ]
+  ],
+  "lastNeg": true,
+  "dur": 10.44,
+  "t0now": 672.32
+ },
+ {
+  "id": "BODY_25_R4_LINE",
+  "type": "line",
+  "t0": 688.923,
+  "lines": [
+   [
+    "anything that your customer can easily choose to cut",
+    [
+     689.0226666666666,
+     689.3036666666667,
+     689.4246666666666,
+     689.5646666666667,
+     689.9466666666667,
+     690.1686666666667,
+     690.5296666666667,
+     690.7916666666666,
+     690.9316666666667
+    ]
+   ],
+   [
+    "is going to be less durable.",
+    [
+     691.3336666666667,
+     691.4146666666667,
+     691.5746666666666,
+     691.6556666666667,
+     692.0776666666667,
+     692.2786666666667
+    ],
+    [
+     4,
+     6
+    ]
+   ]
+  ],
+  "dur": 3.939
+ },
+ {
+  "id": "BODY_26_R4_METRIC",
+  "t0": 692.76,
+  "dur": 14.08,
+  "t0now": 691.44,
+  "full": true,
+  "pip": true,
+  "type": "lever26",
+  "title": "Operating leverage",
+  "tTitle": 694.67,
+  "tSub": 696.62,
+  "tAll": 700.2,
+  "tRisk": 702.51,
+  "tPill": 702.83,
+  "pill": "High = more cash risk",
+  "viz": true
+ },
+ {
+  "id": "BODY_27_R5_CHAPTER",
+  "type": "chapter",
+  "t0": 730.96,
+  "n": 5,
+  "icon": "bank",
+  "title": "Debt service",
+  "dur": 3.36,
+  "t0now": 730.04
+ },
+ {
+  "id": "BODY_28_R5_STRAW",
+  "type": "line",
+  "t0": 743.234,
+  "lines": [
+   [
+    "the debt service ends up being",
+    [
+     743.3336666666665,
+     743.6746666666666,
+     743.8756666666668,
+     744.2376666666668,
+     744.3776666666668,
+     744.4786666666666
+    ]
+   ],
+   [
+    "the straw that broke the camel's back.",
+    [
+     744.9406666666667,
+     745.3626666666668,
+     745.5836666666665,
+     745.7246666666666,
+     745.9256666666668,
+     746.0066666666665,
+     746.3276666666667
+    ],
+    [
+     1,
+     7
+    ]
+   ]
+  ],
+  "dur": 3.336
+ },
+ {
+  "id": "BODY_29_R5_STACK",
+  "type": "list",
+  "t0": 752.36,
+  "kicker": "All stacked together",
+  "items": [
+   [
+    "Seasonal + long\ncash cycle",
+    754.4656666666667
+   ],
+   [
+    "Buying equipment\nas you grow",
+    757.3586666666665
+   ],
+   [
+    "$30K fixed debt\nservice every month",
+    760.5136666666668
+   ]
+  ],
+  "lastNeg": true,
+  "dur": 11.52,
+  "full": true,
+  "pip": true,
+  "t0now": 751.44
+ },
+ {
+  "id": "BODY_30_R5_METRIC",
+  "t0": 767.84,
+  "dur": 10.48,
+  "t0now": 766.92,
+  "full": true,
+  "pip": true,
+  "type": "dscr30",
+  "tTitle": 769.04,
+  "tAcr": 770.92,
+  "tEbitda": 774.75,
+  "tDivide": 775.22,
+  "tDebt": 776.04,
+  "tPrin": 777.13,
+  "tInt": 777.57,
+  "viz": true
+ },
+ {
+  "id": "BODY_31_R5_TARGETS",
+  "type": "calc",
+  "t0": 796.48,
+  "kicker": "DSCR",
+  "rows": [
+   [
+    "Banks tolerate",
+    "1.25–1.5×",
+    796.7836666666667
+   ],
+   [
+    "I recommend",
+    "2–3×",
+    804.9046666666667,
+    "acc"
+   ],
+   [
+    "Debt service",
+    "$30K / mo",
+    811.4906666666667
+   ]
+  ],
+  "result": {
+   "label": "Cash flow",
+   "steps": [
+    [
+     "≥ $60K / mo",
+     815.2706666666666
+    ]
+   ]
+  },
+  "dur": 19.52,
+  "full": true,
+  "pip": true,
+  "t0now": 795.16
+ },
+ {
+  "id": "BODY_32_R5_MINDSET",
+  "type": "line",
+  "t0": 820.935,
+  "lines": [
+   [
+    "switching from a growth mindset to a margin mindset.",
+    [
+     821.0346666666667,
+     821.3966666666664,
+     821.5766666666667,
+     821.6776666666667,
+     821.9986666666666,
+     822.6426666666666,
+     822.8026666666667,
+     822.9036666666667,
+     823.5066666666665
+    ],
+    [
+     7,
+     9
+    ]
+   ]
+  ],
+  "dur": 3.054
+ },
+ {
+  "id": "BODY_33_R5_GROWTH",
+  "type": "line",
+  "t0": 830.096,
+  "lines": [
+   [
+    "Growth is expensive. It's hard. It's not guaranteed.",
+    [
+     830.1956666666665,
+     830.4566666666666,
+     830.5766666666667,
+     831.3196666666665,
+     831.5206666666666,
+     831.9226666666667,
+     832.1236666666666,
+     832.3236666666667
+    ],
+    [
+     0,
+     3
+    ]
+   ]
+  ],
+  "dur": 2.931
+ },
+ {
+  "id": "BODY_34_R5_PLAN",
+  "type": "list",
+  "t0": 838.6,
+  "kicker": "Instead",
+  "items": [
+   [
+    "Squeeze the revenue\nyou already have",
+    840.9256666666668
+   ],
+   [
+    "Crush the debt balance",
+    842.7556666666666
+   ],
+   [
+    "Then grow without\nthe debt burden",
+    846.1926666666666
+   ]
+  ],
+  "dur": 12.56,
+  "t0now": 837.28
+ },
+ {
+  "id": "BODY_35_RECAP",
+  "type": "recap",
+  "t0": 851.16,
+  "title": "5 reasons a profitable business\ncan still run out of cash",
+  "titleWords": [
+   851.6776666666667,
+   851.9996666666668,
+   852.4416666666667,
+   852.5626666666668,
+   853.1046666666666,
+   853.6876666666668,
+   853.8686666666666,
+   854.0696666666665,
+   854.2106666666666,
+   854.3316666666666,
+   854.3916666666667
+  ],
+  "dur": 3.76,
+  "t0now": 849.84
+ },
+ {
+  "id": "BODY_36_END",
+  "type": "end",
+  "t0": 854.92,
+  "l1": "NEXT: THE 8 LEVELS OF BUSINESS",
+  "l2": "Where your business stands and what it's worth",
+  "dur": 5.36,
+  "t0now": 853.6
+ }
+]

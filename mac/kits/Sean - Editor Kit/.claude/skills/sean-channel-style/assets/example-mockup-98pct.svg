@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <radialGradient id="stageLight" gradientUnits="userSpaceOnUse" cx="960" cy="430" r="1380">
+      <stop offset="0" stop-color="#1C201C"/><stop offset="1" stop-color="#0A0B0A"/>
+    </radialGradient>
+    <style>
+      .display { font-family: Montserrat, 'Inter', Arial, sans-serif; font-weight: 800; letter-spacing: -0.025em; }
+      .body    { font-family: Inter, Arial, sans-serif; font-weight: 600; }
+      .kicker  { font-family: Inter, Arial, sans-serif; font-weight: 700; letter-spacing: 0.22em; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#stageLight)"/>
+  <!-- Test scene: "98% of people who try trading never make it" - split: 98 fail / 2 make it, as a crowd of 50 figures -->
+  <text x="960" y="160" text-anchor="middle" class="kicker" font-size="30" fill="#52E700">THE BRUTAL REALITY</text>
+  <text x="960" y="250" text-anchor="middle" class="display" font-size="64" fill="#F3F4EF">98% never make it</text>
+  <g id="crowd">
+    <!-- 10 x 5 figures; the last one green -->
+    <g fill="#F3F4EF" fill-opacity="0.28">
+      <circle cx="560" cy="420" r="22"/><circle cx="650" cy="420" r="22"/><circle cx="740" cy="420" r="22"/><circle cx="830" cy="420" r="22"/><circle cx="920" cy="420" r="22"/>
+      <circle cx="1010" cy="420" r="22"/><circle cx="1100" cy="420" r="22"/><circle cx="1190" cy="420" r="22"/><circle cx="1280" cy="420" r="22"/><circle cx="1370" cy="420" r="22"/>
+      <circle cx="560" cy="540" r="22"/><circle cx="650" cy="540" r="22"/><circle cx="740" cy="540" r="22"/><circle cx="830" cy="540" r="22"/><circle cx="920" cy="540" r="22"/>
+      <circle cx="1010" cy="540" r="22"/><circle cx="1100" cy="540" r="22"/><circle cx="1190" cy="540" r="22"/><circle cx="1280" cy="540" r="22"/><circle cx="1370" cy="540" r="22"/>
+      <circle cx="560" cy="660" r="22"/><circle cx="650" cy="660" r="22"/><circle cx="740" cy="660" r="22"/><circle cx="830" cy="660" r="22"/><circle cx="920" cy="660" r="22"/>
+      <circle cx="1010" cy="660" r="22"/><circle cx="1100" cy="660" r="22"/><circle cx="1190" cy="660" r="22"/><circle cx="1280" cy="660" r="22"/><circle cx="1370" cy="660" r="22"/>
+      <circle cx="560" cy="780" r="22"/><circle cx="650" cy="780" r="22"/><circle cx="740" cy="780" r="22"/><circle cx="830" cy="780" r="22"/><circle cx="920" cy="780" r="22"/>
+      <circle cx="1010" cy="780" r="22"/><circle cx="1100" cy="780" r="22"/><circle cx="1190" cy="780" r="22"/><circle cx="1280" cy="780" r="22"/>
+    </g>
+    <circle cx="1370" cy="780" r="22" fill="#52E700"/>
+    <circle cx="1370" cy="780" r="44" fill="none" stroke="#52E700" stroke-width="3" stroke-opacity="0.5"/>
+  </g>
+  <text x="1370" y="860" text-anchor="middle" class="body" font-size="28" fill="#52E700">the 2%</text>
+  <text x="960" y="940" text-anchor="middle" class="body" font-size="34" fill="#F3F4EF" fill-opacity="0.75">of people who try trading</text>
+</svg>

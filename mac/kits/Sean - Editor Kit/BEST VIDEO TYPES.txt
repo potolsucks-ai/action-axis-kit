@@ -1,0 +1,36 @@
+SEAN EDITOR KIT - WHAT VIDEOS IT WORKS BEST ON
+===============================================
+
+Built from: "7 Years of Brutal Trading" (1080p 25 fps, 46 Dynamic Link comps, 3 review rounds by the senior editor).
+
+BEST RESULTS ON
+---------------
+1. Trading-lesson and trading-story videos, 10-25 minutes: "what I learned", mistakes, psychology, risk, discipline,
+   prop-firm accounts, losing streaks, systems. The 37 approved practical scene patterns (charts, gauges, receipts,
+   balance scales, lesson cards with a 9-node tracker, timelines) were made for these.
+2. Lesson / list videos ("7 lessons", "5 rules", "the one system"): lesson cards + roadmap carry the structure.
+3. One speaker talking to camera, with some screen-share chart demos (no full-screen graphics over the demos).
+4. Calm, "brutal honesty" coaching tone: smooth, unhurried motion, dark stage, Simply Green for the one thing that matters.
+5. Videos with a coaching / 1-on-1 call to action.
+
+WORKS, BUT CHANGE THINGS FIRST
+------------------------------
+- Live-trade / chart-walkthrough videos that are mostly screen recording: keep graphics light; plan the screen-share layout
+  with the senior editor.
+- Shorts / Reels (9:16): rebuild the layouts for vertical; keep key-line captions.
+- Interview / podcast episodes with a guest: decide two-person framing first.
+- Density: animate only the important lines and the moments he looks down (house rule). Do not put a graphic every 10 s.
+
+NOT A GOOD FIT
+--------------
+- Other clients' videos (Mark's paper/amber/red-pen look, Pierre's light/burgundy look, etc.). Use that client's kit.
+- Hype / signal-selling style edits with red/green flashes, shake, glitch or whip pans - none of these are in the brand.
+  Losses are shown in Off White, never red.
+- Anything that reads as financial advice or shows numbers Sean did not say.
+
+WHAT TO HAVE READY FOR A GOOD RESULT
+------------------------------------
+- The A-roll + script / talking points, and any chart screenshots or screen recordings he refers to.
+- Fonts: Montserrat ExtraBold + Inter (Montserrat was missing on the build PC - install it).
+- The SFX folder (soft whoosh / hit / pop) and a music decision (none was used on 7 Years - ask the senior editor).
+- Export: 1080p 25 fps H.264, dialogue about -14 LUFS (file naming / upload route: ask the senior editor).

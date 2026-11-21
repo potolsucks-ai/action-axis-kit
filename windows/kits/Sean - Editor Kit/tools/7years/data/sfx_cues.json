@@ -1,0 +1,754 @@
+[
+ {
+  "kind": "whoosh_a",
+  "t": 3.6,
+  "track": 2,
+  "why": "whoosh into 02_Hook_WeekPnL",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 6.44,
+  "track": 2,
+  "why": "whoosh into 03_Hook_Students",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 11.04,
+  "track": 2,
+  "why": "whoosh into 04_Hook_98pct",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 18.4,
+  "track": 2,
+  "why": "whoosh into 05_Hook_Roadmap",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 28.48,
+  "track": 2,
+  "why": "whoosh into 06_L1_Card",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "hit_soft",
+  "t": 29.04,
+  "track": 3,
+  "why": "hit under the whoosh, 06_L1_Card card lands",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/hit_soft_-21dB.wav",
+  "dur": 1.6
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 36.72,
+  "track": 2,
+  "why": "whoosh into 07_L1_StrategyHopping",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 59.6,
+  "track": 2,
+  "why": "whoosh into 09_L1_Golf_40Swings",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 72.64,
+  "track": 2,
+  "why": "whoosh into 10_L1_Indicators_Chart",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "pop_soft",
+  "t": 100.32,
+  "track": 3,
+  "why": "pop, 12_L1_Bubble_ICT in",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 105.6,
+  "track": 2,
+  "why": "whoosh into 13_L1_Curve_StickWithIt",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 112.28,
+  "track": 2,
+  "why": "whoosh into 14_L1_Cycle_Switching",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 141.12,
+  "track": 2,
+  "why": "whoosh into 16_L1_Timeline_OneYear",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 423.44,
+  "track": 2,
+  "why": "whoosh into 17_L2_Card",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "hit_soft",
+  "t": 424.24,
+  "track": 3,
+  "why": "hit under the whoosh, 17_L2_Card card lands",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/hit_soft_-21dB.wav",
+  "dur": 1.6
+ },
+ {
+  "kind": "pop_soft",
+  "t": 431.28,
+  "track": 3,
+  "why": "pop, 18_L2_Bubble_TryTrading in",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 439.68,
+  "track": 2,
+  "why": "whoosh into 19_L2_Expectation_Reality",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "pop_soft",
+  "t": 458.96,
+  "track": 3,
+  "why": "pop, 20_L2_Gauge_Commitment in",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 473.84,
+  "track": 2,
+  "why": "whoosh into 21_L2_Balance_40k",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "pop_soft",
+  "t": 490.24,
+  "track": 3,
+  "why": "pop, 22_L2_Gauge_FullPort in",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "pop_soft",
+  "t": 497.44,
+  "track": 3,
+  "why": "pop, 23_L2_Bubble_ITried in",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 508.24,
+  "track": 2,
+  "why": "whoosh into 24_L2_Gauge_Fastball",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 552.32,
+  "track": 2,
+  "why": "whoosh into 29_L2_Clock_OneHour",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 568.4,
+  "track": 2,
+  "why": "whoosh into 30_L2_Education_Progress",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 576.52,
+  "track": 2,
+  "why": "whoosh into 31_L2_Curve_Devoted",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 582.6,
+  "track": 2,
+  "why": "whoosh into 32_L2_Habit_EveryDay",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 604.12,
+  "track": 2,
+  "why": "whoosh into 34_L3_Card",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "hit_soft",
+  "t": 604.92,
+  "track": 3,
+  "why": "hit under the whoosh, 34_L3_Card card lands",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/hit_soft_-21dB.wav",
+  "dur": 1.6
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 621.2,
+  "track": 2,
+  "why": "whoosh into 35_L3_Signals_Subscription",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "pop_soft",
+  "t": 636.36,
+  "track": 3,
+  "why": "pop, 36_L3_Bubble_CopyMe in",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "pop_soft",
+  "t": 643.16,
+  "track": 3,
+  "why": "pop, 37_L3_PriceTag_20k in",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 654.8,
+  "track": 2,
+  "why": "whoosh into 38_L3_Phone_Signals",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 684.96,
+  "track": 2,
+  "why": "whoosh into 40_L3_Balance_Friend20k",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 695.92,
+  "track": 2,
+  "why": "whoosh into 41_L3_Versus_Accountability",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 707.84,
+  "track": 2,
+  "why": "whoosh into 42_L3_Phone_FlashyFeed",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 732.48,
+  "track": 2,
+  "why": "whoosh into 43_L3_Flow_FundLifestyle",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 737.2,
+  "track": 2,
+  "why": "whoosh into 44_L3_List_DontTrade",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 749.92,
+  "track": 2,
+  "why": "whoosh into 46_L3_Icons_NotFlashy",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 776.24,
+  "track": 2,
+  "why": "whoosh into 48_L3_Checklist_Coach",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 889.48,
+  "track": 2,
+  "why": "whoosh into 50_L3_List_HowICoach",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "pop_soft",
+  "t": 912.04,
+  "track": 3,
+  "why": "pop, 51_CTA_Coaching arrow circle",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 928.48,
+  "track": 2,
+  "why": "whoosh into 52_L4_Card",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "hit_soft",
+  "t": 929.04,
+  "track": 3,
+  "why": "hit under the whoosh, 52_L4_Card card lands",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/hit_soft_-21dB.wav",
+  "dur": 1.6
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 933.4,
+  "track": 2,
+  "why": "whoosh into 53_L4_98pct_Callback",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 946.56,
+  "track": 2,
+  "why": "whoosh into 54_L4_Split_80pct",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 951.04,
+  "track": 2,
+  "why": "whoosh into 55_L4_List_First2Years",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 986.8,
+  "track": 2,
+  "why": "whoosh into 57_L4_Gauge_Attachment",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1013.8,
+  "track": 2,
+  "why": "whoosh into 58_L4_ProspectTheory_Scale",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1040.96,
+  "track": 2,
+  "why": "whoosh into 60_L4_Curve_Process",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1060.28,
+  "track": 2,
+  "why": "whoosh into 62_L4_List_NotWinsLosses",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1076.08,
+  "track": 2,
+  "why": "whoosh into 63_L5_Card",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "hit_soft",
+  "t": 1076.64,
+  "track": 3,
+  "why": "hit under the whoosh, 63_L5_Card card lands",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/hit_soft_-21dB.wav",
+  "dur": 1.6
+ },
+ {
+  "kind": "pop_soft",
+  "t": 1087.64,
+  "track": 3,
+  "why": "pop, 64_L5_Spark_StudentUp in",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1092.64,
+  "track": 2,
+  "why": "whoosh into 65_L5_Risk_SizedUp",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1102.0,
+  "track": 2,
+  "why": "whoosh into 66_L5_Week_Inauguration",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "pop_soft",
+  "t": 1116.96,
+  "track": 3,
+  "why": "pop, 67_L5_Gauge_Confidence in",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1127.0,
+  "track": 2,
+  "why": "whoosh into 68_L5_Chart_Tweet",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1156.56,
+  "track": 2,
+  "why": "whoosh into 70_L5_Shocks_Events",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1166.96,
+  "track": 2,
+  "why": "whoosh into 71_L5_Chart_ElonTweet",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1184.72,
+  "track": 2,
+  "why": "whoosh into 72_L5_Risk_KnowYourRisk",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1203.0,
+  "track": 2,
+  "why": "whoosh into 73_L5_Stop_NormalPrice",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1236.72,
+  "track": 2,
+  "why": "whoosh into 76_L6_Card",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "hit_soft",
+  "t": 1237.28,
+  "track": 3,
+  "why": "hit under the whoosh, 76_L6_Card card lands",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/hit_soft_-21dB.wav",
+  "dur": 1.6
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1248.6,
+  "track": 2,
+  "why": "whoosh into 77_L6_Pie_AllIn",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1270.08,
+  "track": 2,
+  "why": "whoosh into 78_L6_Balance_37k",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1292.2,
+  "track": 2,
+  "why": "whoosh into 81_L6_Phone_SocialMedia",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1305.2,
+  "track": 2,
+  "why": "whoosh into 82_L6_Balance_LoseItAll",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1312.52,
+  "track": 2,
+  "why": "whoosh into 83_L6_Spike_LuckyStreak",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1338.16,
+  "track": 2,
+  "why": "whoosh into 85_L6_Versus_Goal",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1349.08,
+  "track": 2,
+  "why": "whoosh into 86_L6_List_Rules",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "pop_soft",
+  "t": 1357.92,
+  "track": 3,
+  "why": "pop, 87_L6_Video_LinkEnd in",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1368.96,
+  "track": 2,
+  "why": "whoosh into 88_L6_Icons_LongTerm",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1380.76,
+  "track": 2,
+  "why": "whoosh into 89_L6_Curve_10Years",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1386.24,
+  "track": 2,
+  "why": "whoosh into 90_L7_Card",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "hit_soft",
+  "t": 1386.8,
+  "track": 3,
+  "why": "hit under the whoosh, 90_L7_Card card lands",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/hit_soft_-21dB.wav",
+  "dur": 1.6
+ },
+ {
+  "kind": "pop_soft",
+  "t": 1406.6,
+  "track": 3,
+  "why": "pop, 92_L7_Post_40to1 in",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "pop_soft",
+  "t": 1421.92,
+  "track": 3,
+  "why": "pop, 93_L7_Post_120to1 in",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "pop_soft",
+  "t": 1437.88,
+  "track": 3,
+  "why": "pop, 94_L7_Post_StayAway in",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1452.48,
+  "track": 2,
+  "why": "whoosh into 95_L7_LosingStreak",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1478.32,
+  "track": 2,
+  "why": "whoosh into 98_L7_Habit_Every3Weeks",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1500.28,
+  "track": 2,
+  "why": "whoosh into 100_L7_RiskReward",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1513.76,
+  "track": 2,
+  "why": "whoosh into 101_L7_Meters_WinRateConfidence",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1530.6,
+  "track": 2,
+  "why": "whoosh into 102_L8_Card",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "hit_soft",
+  "t": 1531.36,
+  "track": 3,
+  "why": "hit under the whoosh, 102_L8_Card card lands",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/hit_soft_-21dB.wav",
+  "dur": 1.6
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1535.68,
+  "track": 2,
+  "why": "whoosh into 103_L8_Flow_CompanyMoney",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "pop_soft",
+  "t": 1600.4,
+  "track": 3,
+  "why": "pop, 104_CTA_TPT_Code arrow circle",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1754.12,
+  "track": 2,
+  "why": "whoosh into 105_L8_Resets_Receipts",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1771.68,
+  "track": 2,
+  "why": "whoosh into 106_L8_ROI_Game",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1787.64,
+  "track": 2,
+  "why": "whoosh into 107_L9_Card",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "hit_soft",
+  "t": 1788.4,
+  "track": 3,
+  "why": "hit under the whoosh, 107_L9_Card card lands",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/hit_soft_-21dB.wav",
+  "dur": 1.6
+ },
+ {
+  "kind": "whoosh_a",
+  "t": 1796.88,
+  "track": 2,
+  "why": "whoosh into 108_L9_List_Discipline",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_a_-21dB.wav",
+  "dur": 1.802
+ },
+ {
+  "kind": "whoosh_c",
+  "t": 1812.56,
+  "track": 2,
+  "why": "whoosh into 109_L9_98pct_Be2pct",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/whoosh_c_-21dB.wav",
+  "dur": 1.667
+ },
+ {
+  "kind": "pop_soft",
+  "t": 1823.0,
+  "track": 3,
+  "why": "pop, 110_L9_Video_EndScreen in",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ },
+ {
+  "kind": "pop_soft",
+  "t": 1847.08,
+  "track": 3,
+  "why": "pop, 111_CTA_Outro arrow circle",
+  "file": "F:/Adobe PR X Claude/7 years if brutal trading/SFX/pop_soft_-21dB.wav",
+  "dur": 0.231
+ }
+]

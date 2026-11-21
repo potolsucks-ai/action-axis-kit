@@ -1,0 +1,1164 @@
+[
+ {
+  "name": "STEP01_Card",
+  "card": "typography/title-demote-to-label",
+  "t0": 47.2,
+  "t1": 50.0,
+  "tpl": "STEP",
+  "board": false,
+  "num": "STEP 01",
+  "title": "Define your ICP",
+  "beats": [
+   47.2
+  ]
+ },
+ {
+  "name": "IMPACT01_SalesNotViews",
+  "card": "typography/lead-word-zoom-assemble + strike",
+  "t0": 50.0,
+  "t1": 52.7,
+  "tpl": "KINETIC",
+  "board": false,
+  "head": "Sales",
+  "sub": "not random views",
+  "strike": "views",
+  "beats": [
+   50.22,
+   51.1
+  ]
+ },
+ {
+  "name": "IMPACT02_KnownLikedTrusted",
+  "card": "typography/pill-slot-cycle",
+  "t0": 53.9,
+  "t1": 57.2,
+  "tpl": "PILLS",
+  "board": false,
+  "label": "YOUR ICP",
+  "items": [
+   "Known",
+   "Liked",
+   "Trusted"
+  ],
+  "beats": [
+   54.18,
+   54.84,
+   55.6
+  ]
+ },
+ {
+  "name": "IMPACT21_BestCustomers",
+  "tpl": "KINETIC",
+  "t0": 63.28,
+  "t1": 66.2,
+  "beats": [
+   63.56,
+   64.0
+  ],
+  "card": "pass2",
+  "head": "Your best customers",
+  "pill": "customers"
+ },
+ {
+  "name": "IMPACT22_JeremyHaynes",
+  "tpl": "LOWER3",
+  "t0": 80.24,
+  "t1": 83.52,
+  "beats": [
+   80.52
+  ],
+  "card": "pass2",
+  "tag": "EXAMPLE",
+  "text": "Jeremy Haynes"
+ },
+ {
+  "name": "IMPACT03_ICPSheetLower3",
+  "card": "ui-entrance/list-reveal (lower third)",
+  "t0": 90.3,
+  "t1": 94.8,
+  "tpl": "LOWER3",
+  "board": false,
+  "tag": "FREE",
+  "text": "ICP sheet in the description",
+  "beats": [
+   90.52
+  ]
+ },
+ {
+  "name": "IMPACT04_FilterKLT",
+  "card": "ui-entrance/bezier-source-converge-merge + interaction/chip-grid-single-select",
+  "t0": 104.8,
+  "t1": 111.7,
+  "tpl": "FILTER",
+  "board": false,
+  "label": "THE FILTER",
+  "items": [
+   "Know me",
+   "Like me",
+   "Trust me"
+  ],
+  "beats": [
+   105.0,
+   109.64,
+   110.31,
+   110.99
+  ]
+ },
+ {
+  "name": "IMPACT05_KLTMap",
+  "card": "ui-entrance/list-reveal",
+  "t0": 111.6,
+  "t1": 118.6,
+  "tpl": "MAP3",
+  "board": false,
+  "label": "WHERE IT COMES FROM",
+  "rows": [
+   [
+    "Known",
+    "Views"
+   ],
+   [
+    "Liked",
+    "Personality"
+   ],
+   [
+    "Trusted",
+    "Proof"
+   ]
+  ],
+  "beats": [
+   111.75,
+   113.47,
+   116.29
+  ]
+ },
+ {
+  "name": "IMPACT06_ProofLevels",
+  "card": "data/gauge-readout-moves (3-step meter)",
+  "t0": 119.1,
+  "t1": 134.4,
+  "tpl": "LEVELS",
+  "board": false,
+  "label": "THREE LEVELS OF PROOF",
+  "rows": [
+   "What you say",
+   "What others say",
+   "What your ICP experiences"
+  ],
+  "tags": [
+   "WEAKEST",
+   "BETTER",
+   "BEST"
+  ],
+  "beats": [
+   121.59,
+   125.78,
+   129.92
+  ]
+ },
+ {
+  "name": "IMPACT23_ProofInPractice",
+  "tpl": "MAP3",
+  "t0": 136.4,
+  "t1": 156.84,
+  "beats": [
+   136.68,
+   143.48,
+   152.84
+  ],
+  "card": "pass2",
+  "label": "PROOF IN PRACTICE",
+  "rows": [
+   [
+    "Level 1",
+    "I tell you"
+   ],
+   [
+    "Level 2",
+    "A friend tells you"
+   ],
+   [
+    "Level 3",
+    "You get results"
+   ]
+  ]
+ },
+ {
+  "name": "STEP02_Card",
+  "card": "typography/title-demote-to-label",
+  "t0": 164.75,
+  "t1": 167.55,
+  "tpl": "STEP",
+  "board": false,
+  "num": "STEP 02",
+  "title": "The 3-6 month lag",
+  "beats": [
+   164.75
+  ]
+ },
+ {
+  "name": "IMPACT07_15_85",
+  "card": "data/chart-live-moves (split bar)",
+  "t0": 176.0,
+  "t1": 184.8,
+  "tpl": "SPLIT",
+  "board": false,
+  "segs": [
+   [
+    15,
+    "TODAY"
+   ],
+   [
+    85,
+    "IN 3-6 MONTHS"
+   ]
+  ],
+  "beats": [
+   176.26,
+   181.74
+  ]
+ },
+ {
+  "name": "IMPACT24_TrustOverTime",
+  "tpl": "KINETIC",
+  "t0": 248.16,
+  "t1": 252.44,
+  "beats": [
+   248.48,
+   250.44
+  ],
+  "card": "pass2",
+  "head": "Trust is over time",
+  "pill": "time"
+ },
+ {
+  "name": "IMPACT25_WhenTheyKnowYou",
+  "tpl": "PILLS",
+  "t0": 257.76,
+  "t1": 266.12,
+  "beats": [
+   258.08,
+   259.92,
+   263.12
+  ],
+  "card": "pass2",
+  "label": "WHEN THEY ALREADY KNOW YOU",
+  "items": [
+   "Easier close",
+   "Stay longer",
+   "Better results"
+  ]
+ },
+ {
+  "name": "IMPACT08_Trap",
+  "card": "effects/impact-feedback (mistake card)",
+  "t0": 273.4,
+  "t1": 276.6,
+  "tpl": "METRIC",
+  "board": false,
+  "big": "Changing strategy",
+  "label": "THE BIGGEST TRAP",
+  "beats": [
+   273.65
+  ]
+ },
+ {
+  "name": "IMPACT09_MQLs",
+  "card": "data/gauge-readout-moves (metric card)",
+  "t0": 298.9,
+  "t1": 302.4,
+  "tpl": "METRIC",
+  "board": false,
+  "big": "MQLs",
+  "label": "THE GOLDEN METRIC",
+  "sub": "MARKETING QUALIFIED LEADS",
+  "beats": [
+   299.18
+  ]
+ },
+ {
+  "name": "IMPACT26_CallsFromICP",
+  "tpl": "KINETIC",
+  "t0": 307.6,
+  "t1": 315.92,
+  "beats": [
+   307.88,
+   313.52
+  ],
+  "card": "pass2",
+  "head": "Booked calls",
+  "sub": "from your ICP"
+ },
+ {
+  "name": "IMPACT27_LikeForLike",
+  "tpl": "MAP3",
+  "t0": 347.6,
+  "t1": 354.64,
+  "beats": [
+   347.88,
+   350.64
+  ],
+  "card": "pass2",
+  "label": "COMPARE LIKE FOR LIKE",
+  "rows": [
+   [
+    "Top of funnel",
+    "Views"
+   ],
+   [
+    "Bottom of funnel",
+    "MQLs"
+   ]
+  ]
+ },
+ {
+  "name": "IMPACT10_TrackingLink",
+  "card": "interaction/type-and-filter (typed URL)",
+  "t0": 383.9,
+  "t1": 389.2,
+  "tpl": "TYPE",
+  "board": false,
+  "label": "ONE LINK PER VIDEO",
+  "text": "yourwebsite.com/yt/147",
+  "beats": [
+   384.29
+  ]
+ },
+ {
+  "name": "IMPACT28_NewSubs",
+  "tpl": "METRIC",
+  "t0": 403.36,
+  "t1": 407.68,
+  "beats": [
+   403.68
+  ],
+  "card": "pass2",
+  "label": "METRIC 01",
+  "big": "New subscribers",
+  "sub": "NEW PEOPLE IN YOUR WORLD"
+ },
+ {
+  "name": "IMPACT58_NewPeople",
+  "tpl": "KINETIC",
+  "t0": 428.4,
+  "t1": 432.76,
+  "beats": [
+   428.68,
+   430.36
+  ],
+  "card": "pass2",
+  "head": "New people",
+  "sub": "entering the 3 to 6 month cycle"
+ },
+ {
+  "name": "IMPACT29_CommentLadder",
+  "tpl": "LEVELS",
+  "t0": 442.88,
+  "t1": 451.72,
+  "beats": [
+   443.16,
+   445.36,
+   448.52
+  ],
+  "card": "pass2",
+  "label": "METRIC 02  COMMENTS",
+  "rows": [
+   "Like",
+   "Send to a friend",
+   "Comment"
+  ],
+  "tags": [
+   "COMMON",
+   "MORE",
+   "RAREST"
+  ]
+ },
+ {
+  "name": "IMPACT30_CommentAnalysis",
+  "tpl": "PILLS",
+  "t0": 483.6,
+  "t1": 498.2,
+  "beats": [
+   483.92,
+   486.08,
+   495.6
+  ],
+  "card": "pass2",
+  "label": "READ THE COMMENTS",
+  "items": [
+   "Recurring topics",
+   "Sentiment",
+   "No reactions"
+  ]
+ },
+ {
+  "name": "IMPACT31_Views",
+  "tpl": "METRIC",
+  "t0": 499.2,
+  "t1": 503.72,
+  "beats": [
+   499.52
+  ],
+  "card": "pass2",
+  "label": "METRIC 03",
+  "big": "Views",
+  "sub": "WHEN YOU ONLY TALK TO YOUR ICP"
+ },
+ {
+  "name": "IMPACT32_AVD",
+  "tpl": "METRIC",
+  "t0": 532.24,
+  "t1": 537.16,
+  "beats": [
+   532.56
+  ],
+  "card": "pass2",
+  "label": "METRIC 04",
+  "big": "Average view duration",
+  "sub": "AND WHO REACHES 70%"
+ },
+ {
+  "name": "IMPACT59_AlreadyWorking",
+  "tpl": "KINETIC",
+  "t0": 585.84,
+  "t1": 589.36,
+  "beats": [
+   586.12,
+   586.96
+  ],
+  "card": "pass2",
+  "head": "Already working",
+  "sub": "during the 3 to 6 months"
+ },
+ {
+  "name": "STEP03_Card",
+  "card": "typography/title-demote-to-label",
+  "t0": 590.45,
+  "t1": 593.25,
+  "tpl": "STEP",
+  "board": false,
+  "num": "STEP 03",
+  "title": "What content should you make",
+  "beats": [
+   590.45
+  ]
+ },
+ {
+  "name": "IMPACT11_Pipeline",
+  "card": "ui-entrance/list-reveal on a flow line",
+  "t0": 605.9,
+  "t1": 612.8,
+  "tpl": "NODES",
+  "board": false,
+  "label": "EVERY VIDEO",
+  "items": [
+   "Idea",
+   "Packaging",
+   "Script",
+   "Edit",
+   "Publish",
+   "Data"
+  ],
+  "beats": [
+   606.22,
+   606.92,
+   608.81,
+   609.69,
+   611.11,
+   612.0
+  ]
+ },
+ {
+  "name": "IMPACT33_SystemizeEarly",
+  "tpl": "METRIC",
+  "t0": 620.64,
+  "t1": 624.52,
+  "beats": [
+   620.92
+  ],
+  "card": "pass2",
+  "label": "THE KEY MISTAKE",
+  "big": "Systematize from the beginning"
+ },
+ {
+  "name": "IMPACT12_PeopleBuyYou",
+  "card": "typography/lead-word-zoom-assemble",
+  "t0": 638.7,
+  "t1": 641.4,
+  "tpl": "KINETIC",
+  "board": false,
+  "head": "People buy you",
+  "pill": "you",
+  "beats": [
+   638.98
+  ]
+ },
+ {
+  "name": "IMPACT34_IdeaFlow",
+  "tpl": "NODES",
+  "t0": 661.92,
+  "t1": 669.12,
+  "beats": [
+   662.2,
+   663.04,
+   666.12
+  ],
+  "card": "pass2",
+  "label": "KEEP A FLOW OF IDEAS",
+  "items": [
+   "You",
+   "YouTube strategist",
+   "Format"
+  ]
+ },
+ {
+  "name": "IMPACT35_CaptureIdeas",
+  "tpl": "PILLS",
+  "t0": 675.92,
+  "t1": 682.68,
+  "beats": [
+   676.2,
+   677.4,
+   678.44,
+   680.08
+  ],
+  "card": "pass2",
+  "label": "WAYS TO CAPTURE IDEAS",
+  "items": [
+   "Meeting notes",
+   "Voice notes",
+   "Phone notes",
+   "DMs"
+  ]
+ },
+ {
+  "name": "IMPACT36_ReviewIdeas",
+  "tpl": "METRIC",
+  "t0": 694.08,
+  "t1": 698.36,
+  "beats": [
+   694.36
+  ],
+  "card": "pass2",
+  "label": "PART 02",
+  "big": "Check the ideation",
+  "sub": "10 TO 20 IDEAS PER CALL"
+ },
+ {
+  "name": "IMPACT60_TrainYourTeam",
+  "tpl": "KINETIC",
+  "t0": 705.68,
+  "t1": 709.4,
+  "beats": [
+   705.96,
+   707.2
+  ],
+  "card": "pass2",
+  "head": "Train your team",
+  "pill": "team"
+ },
+ {
+  "name": "IMPACT37_OneVideo",
+  "tpl": "NODES",
+  "t0": 742.32,
+  "t1": 751.2,
+  "beats": [
+   742.6,
+   744.0,
+   747.0,
+   748.6
+  ],
+  "card": "pass2",
+  "label": "ONE VIDEO",
+  "items": [
+   "Idea",
+   "Script",
+   "Record",
+   "Edit"
+  ]
+ },
+ {
+  "name": "IMPACT38_IdeaIsTheLimit",
+  "tpl": "KINETIC",
+  "t0": 762.04,
+  "t1": 765.28,
+  "beats": [
+   762.32,
+   763.28
+  ],
+  "card": "pass2",
+  "head": "Your idea is the limit",
+  "pill": "limit"
+ },
+ {
+  "name": "IMPACT39_ThreeWaysVolume",
+  "tpl": "LEVELS",
+  "t0": 792.16,
+  "t1": 802.16,
+  "beats": [
+   792.48,
+   797.64
+  ],
+  "card": "pass2",
+  "label": "APPROACHING VOLUME",
+  "rows": [
+   "Random volume",
+   "More of the top 10%"
+  ],
+  "tags": [
+   "WORST",
+   "COMMON ADVICE"
+  ]
+ },
+ {
+  "name": "IMPACT40_HundredVideos",
+  "tpl": "GRID",
+  "t0": 809.44,
+  "t1": 830.4,
+  "beats": [
+   809.76,
+   823.68,
+   829.0
+  ],
+  "card": "pass2",
+  "label": "100 VIDEOS",
+  "n": 10,
+  "lit": [
+   3,
+   17,
+   22,
+   38,
+   45,
+   51,
+   66,
+   72,
+   89,
+   94
+  ],
+  "note": "SAME 10 AGAIN"
+ },
+ {
+  "name": "IMPACT13_70_20_10",
+  "card": "data/chart-live-moves (stacked bar)",
+  "t0": 841.5,
+  "t1": 853.2,
+  "tpl": "SPLIT",
+  "board": false,
+  "segs": [
+   [
+    70,
+    "WHAT ALREADY WORKS"
+   ],
+   [
+    20,
+    "ADJACENT"
+   ],
+   [
+    10,
+    "NEW WILD IDEAS"
+   ]
+  ],
+  "beats": [
+   841.83,
+   847.18,
+   850.38
+  ]
+ },
+ {
+  "name": "IMPACT14_ViewsNoSales",
+  "card": "data/chart-live-moves (callback to hook)",
+  "t0": 872.5,
+  "t1": 877.4,
+  "tpl": "CHART",
+  "board": false,
+  "up": "VIEWS",
+  "flat": "SALES",
+  "beats": [
+   875.33,
+   876.2
+  ]
+ },
+ {
+  "name": "IMPACT61_Banger",
+  "tpl": "METRIC",
+  "t0": 904.0,
+  "t1": 907.76,
+  "beats": [
+   904.28
+  ],
+  "card": "pass2",
+  "label": "WHEN YOU GET A",
+  "big": "Banger"
+ },
+ {
+  "name": "IMPACT41_AfterABanger",
+  "tpl": "MAP3",
+  "t0": 917.2,
+  "t1": 923.52,
+  "beats": [
+   917.52,
+   920.12
+  ],
+  "card": "pass2",
+  "label": "AFTER A BANGER",
+  "rows": [
+   [
+    "Not",
+    "Another top funnel video"
+   ],
+   [
+    "Instead",
+    "Middle or bottom funnel"
+   ]
+  ]
+ },
+ {
+  "name": "IMPACT62_SetExpectations",
+  "tpl": "KINETIC",
+  "t0": 938.04,
+  "t1": 941.36,
+  "beats": [
+   938.32,
+   938.76
+  ],
+  "card": "pass2",
+  "head": "Set the right expectations",
+  "pill": "expectations"
+ },
+ {
+  "name": "IMPACT63_YouTubeStudio",
+  "tpl": "METRIC",
+  "t0": 970.04,
+  "t1": 973.32,
+  "beats": [
+   970.32
+  ],
+  "card": "pass2",
+  "label": "YOUR TEAM ONLY SEES",
+  "big": "YouTube Studio"
+ },
+ {
+  "name": "IMPACT42_ShowTeamMQLs",
+  "tpl": "METRIC",
+  "t0": 978.96,
+  "t1": 983.28,
+  "beats": [
+   979.28
+  ],
+  "card": "pass2",
+  "label": "SHOW YOUR TEAM",
+  "big": "MQLs per video",
+  "sub": "ARE WE WINNING"
+ },
+ {
+  "name": "STEP05_Card",
+  "card": "typography/title-demote-to-label",
+  "t0": 1308.55,
+  "t1": 1311.35,
+  "tpl": "STEP",
+  "board": false,
+  "num": "STEP 05",
+  "title": "A conversion machine",
+  "beats": [
+   1308.55
+  ]
+ },
+ {
+  "name": "IMPACT15_DontTrack",
+  "card": "typography/lead-word-zoom-assemble",
+  "t0": 1322.3,
+  "t1": 1325.2,
+  "tpl": "KINETIC",
+  "board": false,
+  "head": "Don't track",
+  "sub": "don't care",
+  "beats": [
+   1322.5,
+   1323.6
+  ]
+ },
+ {
+  "name": "IMPACT16_FivePlaces",
+  "card": "ui-entrance/list-reveal (5 slots)",
+  "t0": 1331.3,
+  "t1": 1334.8,
+  "tpl": "SLOTS",
+  "board": false,
+  "label": "CTAS IN FIVE PLACES",
+  "n": 5,
+  "beats": [
+   1331.55
+  ]
+ },
+ {
+  "name": "IMPACT43_Place1Pinned",
+  "tpl": "METRIC",
+  "t0": 1341.04,
+  "t1": 1344.72,
+  "beats": [
+   1341.32
+  ],
+  "card": "pass2",
+  "label": "CTA PLACE 01",
+  "big": "Pinned comment"
+ },
+ {
+  "name": "IMPACT44_Place2Description",
+  "tpl": "METRIC",
+  "t0": 1373.36,
+  "t1": 1377.04,
+  "beats": [
+   1373.64
+  ],
+  "card": "pass2",
+  "label": "CTA PLACE 02",
+  "big": "Description",
+  "sub": "MOBILE NEEDS A TAP"
+ },
+ {
+  "name": "IMPACT45_TwoCTAs",
+  "tpl": "TIMELINE",
+  "t0": 1394.72,
+  "t1": 1404.2,
+  "beats": [
+   1397.68,
+   1400.6
+  ],
+  "card": "pass2",
+  "label": "CTA PLACE 03  TWO PER VIDEO",
+  "marks": [
+   [
+    0.3333333333333333,
+    "First third"
+   ],
+   [
+    1.0,
+    "End"
+   ]
+  ]
+ },
+ {
+  "name": "IMPACT64_EnoughValue",
+  "tpl": "KINETIC",
+  "t0": 1409.92,
+  "t1": 1414.48,
+  "beats": [
+   1410.24,
+   1412.28
+  ],
+  "card": "pass2",
+  "head": "Enough value",
+  "sub": "before the CTA"
+ },
+ {
+  "name": "IMPACT65_MorePeopleSee",
+  "tpl": "KINETIC",
+  "t0": 1452.16,
+  "t1": 1455.16,
+  "beats": [
+   1452.44,
+   1453.16
+  ],
+  "card": "pass2",
+  "head": "More people see your CTA",
+  "pill": "CTA"
+ },
+ {
+  "name": "IMPACT46_LeadMagnets",
+  "tpl": "KINETIC",
+  "t0": 1458.88,
+  "t1": 1461.56,
+  "beats": [
+   1459.16
+  ],
+  "card": "pass2",
+  "head": "Lead magnets",
+  "sub": "not a hard CTA"
+ },
+ {
+  "name": "IMPACT47_AudienceMatch",
+  "tpl": "MAP3",
+  "t0": 1464.08,
+  "t1": 1486.6,
+  "beats": [
+   1464.4,
+   1480.6
+  ],
+  "card": "pass2",
+  "label": "MATCH THE CTA",
+  "rows": [
+   [
+    "Advanced audience",
+    "Lead magnet"
+   ],
+   [
+    "Beginner audience",
+    "Book a call"
+   ]
+  ]
+ },
+ {
+  "name": "IMPACT48_Place4Bio",
+  "tpl": "METRIC",
+  "t0": 1491.44,
+  "t1": 1495.16,
+  "beats": [
+   1491.76
+  ],
+  "card": "pass2",
+  "label": "CTA PLACE 04",
+  "big": "Channel bio"
+ },
+ {
+  "name": "IMPACT17_LowerThirdDemo",
+  "card": "ui-entrance/list-reveal (live lower third)",
+  "t0": 1510.0,
+  "t1": 1515.0,
+  "tpl": "LOWER3",
+  "board": false,
+  "tag": "FREE",
+  "text": "ICP sheet in the description",
+  "beats": [
+   1510.12
+  ]
+ },
+ {
+  "name": "IMPACT49_TimePassing",
+  "tpl": "METRIC",
+  "t0": 1531.2,
+  "t1": 1535.52,
+  "beats": [
+   1531.52
+  ],
+  "card": "pass2",
+  "label": "CTA MISTAKE",
+  "big": "Showing the time passing"
+ },
+ {
+  "name": "IMPACT50_FreeValue",
+  "tpl": "KINETIC",
+  "t0": 1558.16,
+  "t1": 1562.96,
+  "beats": [
+   1558.48,
+   1560.56
+  ],
+  "card": "pass2",
+  "head": "A CTA is free value",
+  "pill": "value"
+ },
+ {
+  "name": "IMPACT66_FreeRoadmap",
+  "tpl": "METRIC",
+  "t0": 1566.16,
+  "t1": 1569.68,
+  "beats": [
+   1566.48
+  ],
+  "card": "pass2",
+  "label": "ALEX HORMOZI",
+  "big": "Free roadmap"
+ },
+ {
+  "name": "STEP06_Card",
+  "card": "typography/title-demote-to-label",
+  "t0": 1749.5,
+  "t1": 1752.3,
+  "tpl": "STEP",
+  "board": false,
+  "num": "STEP 06",
+  "title": "Iterate faster than you plan",
+  "beats": [
+   1749.5
+  ]
+ },
+ {
+  "name": "IMPACT51_Testing",
+  "tpl": "KINETIC",
+  "t0": 1768.64,
+  "t1": 1773.32,
+  "beats": [
+   1768.96,
+   1770.92
+  ],
+  "card": "pass2",
+  "head": "It's all about testing",
+  "pill": "testing"
+ },
+ {
+  "name": "IMPACT18_SpeedOfAction",
+  "card": "typography/lead-word-zoom-assemble",
+  "t0": 1804.4,
+  "t1": 1807.2,
+  "tpl": "KINETIC",
+  "board": false,
+  "head": "Speed of action",
+  "beats": [
+   1804.67
+  ]
+ },
+ {
+  "name": "IMPACT52_TheLoop",
+  "tpl": "NODES",
+  "t0": 1811.28,
+  "t1": 1824.2,
+  "beats": [
+   1811.56,
+   1819.92,
+   1821.4
+  ],
+  "card": "pass2",
+  "label": "THE LOOP",
+  "items": [
+   "Best assumption",
+   "Run with it",
+   "Iterate"
+  ]
+ },
+ {
+  "name": "IMPACT19_BuildHireTrain",
+  "card": "typography/pill-slot-cycle",
+  "t0": 1840.3,
+  "t1": 1846.0,
+  "tpl": "PILLS",
+  "board": false,
+  "label": "FRACTIONAL HEAD OF MEDIA",
+  "items": [
+   "Build",
+   "Hire",
+   "Train"
+  ],
+  "beats": [
+   1840.52,
+   1841.08,
+   1841.58
+  ]
+ },
+ {
+  "name": "IMPACT53_AnyPlatform",
+  "tpl": "PILLS",
+  "t0": 1852.4,
+  "t1": 1856.36,
+  "beats": [
+   1852.72,
+   1853.2,
+   1853.76
+  ],
+  "card": "pass2",
+  "label": "I LEAD YOUR TEAM",
+  "items": [
+   "YouTube",
+   "Instagram",
+   "Any platform"
+  ]
+ },
+ {
+  "name": "IMPACT54_TheBridge",
+  "tpl": "NODES",
+  "t0": 1868.32,
+  "t1": 1871.68,
+  "beats": [
+   1868.6,
+   1869.6,
+   1870.08
+  ],
+  "card": "pass2",
+  "label": "THE ONE IN BETWEEN",
+  "items": [
+   "Founder",
+   "Bridge",
+   "Content team"
+  ]
+ },
+ {
+  "name": "IMPACT55_TwoLanguages",
+  "tpl": "PILLS",
+  "t0": 1872.0,
+  "t1": 1876.24,
+  "beats": [
+   1872.28,
+   1873.64
+  ],
+  "card": "pass2",
+  "label": "SPEAKS BOTH LANGUAGES",
+  "items": [
+   "Business",
+   "Content"
+  ]
+ },
+ {
+  "name": "IMPACT67_TwoRealities",
+  "tpl": "MAP3",
+  "t0": 1876.48,
+  "t1": 1889.92,
+  "beats": [
+   1876.68,
+   1886.92
+  ],
+  "card": "pass2",
+  "label": "TWO REALITIES",
+  "rows": [
+   [
+    "Editor",
+    "Monday's video"
+   ],
+   [
+    "Founder",
+    "The business"
+   ]
+  ]
+ },
+ {
+  "name": "IMPACT20_100kReprise",
+  "card": "data/odometer-digit-roll (reprise)",
+  "t0": 1915.5,
+  "t1": 1920.0,
+  "tpl": "COUNTER",
+  "board": false,
+  "value": 100000,
+  "label": "PER MONTH",
+  "sub": "NOT A GUARANTEE",
+  "beats": [
+   1915.74,
+   1916.32,
+   1918.76
+  ]
+ },
+ {
+  "name": "IMPACT56_DoneForYou",
+  "tpl": "KINETIC",
+  "t0": 1926.96,
+  "t1": 1933.08,
+  "beats": [
+   1927.24,
+   1931.48
+  ],
+  "card": "pass2",
+  "head": "Done for you agency",
+  "sub": "disconnected from you"
+ },
+ {
+  "name": "IMPACT57_InYourBusiness",
+  "tpl": "KINETIC",
+  "t0": 1948.24,
+  "t1": 1953.16,
+  "beats": [
+   1948.56,
+   1950.76
+  ],
+  "card": "pass2",
+  "head": "Someone in your business",
+  "pill": "business"
+ },
+ {
+  "name": "END_Card",
+  "card": "outro/logo-shrink-wordmark-lockup",
+  "t0": 1965.48,
+  "t1": 1969.48,
+  "tpl": "END",
+  "board": false,
+  "beats": [
+   1965.48
+  ]
+ }
+]

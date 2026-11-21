@@ -1,0 +1,4 @@
+var STILLS_DIR = "motion";
+var STILLS = [["BODY_01_R1_CHAPTER", 0.02], ["BODY_01_R1_CHAPTER", 0.12], ["BODY_01_R1_CHAPTER", 0.22], ["BODY_01_R1_CHAPTER", 0.32], ["BODY_01_R1_CHAPTER", 0.42], ["BODY_01_R1_CHAPTER", 0.52], ["BODY_01_R1_CHAPTER", 0.62], ["BODY_01_R1_CHAPTER", 0.72], ["BODY_01_R1_CHAPTER", 0.82], ["BODY_01_R1_CHAPTER", 0.92], ["BODY_03_R1_16MO", 0.37], ["BODY_03_R1_16MO", 0.47], ["BODY_03_R1_16MO", 0.57], ["BODY_03_R1_16MO", 0.67], ["BODY_03_R1_16MO", 0.77], ["BODY_03_R1_16MO", 0.87], ["BODY_03_R1_16MO", 0.97], ["BODY_03_R1_16MO", 1.07], ["BODY_03_R1_16MO", 1.17], ["BODY_03_R1_16MO", 1.27], ["HOOK_06_PNL", 2.25], ["HOOK_06_PNL", 2.35], ["HOOK_06_PNL", 2.45], ["HOOK_06_PNL", 2.55], ["HOOK_06_PNL", 2.65], ["HOOK_06_PNL", 2.75], ["HOOK_06_PNL", 2.85], ["HOOK_06_PNL", 2.95], ["HOOK_06_PNL", 3.05], ["HOOK_06_PNL", 3.15]];
+var __r = $.evalFile(new File("F:/Adobe PR X Claude/If you dont know cash flow/_pipeline/ae/stills.jsx"));
+STILLS = undefined; __r;

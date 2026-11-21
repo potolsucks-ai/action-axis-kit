@@ -1,0 +1,1 @@
+var P2=["BODY_05_THIS_VIDEO","BODY_08_123","BODY_10_ALBUM","BODY_11_AI","BODY_13_ASK"]; var P2TAG="B"; var P2DIR="premB"; $.evalFile(new File("F:/Adobe PR X Claude/template/_pipeline/ae/run_premium2.jsx"));

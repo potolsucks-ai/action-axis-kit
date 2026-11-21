@@ -1,0 +1,58 @@
+# Action Axis Editor Kit - one-time install.
+# usage (PowerShell, in this folder):  powershell -ExecutionPolicy Bypass -File install.ps1 -CacheDir "D:\AI_cache"
+# CacheDir = a folder on a big drive (NOT C:) for the Whisper models (~3 GB) and caches.
+param(
+    [Parameter(Mandatory = $true)][string]$CacheDir,
+    [string]$KitsDir = "",   # where the client kits go (default: "Action Axis Kits" next to CacheDir)
+    [switch]$SkipPip
+)
+$ErrorActionPreference = "Stop"
+$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+$dst = Join-Path $env:USERPROFILE ".claude\skills\new-edit"
+
+Write-Host "1/4 skill -> $dst"
+New-Item -ItemType Directory -Force $dst | Out-Null
+Copy-Item -Recurse -Force (Join-Path $here "new-edit\*") $dst
+# required companion skill: every AE animation in the pipeline follows it
+$smooth = Join-Path $env:USERPROFILE ".claude\skills\ae-smooth-animation"
+New-Item -ItemType Directory -Force $smooth | Out-Null
+Copy-Item -Recurse -Force (Join-Path $here "ae-smooth-animation\*") $smooth
+
+Write-Host "2/4 cache -> $CacheDir"
+New-Item -ItemType Directory -Force $CacheDir | Out-Null
+$cfgPath = Join-Path $env:USERPROFILE ".claude\action-axis.json"
+$cfg = [pscustomobject]@{}
+if (Test-Path $cfgPath) { $cfg = Get-Content $cfgPath -Raw | ConvertFrom-Json }
+$cfg | Add-Member -NotePropertyName cache_dir -NotePropertyValue $CacheDir -Force
+
+# client kits (Amboras, Joanna, Mark, Phil, Pierre, Richard, Ryan, Sean, ...): installed fresh every time, registered for /new-edit
+if (-not $KitsDir) { $KitsDir = Join-Path (Split-Path -Parent ([IO.Path]::GetFullPath($CacheDir))) "Action Axis Kits" }
+Write-Host "    kits -> $KitsDir"
+New-Item -ItemType Directory -Force $KitsDir | Out-Null
+$kitPaths = @()
+Get-ChildItem (Join-Path $here "kits") -Directory -Filter "* - Editor Kit" | ForEach-Object {
+    $t = Join-Path $KitsDir $_.Name
+    if (Test-Path $t) { Remove-Item -Recurse -Force $t }
+    Copy-Item -Recurse -Force $_.FullName $t
+    $kitPaths += $t
+    Write-Host "      $($_.Name)"
+}
+$cfg | Add-Member -NotePropertyName kits_home -NotePropertyValue $KitsDir -Force
+$cfg | Add-Member -NotePropertyName kits -NotePropertyValue $kitPaths -Force
+$cfg | ConvertTo-Json -Depth 5 | Out-File -Encoding utf8 $cfgPath
+[Environment]::SetEnvironmentVariable("HF_HOME", (Join-Path $CacheDir "huggingface"), "User")
+[Environment]::SetEnvironmentVariable("TORCH_HOME", (Join-Path $CacheDir "torch"), "User")
+[Environment]::SetEnvironmentVariable("PIP_CACHE_DIR", (Join-Path $CacheDir "pip"), "User")
+$env:PIP_CACHE_DIR = Join-Path $CacheDir "pip"
+
+if (-not $SkipPip) {
+    Write-Host "3/4 python packages"
+    python -m pip install --upgrade pip
+    python -m pip install -r (Join-Path $here "requirements.txt")
+    python -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+} else { Write-Host "3/4 skipped pip" }
+
+python (Join-Path $dst "scripts\aa_apps.py") bridge-autostart
+Write-Host "4/4 check"
+python (Join-Path $dst "scripts\aa_env.py")
+Write-Host "`nDone. In Claude: /new-edit and give it the project folder."

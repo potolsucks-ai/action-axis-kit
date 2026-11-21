@@ -1,0 +1,20 @@
+# word-id drops (data/words_flat.json); one range per line "a-b" or single id; '#' comments
+0-99        # opening: 5 partial/complete takes + "you know this if you've been..." x4 (abandoned) -> keep the last take #0100
+149-176     # "and if that's not bad enough ... bad advice from the internet" + partial retake -> keep #0177 full take
+328-346     # "four reasons" / "four categories." -> keep #0347 full take
+360-365     # "Number one is your operating company." (repeated)
+398-400     # stutter "this is the,"
+853-863     # "It could be your operating company paying management fees to you." -> retake #0864 "...to you personally."
+953-962     # split take of "You can't just do that without measuring several things first" -> keep #0963 full
+1227-1236   # flub "this is honestly one of the biggest tax savings up." -> "...right, This is one of the biggest tax saving opportunities..."
+1438-1442   # flub "This election lets the IR,"
+1536-1579   # first take of the 37-cents example -> keep retake #1580
+1793-1799   # false start "The next strategy that we look at,"
+2010        # stutter "each,"
+2219        # stutter "those,"
+2302-2312   # flub "Some ways that we see people set, uh, see people offset"
+2336        # um
+2349        # uh
+2402        # um
+2734-2741   # false start "Number one is the owner of a 100%."
+3200-3251   # outro restarts + dangling "If you want to see how your business is valued..." -> keep last take #3252

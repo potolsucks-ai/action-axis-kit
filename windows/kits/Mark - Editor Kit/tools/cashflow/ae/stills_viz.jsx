@@ -1,0 +1,4 @@
+var STILLS_DIR = "viz";
+var STILLS = [["BODY_03_R1_16MO", 0.55], ["BODY_03_R1_16MO", 0.95], ["BODY_03_R1_16MO", 1.3], ["BODY_03_R1_16MO", 1.75], ["BODY_03_R1_16MO", 2.4], ["BODY_03_R1_16MO", 3.9], ["BODY_04_R1_180D", 0.4], ["BODY_04_R1_180D", 0.75], ["BODY_04_R1_180D", 1.2], ["BODY_04_R1_180D", 2.0], ["BODY_04_R1_180D", 2.9], ["BODY_04_R1_180D", 4.1], ["BODY_08_R1_TARGET", 1.2], ["BODY_08_R1_TARGET", 4.9], ["BODY_08_R1_TARGET", 8.0], ["BODY_08_R1_TARGET", 15.5], ["BODY_08_R1_TARGET", 21.6], ["BODY_08_R1_TARGET", 24.8], ["BODY_11_R2_SCUBA", 0.25], ["BODY_11_R2_SCUBA", 0.6], ["BODY_11_R2_SCUBA", 1.0], ["BODY_11_R2_SCUBA", 1.6], ["BODY_11_R2_SCUBA", 3.3], ["BODY_11_R2_SCUBA", 4.85]];
+var __r = $.evalFile(new File("F:/Adobe PR X Claude/If you dont know cash flow/_pipeline/ae/stills.jsx"));
+STILLS = undefined; __r;

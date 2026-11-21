@@ -1,0 +1,40 @@
+PHIL EDITOR KIT - WHAT VIDEOS IT WORKS BEST ON
+===============================================
+
+Built from: Phil Video 2 "8 Seattle neighborhoods I'd buy in" (delivered Phil_Video2_v2_Under18, 16:15, 4K 29.97,
+            67 full-screen comps + 49 inserts), plus the v1 -> v2 rebuild lessons.
+
+BEST RESULTS ON
+---------------
+1. Neighborhood guides / "N places I'd buy in" / relocation videos, 12-20 minutes.
+   Chapter rhythm Opener ("01 of 8") -> Map -> detail scenes -> Checklist verdict is built in.
+2. List videos with numbered chapters ("5 suburbs", "7 mistakes buyers make", "best areas under $X").
+   The chapter counter, eight-dot progress and Opener template carry any numbered list.
+3. Real-estate explainers with maps, zones, routes, price ranges and tiers.
+   The kit's pins, dotted orange routes, price-range bars and tier tiles are its strongest scenes.
+4. One agent talking to camera (A-roll) with drive / walk B-roll or a second angle cut in between.
+5. Market-comparison videos (area A vs area B): the Ink VS split layout fits.
+6. 4K 29.97 YouTube long-form with sparse sound design (about 2-3 SFX a minute) and music only under the hook.
+
+WORKS, BUT CHANGE THINGS FIRST
+------------------------------
+- Single-property tours / listing videos: fewer maps, more photos. Plan new photo-led layouts in the same brand.
+- Market-update news videos (rates, prices this month): add chart scenes in the five brand colours; no stock tickers.
+- Shorts / Reels (9:16, under 60 s): rebuild the layouts for vertical and use faster cuts.
+- Other cities: the brand and templates work anywhere, but every map, area name and price must come from Phil's own words.
+
+NOT A GOOD FIT
+--------------
+- Other clients' videos. Use that client's kit.
+- Flashy edits: no shadows, glows, vignettes, typewriters, bounce, shake, whip-outs, zoom-throughs or brand wipes
+  (all of these were in v1 and the client-approved v2 removed them).
+- Videos that need captions on screen: Phil's videos had none. Ask first.
+
+WHAT TO HAVE READY FOR A GOOD RESULT
+------------------------------------
+- The A-roll + B-roll / second angle, the script and the chapter list (number of areas, order).
+- The target length (the client sets it; Video 2 had to be under 18 min).
+- Real photos and B-roll for each area (with permission for any YouTube "real example" clips).
+- Fonts: Archivo Narrow Bold + IBM Plex Mono (confirm Plex Mono vs Menlo with the senior editor - the delivered v2 used Menlo).
+- If you open the old project: it was made on a Mac (/Volumes/1TB /...). Relink as START HERE explains.
+- Export settings (not recorded - ask the senior editor).

@@ -1,0 +1,43 @@
+PIERRE EDITOR KIT - WHAT VIDEOS IT WORKS BEST ON
+=================================================
+
+Built from: Video 1 "How to Add $100k/Month With YouTube (Full Training)" (~29-33 min, 146 AE comps)
+            Video 2 "The $500K/Month Content Team System" (~20 min, 7 hook comps + 29 body scenes + 6 STEP cards)
+
+BEST RESULTS ON
+---------------
+1. Long-form business training / "system" videos, 15-35 minutes.
+   One speaker on camera explains a method in steps. The kit's STEP roadmap cards (future steps blurred), host card / circle / PiP
+   layouts and the light #E8E8E8 + burgundy look were made for exactly this.
+2. Step-by-step frameworks ("Step 1 ... Step 6", "the 3 roles", "the 70-20-10 rule").
+   Each step gets a full-frame STEP card, then practical scenes for each point.
+3. Videos about YouTube, content teams, hiring, agencies and media operations.
+   The kit has real-UI recipes for Slack, dashboards, YouTube Studio, phones and analytics, which is what Pierre names most.
+4. Single talking head, one camera, seated at his home set (shelves, lamp, centred).
+   Host framing rules (always centred in his card/circle, top layer, never covered) assume this setup.
+5. Videos where the speaker is not a native English speaker and the graphics must make each point instantly clear
+   (short pointer text, no sentences, "$" on every money figure).
+6. Videos with a book-a-call / hidden VSL call to action.
+
+WORKS, BUT CHANGE THINGS FIRST
+------------------------------
+- Short clips / Shorts / Reels (vertical, under 60 s): the layouts are 1920x1080. Rebuild layouts for 9:16 and speed up the pacing.
+- Interviews or two-person podcasts: the host-card rules expect one speaker. Decide framing for the guest before building.
+- Videos with a lot of screen recording: keep his PiP rules, but plan the screen-share layout with the senior editor first.
+- Music-led videos: no music was used on either video. Ask the senior editor for music direction.
+
+NOT A GOOD FIT
+--------------
+- Other clients' videos (different brand, fonts and rules). Use that client's kit.
+- Cinematic / vlog / travel edits with lots of B-roll and fast transitions. This kit uses straight cuts, no fades on portrait
+  scenes, no beat zooms, float or shake.
+- Dark-theme videos. The dark theme was retired; the light theme is final.
+
+WHAT TO HAVE READY FOR A GOOD RESULT
+------------------------------------
+- The raw recording + the script or talking points.
+- Pierre's "assets and proofs" folder (real photos, badges, analytics, screenshots). No stock B-roll.
+- Sign-off on any claim numbers ("7 figures+", views, client counts) before they go on screen.
+- Which part is the hook and whether the senior editor is keeping it (the hook is usually theirs).
+- Inter installed. Ask before installing any other font.
+- Export preset (not recorded yet - ask the senior editor).

@@ -1,0 +1,62 @@
+{
+ "Button_Button_Cursor_Select_3.wav": {
+  "dur": 0.125,
+  "peak": 0.05,
+  "loud": -12.2
+ },
+ "Button_Button_Cursor_Select_4.wav": {
+  "dur": 0.971,
+  "peak": 0.05,
+  "loud": -14.2
+ },
+ "Button_Correct_Approve_Button_1.wav": {
+  "dur": 2.92,
+  "peak": 0.05,
+  "loud": -18.7
+ },
+ "Countdown_List_Count_up_2.wav": {
+  "dur": 1.368,
+  "peak": 1.15,
+  "loud": -26.1
+ },
+ "Foley_Camera_Shutter.wav": {
+  "dur": 4.771,
+  "peak": 0.75,
+  "loud": -23.1
+ },
+ "Glitch_Flicker_Glitch_Flicker_Text_1.wav": {
+  "dur": 0.817,
+  "peak": 0.15,
+  "loud": -25.6
+ },
+ "Sparkle_Shimmer_Sparkle_Glimmer_2.wav": {
+  "dur": 4.271,
+  "peak": 0.55,
+  "loud": -28.8
+ },
+ "Typing_v1_Space_Typing_short.wav": {
+  "dur": 0.968,
+  "peak": 0.55,
+  "loud": -36.6
+ },
+ "Whoosh_Deep_Mini_Whoosh_2.wav": {
+  "dur": 2.069,
+  "peak": 0.75,
+  "loud": -27.2
+ },
+ "pop_soft_-21dB.wav": {
+  "dur": 0.231,
+  "peak": 0.05,
+  "loud": -53.9
+ },
+ "whoosh_a_-21dB.wav": {
+  "dur": 1.802,
+  "peak": 0.65,
+  "loud": -55.7
+ },
+ "whoosh_c_-21dB.wav": {
+  "dur": 1.667,
+  "peak": 0.85,
+  "loud": -56.4
+ }
+}

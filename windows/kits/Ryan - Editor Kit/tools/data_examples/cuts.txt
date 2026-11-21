@@ -1,0 +1,1 @@
+806.28-806.38   # "that three th-hour course": stray second "th" before "hour" (w2v chars T806.02 HREE / F806.32 OUR); tested -> "three-hour"

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<style>@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&amp;display=swap');
+text{font-family:'IBM Plex Mono',monospace}</style>
+<defs><radialGradient id="stage" cx="50%" cy="44%" r="75%"><stop offset="0" stop-color="#FAF8F2"/><stop offset="1" stop-color="#EAE4D7"/></radialGradient>
+<filter id="blur" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<rect width="1920" height="1080" fill="url(#stage)"/>
+<circle cx="160" cy="137" r="5.5" fill="#B3261E"/><text x="180" y="150" font-size="38" font-weight="500" fill="#B3261E" letter-spacing="2">THE FIX</text>
+<text x="146" y="236" font-size="56" font-weight="600" fill="#0E2425" letter-spacing="-1">Keep the property out of the C-corp</text>
+<line x1="511" y1="560" x2="829" y2="560" stroke="#2D6A5B" stroke-width="5"/><path d="M807 547 L829 560 L807 573" fill="none" stroke="#2D6A5B" stroke-width="5"/>
+<rect x="620" y="533" width="100" height="54" rx="27" fill="#E0A458"/><text x="670" y="569" font-size="26" font-weight="500" fill="#0E2425" text-anchor="middle">Rent</text>
+<line x1="1010" y1="646" x2="1010" y2="774" stroke="#2D6A5B" stroke-width="5"/><path d="M997 752 L1010 774 L1023 752" fill="none" stroke="#2D6A5B" stroke-width="5"/>
+<rect x="165" y="490" width="330" height="140" rx="22" fill="#FBFAF6" stroke="#0E2425" stroke-width="3"/><text x="330" y="554" font-size="34" font-weight="600" fill="#0E2425" text-anchor="middle">C-corp</text><text x="330" y="594" font-size="22" font-weight="300" fill="#5A3E2B" text-anchor="middle">Operating company</text>
+<rect x="845" y="490" width="330" height="140" rx="22" fill="#FBFAF6" stroke="#0E2425" stroke-width="3"/><text x="1010" y="554" font-size="34" font-weight="600" fill="#0E2425" text-anchor="middle">LLC</text><text x="1010" y="594" font-size="22" font-weight="300" fill="#5A3E2B" text-anchor="middle">Owns the real estate</text>
+<rect x="845" y="790" width="330" height="140" rx="22" fill="#FBFAF6" stroke="#0E2425" stroke-width="3"/><text x="1010" y="854" font-size="34" font-weight="600" fill="#0E2425" text-anchor="middle">You</text><text x="1010" y="894" font-size="22" font-weight="300" fill="#5A3E2B" text-anchor="middle">Deductions flow through</text>
+<g transform="rotate(-3 260 1000)"><rect x="150" y="965" width="220" height="70" rx="12" fill="#E0A458"/><text x="260" y="1011" font-size="30" font-weight="600" fill="#0E2425" text-anchor="middle" letter-spacing="2">Taxed once</text></g>
+<rect x="1420" y="290" width="440" height="540" rx="34" fill="#3A4744" stroke="#FBFAF6" stroke-width="6"/><text x="1640" y="568" font-size="28" fill="#DDD5C6" text-anchor="middle">FACECAM</text>
+<text x="150" y="1066" font-size="20" fill="#5A3E2B">Frame B (end state). Arrow labels sit on long horizontal lines only; vertical arrows keep labels beside the line.</text>
+</svg>

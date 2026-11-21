@@ -1,0 +1,1 @@
+(function () { var o = "file " + (app.project.file ? app.project.file.fsName : "NONE") + " items " + app.project.numItems + " dirty " + app.project.dirty; var n = []; for (var i = 1; i <= Math.min(app.project.numItems, 15); i++) n.push(app.project.item(i).name); return o + " | " + n.join(", "); })();

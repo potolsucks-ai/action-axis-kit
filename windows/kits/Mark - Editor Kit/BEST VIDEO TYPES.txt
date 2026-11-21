@@ -1,0 +1,40 @@
+MARK EDITOR KIT - WHAT VIDEOS IT WORKS BEST ON
+===============================================
+
+Built from: "If you don't know cash flow" (Cashflow), "9 Ways to pay less tax" (9 Ways) and
+            "The 8 Levels of Business in 12 Minutes" (8 Levels) - Mark Edler, CPA. 25 fps, 1080p.
+
+BEST RESULTS ON
+---------------
+1. Tax, cash-flow, accounting and small-business finance explainers, 8-15 minutes.
+   The practical scenes (flows, ledgers, gauges, P&L bars, cash-cycle timelines, real app screens) were made for these.
+2. Numbered list / level / strategy videos ("9 ways", "8 levels", "5 mistakes"). The cumulative roadmap
+   (covered points sharp, current point unblurs in amber with a red-pen circle, later names blurred) carries the structure.
+3. One CPA talking to camera, static camera, warm-white paper stage. No zooms, shakes or flashes needed.
+4. Videos with a tight, high-effort hook that the client previews first, then a calm body.
+5. Videos with a lead magnet / "Work with Mark" call to action (e-book, consultation).
+6. Calm, trustworthy pacing: graphics only on the important lines and the moments his eyes go down;
+   each element appears on the word that names it.
+
+WORKS, BUT CHANGE THINGS FIRST
+------------------------------
+- Shorts / Reels (9:16): rebuild the layouts for vertical; keep the hook rules.
+- Case studies with real client numbers: get sign-off on every figure; show only what Mark says.
+- Screen-recording tutorials (software walkthroughs): plan real-UI scenes and keep the paper look around them.
+- Podcast / interview formats: decide two-person framing first.
+- Full subtitles: so far only hook and key-line captions were used. Ask before adding full subtitles.
+
+NOT A GOOD FIT
+--------------
+- Other clients' videos (Sean's dark/green, Pierre's light/burgundy, Ryan's white/orange, Phil's ink/orange). Use that kit.
+- Hype / fast-cut / camera-move-heavy edits: Mark's camera stays static, no entrance animations.
+- Lime or lemon green anywhere (a reviewer asked once; it was reverted the same day).
+- Anything with shadows or fonts other than IBM Plex Mono.
+
+WHAT TO HAVE READY FOR A GOOD RESULT
+------------------------------------
+- The recording + script / talking points (and the lead-magnet details if there is one).
+- Mark's brand brief image (in the kit's assets) and IBM Plex Mono installed.
+- The sound packs from the last project (page turns, cap clicks, marker strokes) - the .wav files are not in the kit.
+- The audio plan: the recordings can be quiet or clipped; check the dialogue level first (target about -14 LUFS).
+- Export settings (not recorded - ask the senior editor).

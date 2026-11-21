@@ -1,0 +1,1 @@
+(function(){ var o=[]; for (var i=1;i<=app.project.numItems;i++){ var c=app.project.item(i); if (c instanceof CompItem && /Caption/.test(c.name)) o.push(c.name+" dur="+Math.round(c.duration*25)+" wa="+Math.round(c.workAreaStart*25)+"+"+Math.round(c.workAreaDuration*25)); } return o.join(" ; "); })();

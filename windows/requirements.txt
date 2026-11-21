@@ -1,0 +1,10 @@
+numpy
+faster-whisper
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*
+transformers
+opencv-python
+pymupdf
+pillow
+certifi
+scipy

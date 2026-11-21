@@ -1,0 +1,11 @@
+numpy
+faster-whisper
+torch
+torchaudio
+transformers
+opencv-python
+pymupdf
+pillow
+certifi
+scipy
+fonttools

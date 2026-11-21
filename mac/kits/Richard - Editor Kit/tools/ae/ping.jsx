@@ -1,0 +1,1 @@
+﻿var f=new File((new File($.fileName)).parent.fsName + "/ping.txt"); f.open("w"); f.writeln(app.version+" | "+(app.project.file?app.project.file.fsName:"no file")+" | items "+app.project.numItems); f.close();

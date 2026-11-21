@@ -1,0 +1,103 @@
+# Word-id ranges dropped from the A-roll (ids = data/review.txt / py/words.py). Fillers um/uh are dropped automatically by cut.py.
+# Rule used: when a line has several takes, keep the LAST COMPLETE take (Sean restarts after a stumble), unless an earlier
+# take is clearly cleaner; splice two takes only at a clean sentence/clause boundary.
+
+# ---------------- HOOK
+0-27        # "This is seven years..." takes 1-2 (+ "Yeah") -> keep take 3 [28-46]
+47-199      # "$10,000 per week" takes 1-8 (stumbles, "Oh my god, that's gonna kill me") -> keep final take [200-227]
+228-252     # "98%..." take 1 ("fail within the first year") + "What the hell?" -> keep take 2 [253-267]
+268         # "And," false start
+283-291     # "So today I'm going to go through all nine" (take 1; forced alignment shows "today" [292] starts take 2) -> keep "today I'm going to go through all nine from picking..." [292-]
+315-331     # "...you take and / how to get through the first two years ... test you mentally" (take 1) -> keep take 2 [332-350]
+
+# ---------------- LESSON 1
+355-422     # sub-hook takes 1-4 ("Is it working...", "Okay") -> keep final take [423-450]
+451-462     # "I / had a trader come up to me..." take 1 -> keep take 2 [463-474]
+543-592     # "Think about it this way" + basketball/golf false start + "Of course you are." -> keep the restart [593-654]
+# (678 "support support": envelope shows ONE word - whisper hallucinated the repeat; not dropped)
+703-707     # "Here's the crazy thing. There's," (take 1) -> keep [708-]
+749         # filler "like"
+762-770     # "if you trade, uh, if you trade, you know," (stumble) -> "...supply and demand, if you trade support and resistance"
+796-799     # "Cause what I hear," (false start) -> "what I hear every single time..."
+978         # "Boom,"
+1024-1042   # "All you have to understand is ... confluences" (repeat of the previous sentence)
+1284-1293   # "So as you know, the price always typically comes. Yeah." (take 1) -> keep [1294-]
+1381-1396   # "So how that works here. And the first thing you want to do is actually get" (abandoned)
+1426        # "Okay."
+1593-1602   # "And at the end of the day, all we want" (abandoned) -> "and what we want here..."
+1693        # "Right?"
+1776-1787   # "All you're going to do, let it come up to the levels." (repeat)
+1871-1872   # "just wait." (repeat)
+# (2003 "video, video": one word in the envelope - not dropped)
+
+# ---------------- LESSON 2
+2019-2027   # sub-hook take 1 (incomplete) -> keep take 2 [2028-2051]
+2052-2064   # "I hop on calls with people like you guys..." take 1 -> keep take 2 [2065-2074]
+2145-2221   # "that's not really an insane story / Um, okay, I can try this way / ... let's do it a different way" + restarts -> story starts "There is one person in particular..."
+2298-2299   # "Right. And," (the second "and" [2300] starts the next sentence: "and they ended up trying...")
+2423-2469   # "And that's the reason why I, there's coaches..." + "if you were to actually try this with a sport... hold on" (abandoned) -> "That is like saying..."
+2502        # doubled "be be" (real repeat, 0.4 s apart; word times set by hand in data/wordfix.json)
+2617-2644   # "And it is one of the, / and trading is one of the most rewarding... $400,000 of payouts and and" (take 1, trails off) -> keep take 2 [2646-2689]
+
+# ---------------- LESSON 3
+2864-2901   # "And / there's a couple things that..." takes 1-3 -> keep take 4 [2902-2925]
+3017-3030   # "So I had a friend once, a real life friend, I know. Let's see." (take 1) -> keep [3031-]
+3059-3066   # "Instead, he went out and got trading, damn," -> keep restart [3067-]
+3113-3114   # "And that," (doubled "that, That")
+3364-3379   # "You are buying a lifestyle if you buy from..." take 1 + "Yeah," -> keep take 2 [3380-3395]
+3608-3614   # "And I'll hit a refresh for you." (said again 3 s later: "So I'll hit a refresh for you.")
+3904-3912   # "All right." x4 + "Um,"
+
+# ---------------- LEAD MAGNET
+3913-3949   # "and by the way..." takes 1-4 -> keep final take [3950-3959]
+4004-4005   # "And I,"
+4055-4075   # "I will look at your application directly and I'm choosing a couple of people to be, uh, / and I'm choosing and" -> "I am choosing the people who..."
+
+# ---------------- LESSON 4
+4121-4178   # sub-hook takes 1-4 + "Oh my God." -> keep take 5 [4179-4199]
+4200-4364   # stat take 1, "the reason why is because of a couple of things" x3 + "damn", "let me restart all of that" -> restart at [4365-]
+4396-4443   # "And in that 80%... Wait, no, hold on. Got to restart that again. Damn. / 98% of traders that try to trade end up failing and that's what that leads..." -> keep the clean "98% of people fail as day traders. Only 2% are successful statistically." [4382-4395] + "And within that statistic, 80%..." [4444-4462]
+4504-4515   # "And make / the biggest mistakes that you've made in your entire career." (repeat of the previous line)
+4516-4563   # "So what's so the reason why... this this / I'm struggling with this point, man / What's gonna happen is you're... damn dude So" -> keep restart [4565-]
+4647-4659   # "So, / so the one thing that you have to understand going into trading," (take 1) -> keep take 2 [4660-]
+4738-4743   # "instead you're trying to aggressively no" -> keep restart "instead you're trying your absolute hardest..."
+4755-4771   # "there's one thing called the, um, Oh, I don't even know what it's called. Um, hold on." -> keep restart "There's one study called the prospect theory" [4772-]
+4843        # "So,"
+4857-4862   # "understanding that if you under and" -> "...you will be tested, if you understand that everything is a process..."
+
+# ---------------- LESSON 5
+4974-4988   # sub-hook take 1 -> keep take 2 [4989-5003]
+# (4995 "nobody Everybody": one word in the envelope - not dropped)
+5013-5018   # "I had a student one time" (take 1) -> take 2 "I had a student once..." (whisper heard "at" [5019] for "had")
+5031-5041   # "They had hopped into the program that I've worked on for." (take 1) -> keep "They had joined my program..." [5042-]
+5093        # "So,"
+5387-5410   # "because if, / because if that student had understood that he would have gone into the same trading them, / because if that student is under," -> keep final take [5411-5443]
+5463-5464   # "he was," -> "he would be able to have stopped out..."
+
+# ---------------- LESSON 6
+5558-5562   # "is to, so number six" -> "Lesson number six | is to stop trying to make as much money as you possibly can,"
+5576-5597   # "because I spent the first few years... And it never worked for me, uh," (take 1) -> keep take 2 [5598-5626]
+5627-5800   # "In my first few years..." takes + "Oh, I didn't even know that was the next talking point" + "I'm going to restart this one entirely" -> keep restart [5801-]
+6107-6113   # "And so what happens is the more," (abandoned)
+6227-6233   # "Cause it's a, it's a good one."
+
+# ---------------- LESSON 7
+6321-6354   # sub-hook take 1 -> keep take 2 [6355-6378]
+6379-6386   # "The thing is, is when you chase, um," -> "...on every single trade. Because chasing them slowly drains..."
+6404-6407   # "within about two seconds," (doubled) -> "I pulled up my Instagram and within about two seconds..."
+6669-6674   # "What this is going to do," (doubled)
+6724-6737   # "You need to focus so much heavier on becoming the just a very simple" (abandoned) -> "You need to focus so much more on accepting your wins..."
+6810-6812   # "because that's never" (doubled)
+6834-6846   # "You need to increase your win rate and you need to increase your" (take 1) -> "...real profitable system. You need to increase your win rate and you need to increase your confidence"
+
+# ---------------- LESSON 8
+6904-6911   # "Lesson number eight, this is a good one." (false start before the sub-hook)
+6971-6972   # "Oh, okay."
+7140-7162   # "This is, in my opinion, the greatest opportunity... one giant caveat if you're not careful." (take 1) -> keep take 2 [7181-] (adds the code)
+7163-7180   # "I might just hold on. This is most likely Let me go. Let me do something real quick"
+
+7397-7403   # "So when you have a funded account," (said twice)
+
+# ---------------- OUTRO
+7992-7995   # "Should be right here."
+8108        # "Goodbye" (ends on "See you guys all, adios.")

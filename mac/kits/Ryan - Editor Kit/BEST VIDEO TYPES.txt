@@ -1,0 +1,40 @@
+RYAN EDITOR KIT - WHAT VIDEOS IT WORKS BEST ON
+===============================================
+
+Built from: the "Template" video ("I've written 300+ business channel scripts - here's the perfect template"),
+            ~8 min, 4K, 11 Premiere versions, 2 Frame.io rounds from Ryan (31 notes).
+
+BEST RESULTS ON
+---------------
+1. YouTube-strategy videos for service businesses (coaches, consultants, agencies): scripts, hooks, titles, thumbnails,
+   getting clients from YouTube, content funnels. 6-15 minutes.
+2. Videos where the speaker names platforms and tools (YouTube, YouTube Studio, TikTok, Instagram Reels, calendars, docs).
+   The kit's strongest part is premium REAL-UI recreation with Ryan's own footage inside, a smooth camera over the UI, and morphs.
+3. Template / framework / breakdown videos ("the perfect script template", "my 5-part hook", "the 3 things every video needs"),
+   with one focal object per scene shown alone and centred first.
+4. One speaker, one camera, at home (kitchen/sofa set), framed right at 118 % with graphics on his left.
+5. Videos where the senior editor enhances the voice separately (the kit never touches his audio; every cut ripples all tracks).
+6. Calm, premium, readable pacing: slow single camera moves (>= 1.2 s), element moves >= 1 s, minimal Apple-style text.
+
+WORKS, BUT CHANGE THINGS FIRST
+------------------------------
+- Course lessons or long trainings (30 min+): the look holds, but plan fewer, bigger scenes per section to keep the build sane.
+- Case-study videos with client results: every number must be realistic and said by Ryan; get the real screenshots first.
+- Shorts / Reels (9:16): reframe the host and rebuild the UI layouts for vertical.
+- Two-person / interview formats: the host-right framing assumes one speaker. Decide framing first.
+
+NOT A GOOD FIT
+--------------
+- Other clients' videos. Use that client's kit.
+- Fast, hype, meme-style edits: Ryan rejected fast camera moves ("too fast, viewers can't process").
+- "Boxes and shapes" text-card explainers: Ryan wants real, in-depth UI, not generic cards.
+- Dark-theme looks: his brand is white background, black Inter, orange (#DD8D45) fills.
+
+WHAT TO HAVE READY FOR A GOOD RESULT
+------------------------------------
+- The recording + script, and the senior editor's enhanced voice file.
+- Ryan's reference video (youtu.be/B46e9ex6sKA) and the frame sheets in the kit - study them before designing.
+- Screenshots / footage of the real platforms he names, and his own thumbnails and course assets.
+- Inter installed (18pt statics).
+- Ryan's Frame.io notes pasted in full (timecodes are on the export he watched).
+- Export settings (not recorded - ask the senior editor).

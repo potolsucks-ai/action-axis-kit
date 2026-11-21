@@ -1,0 +1,1 @@
+(function () { if (app.project.numItems > 0 || app.project.dirty) return "NOT EMPTY - not opening"; app.open(new File("F:/Adobe PR X Claude/template/Template.aep")); return "opened " + app.project.file.fsName + " items " + app.project.numItems; })();

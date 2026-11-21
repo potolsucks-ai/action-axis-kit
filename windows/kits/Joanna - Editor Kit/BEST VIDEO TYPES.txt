@@ -1,0 +1,43 @@
+JOANNA EDITOR KIT - WHAT VIDEOS IT WORKS BEST ON
+=================================================
+
+Built from: "How to Make an Offer So Good Clients Feel Stupid Saying No" - Joanna Wiebe (Copyhackers),
+            47 min, 2 cameras + whiteboard, 15 steps, 23.976 fps. Style matched to her own
+            "25 Years of Copywriting Advice in 25 Minutes" and her YouTube brand book.
+
+BEST RESULTS ON
+---------------
+1. Copywriting, offers, selling, positioning and personal-branding teaching videos (her channel's topics:
+   writing, selling, thinking, communicating, personal branding).
+2. Numbered step / list videos ("15 steps", "25 pieces of advice"): the roadmap badge system (15 torn-blue
+   badges + looping string, the step label in her words inside the badge) carries the structure.
+3. Whiteboard teaching with two cameras: B cam whenever she writes, and the graphics show what she wrote
+   (money maps, "50% -> 100%").
+4. Long videos (25-50 min) with a dense, high-effort hook and graphics on the lines that say something visual.
+5. Videos that name real tools and people: real UI cards (YouTube, Instagram, Slack, Drive, Zoom, Calendly),
+   real logos, charcoal illustrations built from real photos.
+6. Videos with a lead magnet / worksheet CTA ("link in the description").
+
+WORKS, BUT CHANGE THINGS FIRST
+------------------------------
+- Shorts / Reels (9:16): rebuild layouts for vertical; keep plain text and the palette.
+- Interviews / two-person videos: decide framing and who gets captions first.
+- Screen-recording tutorials: plan the real-UI scenes; keep the tan stage around them.
+- Videos without a reference to match: pick one of her own videos as the reference before building.
+- Music beyond the hook: ask - on Offer the editor wanted one track under the hook only.
+
+NOT A GOOD FIT
+--------------
+- Other clients' videos (Mark's warm white/teal, Sean's dark/green, Pierre's light/burgundy, Ryan's
+  white/orange, Phil's ink/orange). Use that client's kit.
+- Hype edits: fast, snappy motion, text animations, bounce, glows, 3D text, emoji, stock motion packs.
+- AI-generated images or generic stock illustrations ("she hates AI slop").
+- Beeps, clangs, cash-register, pop or heavy impact sounds.
+
+WHAT TO HAVE READY FOR A GOOD RESULT
+------------------------------------
+- Both camera files (A cam = the good mic) and the step list / outline.
+- Her brand book PDF and the reference video she wants matched.
+- Montserrat ExtraBold + Kazimir Text installed.
+- The approved SFX + music files from the last project (or time to pick new ones on Pixabay).
+- Export settings (not recorded - ask the senior editor). Renders: Media Encoder, Dynamic Link live.

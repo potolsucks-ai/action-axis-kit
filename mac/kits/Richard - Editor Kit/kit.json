@@ -1,0 +1,20 @@
+{
+  "client": "Richard",
+  "aliases": ["richard", "bankruptcy", "bankruptcy attorney", "judgment", "judgments", "bankruptcy and judgments", "debt relief agency", "wage garnishment", "bank levy", "lien stripping", "chapter 7", "chapter 13"],
+  "fps": 29.97,
+  "resolution": "1080p",
+  "format": "16:9",
+  "language": "en",
+  "captions": "none",
+  "music": "hook only (one track under the hook; the editor supplies it - none was placed on video 1)",
+  "sfx_dir": "sfx",
+  "density": "Editor: \"build ALL animation, we must follow reference\" and \"more effort on first 2 minutes\". Video 1: 18 scenes in the first 3 min, full-screen graphics about 65 % of the runtime, then one scene about every 10-20 s.",
+  "fonts": ["Oswald", "Inter"],
+  "colors": {
+    "Blazer Navy": "#1B2A44",
+    "Summons Red": "#C62828",
+    "Lamp Amber": "#E0A043",
+    "Paper White": "#F4F1EA",
+    "Ink Black": "#111418"
+  }
+}

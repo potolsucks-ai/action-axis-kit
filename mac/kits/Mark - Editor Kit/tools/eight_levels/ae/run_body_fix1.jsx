@@ -1,0 +1,2 @@
+var BODY_ONLY = ["B02_L1_SOLO", "B05_L1_WORTH", "B06_FEAR", "B10_L2_WORTH", "B11_PYRAMID1", "B15_BREAKING", "B16_FIRM", "B17_FIRMS", "B19_L3_WORTH", "B22_PYRAMID2", "B24_STUCK4", "B25_L4_WORTH", "B29_PRESSURE", "B31_COSTS", "B32_L5_WORTH", "B35_PROFIT", "B36_PRICING", "B37_L6_WORTH", "B40_MULTI", "B41_UNITS", "B42_L7_WORTH", "B46_L8_WORTH", "B07_TO_L2", "B30_SYSTEMS"];
+$.evalFile(new File("F:/Adobe PR X Claude/the 8 Levels of Business in 12 Minutes/_pipeline/ae/build_body.jsx"));

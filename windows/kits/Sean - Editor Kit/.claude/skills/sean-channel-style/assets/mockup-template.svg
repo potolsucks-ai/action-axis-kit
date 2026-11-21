@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- Sean mockup template. Copy this file, keep <defs> and #stage, delete #guides and #swatches before showing a final
+       frame (or keep #guides off). Brand colours only: Black #0A0B0A, Charcoal #1C201C, Forest #173D18,
+       Simply Green #52E700, Off White #F3F4EF. No shadows/filters. Fonts: Montserrat (display), Inter (body). -->
+  <defs>
+    <!-- stage light = AE Gradient Ramp radial, start (960,430) Charcoal -> end (2110,1190) Black -->
+    <radialGradient id="stageLight" gradientUnits="userSpaceOnUse" cx="960" cy="430" r="1380">
+      <stop offset="0" stop-color="#1C201C"/>
+      <stop offset="1" stop-color="#0A0B0A"/>
+    </radialGradient>
+    <style>
+      .display { font-family: Montserrat, 'Inter', Arial, sans-serif; font-weight: 800; letter-spacing: -0.025em; }
+      .body    { font-family: Inter, Arial, sans-serif; font-weight: 600; }
+      .kicker  { font-family: Inter, Arial, sans-serif; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+      .off  { fill: #F3F4EF; }  .green { fill: #52E700; }  .ink { fill: #0A0B0A; }
+    </style>
+  </defs>
+
+  <!-- full-screen stage (for overlay mockups replace with #host below) -->
+  <rect id="stage" width="1920" height="1080" fill="url(#stageLight)"/>
+
+  <!-- host placeholder for overlay/widget mockups: Sean sits centre frame. Delete for full-screen scenes. -->
+  <g id="host" opacity="0">
+    <rect width="1920" height="1080" fill="#2A2622"/>
+    <ellipse cx="960" cy="330" rx="130" ry="160" fill="#5A5550"/>
+    <path d="M620 1080 C 640 700, 800 560, 960 560 C 1120 560, 1280 700, 1300 1080 Z" fill="#8A8782"/>
+    <text x="960" y="1050" text-anchor="middle" class="body" font-size="24" fill="#F3F4EF" opacity="0.5">Sean (A-roll placeholder)</text>
+  </g>
+
+  <!-- example content (replace) -->
+  <g id="content">
+    <text x="960" y="160" text-anchor="middle" class="kicker green" font-size="30">Kicker label</text>
+    <text x="960" y="260" text-anchor="middle" class="display off" font-size="64">One-line title on the word</text>
+    <rect x="460" y="420" width="1000" height="300" rx="34" fill="#1C201C" stroke="#173D18" stroke-width="3"/>
+    <text x="960" y="600" text-anchor="middle" class="display green" font-size="120">$10,000</text>
+    <text x="960" y="800" text-anchor="middle" class="body off" font-size="34" opacity="0.75">one sub line</text>
+  </g>
+
+  <!-- guides: title safe 96 px, caption baseline y 935, left-third widget zone. Hide/delete for final frames. -->
+  <g id="guides" fill="none" stroke="#F3F4EF" stroke-opacity="0.25" stroke-dasharray="10 10" stroke-width="2">
+    <rect x="96" y="96" width="1728" height="888"/>
+    <line x1="96" y1="935" x2="1824" y2="935"/>
+    <rect x="90" y="190" width="580" height="700"/>
+  </g>
+
+  <!-- palette swatches (delete for final frames) -->
+  <g id="swatches" transform="translate(1520,1010)">
+    <rect x="0"   width="56" height="40" fill="#0A0B0A" stroke="#F3F4EF" stroke-opacity="0.3"/>
+    <rect x="64"  width="56" height="40" fill="#1C201C"/>
+    <rect x="128" width="56" height="40" fill="#173D18"/>
+    <rect x="192" width="56" height="40" fill="#52E700"/>
+    <rect x="256" width="56" height="40" fill="#F3F4EF"/>
+  </g>
+</svg>

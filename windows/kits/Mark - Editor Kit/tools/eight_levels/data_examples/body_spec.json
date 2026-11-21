@@ -1,0 +1,1733 @@
+[
+ {
+  "id": "B01_L1",
+  "type": "level",
+  "t0": 37.24,
+  "t1": 43.08,
+  "focus": 1,
+  "cues": {
+   "f": 38.347,
+   "p": 39.969
+  },
+  "data": {
+   "pill": [
+    "Under $10K in sales so far",
+    39.969
+   ],
+   "tF": 38.347
+  },
+  "dur": 5.84,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B02_L1_SOLO",
+  "type": "pyramid",
+  "t0": 43.08,
+  "t1": 52.04,
+  "focus": null,
+  "cues": {
+   "a": 44.391,
+   "b": 48.654
+  },
+  "data": {
+   "kicker": "What it looks like",
+   "title": "The business is just you",
+   "layers": [
+    [
+     "You + the idea",
+     44.391,
+     1
+    ]
+   ],
+   "note": [
+    "Laptop or truck, nothing else yet",
+    48.654
+   ]
+  },
+  "dur": 8.96,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B03_ZERO_EMP",
+  "type": "grid",
+  "t0": 52.04,
+  "t1": 58.92,
+  "focus": null,
+  "cues": {
+   "a": 52.978,
+   "b": 56.321,
+   "c": 57.403
+  },
+  "data": {
+   "kicker": "Zero-employee businesses",
+   "title": "Almost 30 million in America",
+   "n": 60,
+   "cols": 12,
+   "hi": 60,
+   "hiCol": "acc",
+   "tAll": 52.978,
+   "tHi": 56.321,
+   "label": [
+    "1 icon = 500,000 solo businesses",
+    57.403
+   ]
+  },
+  "dur": 6.88,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B04_PROVING",
+  "type": "overlay",
+  "t0": 58.92,
+  "t1": 71.6,
+  "focus": null,
+  "cues": {
+   "k": 59.645,
+   "a": 61.047,
+   "b": 64.27,
+   "c": 65.8,
+   "d": 68.201
+  },
+  "data": {
+   "kicker": "You're proving one thing",
+   "tCard": 59.645,
+   "rows": [
+    [
+     "Somebody pays for what you do",
+     61.047,
+     "check"
+    ],
+    [
+     "Still figuring out the offer",
+     64.27,
+     "x"
+    ],
+    [
+     "Still testing your pricing",
+     65.8,
+     "x"
+    ],
+    [
+     "A long road in every area",
+     68.201,
+     "x"
+    ]
+   ]
+  },
+  "dur": 12.68,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B05_L1_WORTH",
+  "type": "price",
+  "t0": 71.6,
+  "t1": 86.12,
+  "focus": null,
+  "cues": {
+   "t": 72.664,
+   "z": 73.964,
+   "n": 76.985,
+   "u": 79.406
+  },
+  "data": {
+   "kicker": "What it's worth",
+   "title": "Usually nothing",
+   "tTitle": 76.985,
+   "basis": null,
+   "tB": 72.664,
+   "lo": 0,
+   "hi": 0,
+   "max": 10,
+   "tLo": 73.964,
+   "tHi": 73.964,
+   "calc": [
+    "99% of the time: $0",
+    73.964
+   ],
+   "note": [
+    "Unless: unique tech or IP",
+    79.406
+   ]
+  },
+  "dur": 14.52,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B06_FEAR",
+  "type": "compare",
+  "t0": 86.12,
+  "t1": 107.44,
+  "focus": null,
+  "cues": {
+   "a": 87.49,
+   "b": 90.321,
+   "c": 96.786,
+   "d": 101.19,
+   "e": 104.893
+  },
+  "data": {
+   "kicker": "Why owners get stuck",
+   "title": "Fear of what comes next",
+   "left": {
+    "head": "Keep the job",
+    "t": 101.19,
+    "mark": null,
+    "rows": [
+     [
+      "The security you know",
+      101.19
+     ]
+    ]
+   },
+   "right": {
+    "head": "Go full-time",
+    "t": 96.786,
+    "mark": "x",
+    "rows": [
+     [
+      "Quit your job",
+      96.786
+     ],
+     [
+      "Jump into the deep end",
+      104.893
+     ]
+    ]
+   }
+  },
+  "dur": 21.32,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B07_TO_L2",
+  "type": "flow",
+  "t0": 107.44,
+  "t1": 118.4,
+  "focus": null,
+  "cues": {
+   "a": 108.997,
+   "e": 110.779,
+   "c": 111.96,
+   "t": 116.881
+  },
+  "data": {
+   "kicker": "How to reach level 2",
+   "title": "Build a book of clients",
+   "tTitle": 116.881,
+   "nodes": [
+    [
+     "side",
+     "Side hustle",
+     "Experimenting",
+     420,
+     600,
+     108.997
+    ],
+    [
+     "book",
+     "Real customers",
+     "A book of clients",
+     1180,
+     600,
+     111.96
+    ]
+   ],
+   "edges": [
+    [
+     "side",
+     "book",
+     "Stop experimenting",
+     110.779,
+     "lime"
+    ]
+   ]
+  },
+  "dur": 10.96,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B08_L2",
+  "type": "level",
+  "t0": 118.4,
+  "t1": 127.8,
+  "focus": 2,
+  "cues": {
+   "f": 122.625,
+   "p": 125.406
+  },
+  "data": {
+   "pill": [
+    "About $100K in revenue",
+    125.406
+   ],
+   "tF": 122.625
+  },
+  "dur": 9.4,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B09_L2_LOOK",
+  "type": "overlay",
+  "t0": 127.8,
+  "t1": 150.64,
+  "focus": null,
+  "cues": {
+   "k": 129.448,
+   "a": 130.848,
+   "b": 135.05,
+   "c": 138.671,
+   "d": 144.915
+  },
+  "data": {
+   "kicker": "What it looks like",
+   "tCard": 129.448,
+   "rows": [
+    [
+     "A proven offer, multiple clients",
+     130.848,
+     "check"
+    ],
+    [
+     "One contractor or an offshore assistant",
+     135.05,
+     "check"
+    ],
+    [
+     "85-100% of the work is still you",
+     138.671,
+     "x"
+    ],
+    [
+     "A light website, a spreadsheet",
+     144.915,
+     "check"
+    ]
+   ]
+  },
+  "dur": 22.84,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B10_L2_WORTH",
+  "type": "price",
+  "t0": 150.64,
+  "t1": 170.68,
+  "focus": null,
+  "cues": {
+   "s": 155.466,
+   "lo": 164.892,
+   "hi": 165.752,
+   "b": 166.292,
+   "e": 168.253
+  },
+  "data": {
+   "kicker": "What it's worth",
+   "title": "You're selling your customer list",
+   "tTitle": 155.466,
+   "basis": "Revenue",
+   "tB": 166.292,
+   "lo": 0.5,
+   "hi": 1.5,
+   "max": 10,
+   "tLo": 164.892,
+   "tHi": 165.752,
+   "calc": null,
+   "note": [
+    "Industry + recurring revenue move it",
+    168.253
+   ]
+  },
+  "dur": 20.04,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B11_PYRAMID1",
+  "type": "pyramid",
+  "t0": 170.68,
+  "t1": 181.08,
+  "focus": null,
+  "cues": {
+   "a": 172.914,
+   "b": 175.976,
+   "c": 178.917,
+   "t": 180.037
+  },
+  "data": {
+   "kicker": "How to reach level 3",
+   "title": "The leverage pyramid",
+   "tTitle": 180.037,
+   "layers": [
+    [
+     "Your team does the work",
+     172.914,
+     1
+    ],
+    [
+     "You manage and review",
+     175.976,
+     1
+    ]
+   ],
+   "note": [
+    "Layer 1",
+    178.917
+   ]
+  },
+  "dur": 10.4,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B12_L3",
+  "type": "level",
+  "t0": 181.08,
+  "t1": 189.04,
+  "focus": 3,
+  "cues": {
+   "f": 182.679,
+   "p": 186.0
+  },
+  "data": {
+   "pill": [
+    "$500K to $1M a year",
+    186.0
+   ],
+   "tF": 182.679
+  },
+  "dur": 7.96,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B13_90",
+  "type": "grid",
+  "t0": 189.04,
+  "t1": 193.32,
+  "focus": null,
+  "cues": {
+   "a": 189.152,
+   "b": 191.033,
+   "c": 192.373
+  },
+  "data": {
+   "kicker": "The lifestyle trap",
+   "title": "90% never get past it",
+   "tTitle": 191.033,
+   "n": 10,
+   "cols": 10,
+   "hi": 9,
+   "hiCol": "neg",
+   "tAll": 189.152,
+   "tHi": 191.033,
+   "label": [
+    "9 out of 10 stay here",
+    192.373
+   ]
+  },
+  "dur": 4.28,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B14_L3_LOOK",
+  "type": "overlay",
+  "t0": 193.32,
+  "t1": 205.96,
+  "focus": null,
+  "cues": {
+   "a": 194.98,
+   "b": 198.715,
+   "c": 200.256,
+   "d": 203.937
+  },
+  "data": {
+   "kicker": "What it looks like",
+   "title": "A small team, you at the centre",
+   "rows": [
+    [
+     "25-150 clients",
+     194.98,
+     "check"
+    ],
+    [
+     "A team of 4-10 people",
+     198.715,
+     "check"
+    ],
+    [
+     "Staff help deliver the work",
+     200.256,
+     "check"
+    ],
+    [
+     "You: technical lead + head of ops",
+     203.937,
+     "x"
+    ]
+   ]
+  },
+  "dur": 12.64,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B15_BREAKING",
+  "type": "flow",
+  "t0": 205.96,
+  "t1": 218.04,
+  "focus": null,
+  "cues": {
+   "a": 207.499,
+   "b": 208.799,
+   "c": 210.58,
+   "d": 212.931
+  },
+  "data": {
+   "kicker": "The toughest part",
+   "title": "More volume, weak processes",
+   "nodes": [
+    [
+     "vol",
+     "More volume",
+     "",
+     330,
+     620,
+     207.499
+    ],
+    [
+     "proc",
+     "Weak processes",
+     "",
+     860,
+     620,
+     208.799
+    ],
+    [
+     "fix",
+     "Constant fixes",
+     "Something always breaks",
+     1390,
+     620,
+     210.58
+    ]
+   ],
+   "edges": [
+    [
+     "vol",
+     "proc",
+     "",
+     208.799,
+     null
+    ],
+    [
+     "proc",
+     "fix",
+     "",
+     210.58,
+     "neg"
+    ]
+   ]
+  },
+  "dur": 12.08,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B16_FIRM",
+  "type": "bars",
+  "t0": 218.04,
+  "t1": 242.12,
+  "focus": null,
+  "cues": {
+   "t": 221.219,
+   "b": 224.743,
+   "c": 226.904,
+   "e": 229.147
+  },
+  "data": {
+   "kicker": "Mark's own firm",
+   "title": "Sales and marketing set the pace",
+   "tTitle": 221.219,
+   "rows": [
+    [
+     "Year 1 sales",
+     "$500K",
+     0.5,
+     "slot",
+     224.743
+    ],
+    [
+     "Year 2 sales",
+     "$1M",
+     1.0,
+     "deep",
+     226.904
+    ]
+   ],
+   "note": [
+    "All organic growth",
+    229.147
+   ]
+  },
+  "dur": 24.08,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B17_FIRMS",
+  "type": "compare",
+  "t0": 242.12,
+  "t1": 260.16,
+  "focus": null,
+  "cues": {
+   "a": 242.173,
+   "b": 245.175,
+   "c": 249.356,
+   "d": 251.097,
+   "e": 252.618
+  },
+  "data": {
+   "kicker": "The two firms they bought",
+   "title": "30+ years, word of mouth only",
+   "left": {
+    "head": "Firm 1: $1.4M / yr",
+    "t": 242.173,
+    "mark": null,
+    "rows": [
+     [
+      "30+ years in business",
+      249.356
+     ],
+     [
+      "Word of mouth only",
+      251.097
+     ]
+    ]
+   },
+   "right": {
+    "head": "Firm 2: $400K / yr",
+    "t": 245.175,
+    "mark": null,
+    "rows": [
+     [
+      "30+ years in business",
+      249.356
+     ],
+     [
+      "No sales + marketing machine",
+      252.618
+     ]
+    ]
+   }
+  },
+  "dur": 18.04,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B18_SELL",
+  "type": "overlay",
+  "t0": 266.28,
+  "t1": 271.72,
+  "focus": null,
+  "cues": {
+   "a": 268.967,
+   "b": 270.988
+  },
+  "data": {
+   "kicker": "How to reach level 4",
+   "lines": [
+    [
+     "Sell consistently",
+     268.967
+    ],
+    [
+     "Win new clients systematically",
+     270.988
+    ]
+   ]
+  },
+  "dur": 5.44,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B19_L3_WORTH",
+  "type": "price",
+  "t0": 271.72,
+  "t1": 287.84,
+  "focus": null,
+  "cues": {
+   "m": 274.414,
+   "lo": 277.155,
+   "hi": 277.936,
+   "p": 281.6
+  },
+  "data": {
+   "kicker": "What it's worth",
+   "title": "Still sold on revenue",
+   "tTitle": 274.414,
+   "basis": "Revenue",
+   "tB": 274.414,
+   "lo": 0.5,
+   "hi": 1.5,
+   "max": 10,
+   "tLo": 277.155,
+   "tHi": 277.936,
+   "calc": null,
+   "note": [
+    "Next level: valued on profit",
+    281.6
+   ]
+  },
+  "dur": 16.12,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B20_BOOK",
+  "type": "cta",
+  "t0": 287.84,
+  "t1": 299.4,
+  "focus": null,
+  "cues": {
+   "g": 289.28,
+   "a": 296.03,
+   "b": 297.57
+  },
+  "data": {
+   "kicker": "Free guide: M&A at every level",
+   "text": "Exit Ready - link below",
+   "tCard": 289.28,
+   "tText": 296.03,
+   "t": 297.57
+  },
+  "dur": 11.56,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B21_L4",
+  "type": "level",
+  "t0": 299.4,
+  "t1": 308.24,
+  "focus": 4,
+  "cues": {
+   "f": 301.41,
+   "p": 305.3
+  },
+  "data": {
+   "pill": [
+    "$1M to $2M in sales",
+    305.3
+   ],
+   "tF": 301.41
+  },
+  "dur": 8.84,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B22_PYRAMID2",
+  "type": "pyramid",
+  "t0": 310.48,
+  "t1": 323.04,
+  "focus": null,
+  "cues": {
+   "a": 312.241,
+   "b": 315.602,
+   "c": 319.306,
+   "d": 321.026
+  },
+  "data": {
+   "kicker": "What it looks like",
+   "title": "You manage the managers",
+   "layers": [
+    [
+     "Team",
+     312.241,
+     0
+    ],
+    [
+     "Managers",
+     319.306,
+     1
+    ],
+    [
+     "You",
+     319.306,
+     1
+    ]
+   ],
+   "note": [
+    "Layer 2 of the pyramid",
+    321.026
+   ]
+  },
+  "dur": 12.56,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B23_BACKOFFICE",
+  "type": "overlay",
+  "t0": 323.04,
+  "t1": 344.32,
+  "focus": null,
+  "cues": {
+   "a": 323.351,
+   "b": 328.195,
+   "c": 333.499,
+   "d": 336.671
+  },
+  "data": {
+   "kicker": "The back office",
+   "title": "Help you bring in at level 4",
+   "rows": [
+    [
+     "A manager in each department",
+     323.351,
+     "check"
+    ],
+    [
+     "A bookkeeper: clean financials",
+     328.195,
+     "check"
+    ],
+    [
+     "Cash flow for a growing payroll",
+     333.499,
+     "check"
+    ],
+    [
+     "A marketing agency",
+     336.671,
+     "check"
+    ]
+   ]
+  },
+  "dur": 21.28,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B24_STUCK4",
+  "type": "compare",
+  "t0": 344.32,
+  "t1": 358.72,
+  "focus": null,
+  "cues": {
+   "a": 346.738,
+   "b": 350.579,
+   "c": 353.803,
+   "d": 356.164
+  },
+  "data": {
+   "kicker": "Why owners get stuck",
+   "title": "Not natural managers",
+   "left": {
+    "head": "What got you here",
+    "t": 350.579,
+    "mark": null,
+    "rows": [
+     [
+      "Great at sales",
+      350.579
+     ],
+     [
+      "Or great at the product",
+      350.579
+     ]
+    ]
+   },
+   "right": {
+    "head": "What level 4 needs",
+    "t": 353.803,
+    "mark": "x",
+    "rows": [
+     [
+      "Managing many departments",
+      353.803
+     ],
+     [
+      "Managing them well",
+      356.164
+     ]
+    ]
+   }
+  },
+  "dur": 14.4,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B25_L4_WORTH",
+  "type": "price",
+  "t0": 358.72,
+  "t1": 383.28,
+  "focus": null,
+  "cues": {
+   "m": 364.871,
+   "pr": 368.913,
+   "lo": 374.337,
+   "hi": 374.658,
+   "s": 380.122
+  },
+  "data": {
+   "kicker": "What it's worth",
+   "title": "Sold on SDE",
+   "tTitle": 364.871,
+   "basis": "SDE",
+   "tB": 364.871,
+   "lo": 2,
+   "hi": 3,
+   "max": 10,
+   "tLo": 374.337,
+   "tHi": 374.658,
+   "calc": [
+    "Sell for $1M-$3M",
+    380.122
+   ],
+   "note": [
+    "SDE = profit + your own pay",
+    368.913
+   ]
+  },
+  "dur": 24.56,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B26_TO_L5",
+  "type": "overlay",
+  "t0": 383.28,
+  "t1": 389,
+  "focus": null,
+  "cues": {
+   "a": 385.528,
+   "b": 387.649
+  },
+  "data": {
+   "kicker": "How to reach level 5",
+   "lines": [
+    [
+     "Become a stronger leader",
+     385.528
+    ],
+    [
+     "Build the management layer",
+     387.649
+    ]
+   ]
+  },
+  "dur": 5.72,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B27_L5",
+  "type": "level",
+  "t0": 389,
+  "t1": 396.12,
+  "focus": 5,
+  "cues": {
+   "f": 391.181,
+   "p": 393.782
+  },
+  "data": {
+   "pill": [
+    "$2M to $5M in sales",
+    393.782
+   ],
+   "tF": 391.181
+  },
+  "dur": 7.12,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B28_DONTSELL",
+  "type": "overlay",
+  "t0": 397.44,
+  "t1": 409.6,
+  "focus": null,
+  "cues": {
+   "a": 399.885,
+   "b": 403.087,
+   "c": 407.389
+  },
+  "data": {
+   "kicker": "Level 5",
+   "tCard": 399.885,
+   "rows": [
+    [
+     "Don't sell here",
+     399.885,
+     "x"
+    ],
+    [
+     "The messy middle",
+     403.087,
+     "x"
+    ],
+    [
+     "Everything breaks and gets rebuilt",
+     407.389,
+     "x"
+    ]
+   ]
+  },
+  "dur": 12.16,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B29_PRESSURE",
+  "type": "flow",
+  "t0": 409.6,
+  "t1": 429.52,
+  "focus": null,
+  "cues": {
+   "a": 411.3,
+   "b": 416.602,
+   "c": 419.403,
+   "d": 425.625
+  },
+  "data": {
+   "kicker": "Every system gets tested",
+   "title": "The $1-2M recipe stops working",
+   "nodes": [
+    [
+     "rec",
+     "Old recipe",
+     "Built for $1-2M",
+     330,
+     620,
+     411.3
+    ],
+    [
+     "vol",
+     "More volume",
+     "Manual processes",
+     860,
+     620,
+     416.602
+    ],
+    [
+     "cha",
+     "Chaos",
+     "Has to be managed",
+     1390,
+     620,
+     425.625
+    ]
+   ],
+   "edges": [
+    [
+     "rec",
+     "vol",
+     "",
+     416.602,
+     null
+    ],
+    [
+     "vol",
+     "cha",
+     "",
+     425.625,
+     "neg"
+    ]
+   ]
+  },
+  "dur": 19.92,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B30_SYSTEMS",
+  "type": "flow",
+  "t0": 430.76,
+  "t1": 441.88,
+  "focus": null,
+  "cues": {
+   "t": 432.089,
+   "a": 432.849,
+   "b": 435.43,
+   "c": 437.381,
+   "d": 440.283
+  },
+  "data": {
+   "kicker": "New systems",
+   "title": "From spreadsheets to real systems",
+   "tTitle": 432.089,
+   "nodes": [
+    [
+     "sh",
+     "Spreadsheets",
+     "",
+     380,
+     620,
+     432.849
+    ],
+    [
+     "crm",
+     "CRM",
+     "Your clients",
+     1080,
+     470,
+     435.43
+    ],
+    [
+     "pm",
+     "Project system",
+     "Your projects",
+     1080,
+     780,
+     437.381
+    ]
+   ],
+   "edges": [
+    [
+     "sh",
+     "crm",
+     "",
+     435.43,
+     "lime"
+    ],
+    [
+     "sh",
+     "pm",
+     "",
+     437.381,
+     "lime"
+    ]
+   ],
+   "stamp": [
+    "Hard part: everyone using it",
+    440.283
+   ]
+  },
+  "dur": 11.12,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B31_COSTS",
+  "type": "bars",
+  "t0": 441.88,
+  "t1": 461.88,
+  "focus": null,
+  "cues": {
+   "a": 444.188,
+   "b": 445.689,
+   "d": 455.656,
+   "e": 458.799
+  },
+  "data": {
+   "kicker": "The growing pain",
+   "title": "Costs grow faster than revenue",
+   "tTitle": 444.188,
+   "rows": [
+    [
+     "Cost growth",
+     "Faster",
+     0.9,
+     "neg",
+     444.188
+    ],
+    [
+     "Revenue growth",
+     "Slower",
+     0.55,
+     "deep",
+     445.689
+    ]
+   ],
+   "note": [
+    "Back down to $1M, or push through to $5M+",
+    455.656
+   ]
+  },
+  "dur": 20.0,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B32_L5_WORTH",
+  "type": "price",
+  "t0": 464.56,
+  "t1": 483.16,
+  "focus": null,
+  "cues": {
+   "c": 466.743,
+   "b": 468.464,
+   "lo": 476.107,
+   "hi": 476.527,
+   "s": 478.888,
+   "i": 481.608
+  },
+  "data": {
+   "kicker": "What it's worth",
+   "title": "The price gets crushed",
+   "tTitle": 466.743,
+   "basis": "EBITDA",
+   "tB": 468.464,
+   "lo": 3,
+   "hi": 5,
+   "max": 10,
+   "tLo": 476.107,
+   "tHi": 476.527,
+   "calc": [
+    "3-5x a small EBITDA",
+    478.888
+   ],
+   "note": [
+    "Profit goes into infrastructure",
+    481.608
+   ]
+  },
+  "dur": 18.6,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B33_TO_L6",
+  "type": "overlay",
+  "t0": 483.16,
+  "t1": 497.8,
+  "focus": null,
+  "cues": {
+   "a": 485.01,
+   "b": 486.66,
+   "c": 488.441,
+   "d": 492.022
+  },
+  "data": {
+   "kicker": "How to reach level 6",
+   "title": "Get everything integrated",
+   "rows": [
+    [
+     "Integrated systems",
+     485.01,
+     "check"
+    ],
+    [
+     "SOPs that work",
+     486.66,
+     "check"
+    ],
+    [
+     "Right people, right seats",
+     488.441,
+     "check"
+    ],
+    [
+     "A director of operations",
+     492.022,
+     "check"
+    ]
+   ]
+  },
+  "dur": 14.64,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B34_L6",
+  "type": "level",
+  "t0": 497.8,
+  "t1": 507.32,
+  "focus": 6,
+  "cues": {
+   "f": 500.766,
+   "p": 503.367
+  },
+  "data": {
+   "pill": [
+    "$5M to $10M a year",
+    503.367
+   ],
+   "tF": 500.766
+  },
+  "dur": 9.52,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B35_PROFIT",
+  "type": "bars",
+  "t0": 507.32,
+  "t1": 529.92,
+  "focus": null,
+  "cues": {
+   "r": 511.5,
+   "p": 514.762,
+   "c": 518.046
+  },
+  "data": {
+   "kicker": "Easiest level to sell",
+   "title": "$5M revenue, $1M profit",
+   "tTitle": 511.5,
+   "rows": [
+    [
+     "Revenue",
+     "$5M",
+     1.0,
+     "slot",
+     511.5
+    ],
+    [
+     "Profit",
+     "$1M+",
+     0.2,
+     "deep",
+     514.762
+    ]
+   ],
+   "note": [
+    "Seven-figure profit = more buyers",
+    518.046
+   ]
+  },
+  "dur": 22.6,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B36_PRICING",
+  "type": "compare",
+  "t0": 529.92,
+  "t1": 552.96,
+  "focus": null,
+  "cues": {
+   "a": 531.377,
+   "b": 534.78,
+   "c": 545.554,
+   "d": 548.858
+  },
+  "data": {
+   "kicker": "How to scale through",
+   "title": "Raise your minimum client size",
+   "left": {
+    "head": "Before",
+    "t": 534.78,
+    "mark": "x",
+    "rows": [
+     [
+      "$300-$1,000 per client a year",
+      534.78
+     ]
+    ]
+   },
+   "right": {
+    "head": "Level 6",
+    "t": 548.858,
+    "mark": "check",
+    "rows": [
+     [
+      "$5,000-$10,000 per client",
+      548.858
+     ],
+     [
+      "Set a minimum price",
+      545.554
+     ]
+    ]
+   }
+  },
+  "dur": 23.04,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B37_L6_WORTH",
+  "type": "price",
+  "t0": 555.64,
+  "t1": 575.84,
+  "focus": null,
+  "cues": {
+   "b": 563.022,
+   "lo": 567.003,
+   "g": 570.544,
+   "hi": 573.745
+  },
+  "data": {
+   "kicker": "What it's worth",
+   "title": "Seven-figure EBITDA",
+   "tTitle": 563.022,
+   "basis": "EBITDA",
+   "tB": 563.022,
+   "lo": 5,
+   "hi": 7,
+   "max": 10,
+   "tLo": 567.003,
+   "tHi": 573.745,
+   "calc": null,
+   "note": [
+    "Higher with faster growth",
+    570.544
+   ]
+  },
+  "dur": 20.2,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B38_TO_L7",
+  "type": "overlay",
+  "t0": 575.84,
+  "t1": 582.6,
+  "focus": null,
+  "cues": {
+   "a": 579.149,
+   "b": 581.13
+  },
+  "data": {
+   "kicker": "How to reach level 7",
+   "lines": [
+    [
+     "Hire multiple leaders",
+     579.149
+    ],
+    [
+     "Who can run the business together",
+     581.13
+    ]
+   ]
+  },
+  "dur": 6.76,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B39_L7",
+  "type": "level",
+  "t0": 582.6,
+  "t1": 590.24,
+  "focus": 7,
+  "cues": {
+   "f": 583.871,
+   "p": 587.414
+  },
+  "data": {
+   "pill": [
+    "Integrate several pieces",
+    587.414
+   ],
+   "tF": 583.871
+  },
+  "dur": 7.64,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B40_MULTI",
+  "type": "pyramid",
+  "t0": 592.8,
+  "t1": 617.48,
+  "focus": null,
+  "cues": {
+   "lo": 594.525,
+   "hi": 595.505,
+   "b": 599.907,
+   "c": 603.069,
+   "d": 609.631,
+   "e": 614.932
+  },
+  "data": {
+   "kicker": "Level 7",
+   "title": "One business becomes several",
+   "tTitle": 599.907,
+   "big": [
+    [
+     "$10M",
+     594.525
+    ],
+    [
+     "$50M",
+     595.505
+    ]
+   ],
+   "layers": [
+    [
+     "Teams",
+     599.907,
+     0
+    ],
+    [
+     "Managers",
+     599.907,
+     0
+    ],
+    [
+     "Business unit leaders",
+     609.631,
+     1
+    ],
+    [
+     "You",
+     614.932,
+     1
+    ]
+   ],
+   "note": [
+    "Multi-region, multi-unit",
+    603.069
+   ]
+  },
+  "dur": 24.68,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B41_UNITS",
+  "type": "bars",
+  "t0": 617.48,
+  "t1": 632.48,
+  "focus": null,
+  "cues": {
+   "a": 618.917,
+   "b": 622.658,
+   "c": 625.59,
+   "d": 627.639,
+   "e": 630.15
+  },
+  "data": {
+   "kicker": "The road to $50M",
+   "title": "4-5 business units",
+   "rows": [
+    [
+     "Core unit",
+     "$20M-$30M",
+     1.0,
+     "deep",
+     630.15
+    ],
+    [
+     "Unit 2",
+     "$5M-$10M",
+     0.3,
+     "slot",
+     625.59
+    ],
+    [
+     "Unit 3",
+     "$5M-$10M",
+     0.3,
+     "slot",
+     625.59
+    ],
+    [
+     "Unit 4",
+     "$5M-$10M",
+     0.3,
+     "slot",
+     625.59
+    ]
+   ]
+  },
+  "dur": 15.0,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B42_L7_WORTH",
+  "type": "price",
+  "t0": 632.48,
+  "t1": 651.16,
+  "focus": null,
+  "cues": {
+   "b": 634.451,
+   "lo": 639.215,
+   "hi": 641.216,
+   "pk": 647.103,
+   "r": 644.141
+  },
+  "data": {
+   "kicker": "What it's worth",
+   "title": "Still valued on EBITDA",
+   "tTitle": 634.451,
+   "basis": "EBITDA",
+   "tB": 634.451,
+   "lo": 5,
+   "hi": 10,
+   "max": 20,
+   "tLo": 639.215,
+   "tHi": 641.216,
+   "peak": [
+    20,
+    647.103,
+    "20x"
+   ],
+   "calc": null,
+   "note": [
+    "20x only at near-zero rates",
+    644.141
+   ]
+  },
+  "dur": 18.68,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B43_L8",
+  "type": "level",
+  "t0": 651.16,
+  "t1": 659.32,
+  "focus": 8,
+  "cues": {
+   "f": 653.61,
+   "p": 655.731
+  },
+  "data": {
+   "pill": [
+    "$50M up to several hundred million",
+    655.731
+   ],
+   "tF": 653.61
+  },
+  "dur": 8.16,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B44_TOP",
+  "type": "grid",
+  "t0": 659.32,
+  "t1": 667.88,
+  "focus": null,
+  "cues": {
+   "a": 659.413,
+   "b": 660.214,
+   "c": 665.298,
+   "d": 666.359
+  },
+  "data": {
+   "kicker": "Where few get to",
+   "title": "About 0.1% of small business owners",
+   "tTitle": 660.214,
+   "n": 1000,
+   "cols": 50,
+   "hi": 1,
+   "hiCol": "acc",
+   "tAll": 659.413,
+   "tHi": 660.214,
+   "label": [
+    "Lower middle market -> middle market",
+    665.298
+   ]
+  },
+  "dur": 8.56,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B45_GLOBAL",
+  "type": "overlay",
+  "t0": 667.88,
+  "t1": 681.32,
+  "focus": null,
+  "cues": {
+   "a": 669.482,
+   "b": 671.403,
+   "c": 674.987,
+   "d": 679.01
+  },
+  "data": {
+   "kicker": "What it takes",
+   "title": "Global or enterprise customers",
+   "rows": [
+    [
+     "A global business",
+     669.482,
+     "check"
+    ],
+    [
+     "Or a dense nationwide one",
+     671.403,
+     "check"
+    ],
+    [
+     "Enterprise-level customers",
+     674.987,
+     "check"
+    ],
+    [
+     "$1M+ contracts each",
+     679.01,
+     "check"
+    ]
+   ]
+  },
+  "dur": 13.44,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B46_L8_WORTH",
+  "type": "price",
+  "t0": 681.32,
+  "t1": 685.36,
+  "focus": null,
+  "cues": {
+   "lo": 683.092,
+   "hi": 683.593
+  },
+  "data": {
+   "kicker": "What it's worth",
+   "title": "10x to 15x EBITDA",
+   "tTitle": 683.092,
+   "basis": "EBITDA",
+   "tB": 683.092,
+   "lo": 10,
+   "hi": 15,
+   "max": 20,
+   "tLo": 683.092,
+   "tHi": 683.593,
+   "calc": null,
+   "note": null
+  },
+  "dur": 4.04,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B47_OUTRO",
+  "type": "outro_host",
+  "t0": 685.36,
+  "t1": 694.44,
+  "focus": null,
+  "cues": {
+   "a": 687.417,
+   "s": 691.84,
+   "l": 693.38
+  },
+  "data": {
+   "comment": [
+    "Which level are you at?",
+    687.417
+   ],
+   "sub": [
+    "Subscribe",
+    691.84
+   ],
+   "links": [
+    "Links in the description",
+    693.38
+   ]
+  },
+  "dur": 9.08,
+  "full": false,
+  "pip": false
+ }
+]

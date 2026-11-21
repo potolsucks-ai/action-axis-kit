@@ -1,0 +1,97 @@
+[
+ {
+  "id": "HOOK_01_OPEN",
+  "type": "host",
+  "t0": 0.0,
+  "t1": 3.52,
+  "caps": [
+   [
+    "one of the most confusing topics",
+    [
+     0.081,
+     0.161,
+     0.221,
+     0.301,
+     0.421,
+     0.921
+    ]
+   ],
+   [
+    "for business owners",
+    [
+     1.282,
+     1.422,
+     1.722
+    ]
+   ],
+   [
+    "is how to pay less in taxes.",
+    [
+     1.962,
+     2.062,
+     2.162,
+     2.262,
+     2.462,
+     2.703,
+     2.863
+    ]
+   ]
+  ],
+  "dur": 3.52
+ },
+ {
+  "id": "HOOK_02_RULES",
+  "type": "rules",
+  "t0": 3.52,
+  "tRules": 3.885,
+  "tElect": 5.447,
+  "tDeduct": 6.788,
+  "tQual": 7.672,
+  "tBrack": 9.253,
+  "tChange": 11.956,
+  "tComplex": 13.523,
+  "tNotLess": 14.484,
+  "pip": true,
+  "t1": 15.08,
+  "dur": 11.56
+ },
+ {
+  "id": "HOOK_03_ADVICE",
+  "type": "advice",
+  "t0": 15.08,
+  "tBad": 15.76,
+  "tMis": 16.701,
+  "tNet": 17.422,
+  "tTik": 18.202,
+  "tMisg": 19.804,
+  "t1": 21.12,
+  "dur": 6.04
+ },
+ {
+  "id": "HOOK_04_NAMETAG",
+  "type": "host",
+  "t0": 21.12,
+  "tName": 21.927,
+  "tCPA": 22.788,
+  "tTeam": 24.169,
+  "tAtty": 25.35,
+  "tHundreds": 26.551,
+  "tMillions": 27.712,
+  "t1": 29.2,
+  "dur": 8.08
+ },
+ {
+  "id": "HOOK_05_ROADMAP",
+  "type": "roadmap",
+  "t0": 29.2,
+  "tNine": 30.356,
+  "tClients": 32.179,
+  "tReduce": 33.431,
+  "tCheap": 34.892,
+  "tHacks": 36.254,
+  "tOnline": 37.115,
+  "tJump": 37.776,
+  "t1": 38.56,
+  "dur": 9.36
+ }
+]

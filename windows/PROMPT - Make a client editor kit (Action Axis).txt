@@ -1,0 +1,81 @@
+PROMPT: MAKE A CLIENT EDITOR KIT (works with the Action Axis /new-edit pipeline)
+How to use it: open Claude Code (desktop app, Code tab) on your project drive. Fill in the <...> parts, then paste everything
+between the lines. Run it once per client.
+
+----------------------------------------------------------------------------------------------------
+Build an "editor kit" for my client <CLIENT NAME> (<one line: who they are, what their videos are about>).
+The kit plugs into our Action Axis pipeline (/new-edit), so that any editor on the team gets videos for this client that
+look like the ones already delivered and pass the client's review the first time.
+/new-edit already runs the workflow (intake, GPU cut, A-roll QC, Premiere build, hook, body, SFX, QC). This kit does NOT
+repeat that workflow. It supplies this client's look, rules, assets and tools, and the pipeline reads them automatically.
+
+SOURCES (read all of them; copy only; never modify, move or delete anything):
+- Project folders of videos made for this client: <path 1>, <path 2>, ...
+  Read the HANDOVER.md / _axis files, edit logs, review notes, scripts (.jsx / .py / .json), brand briefs and asset lists.
+  You may read .prproj files (gzip XML) with Python to list sequences, tracks and comps. Do not change them.
+- Client review notes: <Frame.io PDFs / pasted notes / emails, with paths>
+- Brand material: <brand book / logo / fonts / colours, with paths, or "none">
+- Reference videos or style frames from the client: <paths or links + the exact time ranges>
+- Any existing skill or style guide for this client: <path, or "none">
+- Our house rules: %USERPROFILE%\.claude\skills\new-edit\references\house-rules.md
+- A finished kit to copy the format from: <path to e.g. "Mark - Editor Kit", or "none">
+
+OUTPUT: a folder named exactly "<CLIENT NAME> - Editor Kit". The name must end with " - Editor Kit" because that is how
+/new-edit finds it. It contains:
+1. kit.json, which /new-edit reads. Use only facts from the sources, or null:
+   {"client": "<name>", "aliases": [words that identify this client's projects: host name, channel, brand, recurring
+   topics, folder names used so far], "fps": <sequence fps or null>, "resolution": "1080p" | "4K" | null,
+   "format": "16:9" | "9:16", "language": "en", "captions": "none" | "plain white" | "<style>",
+   "music": "none" | "hook only" | "whole video" | "<rule>", "sfx_dir": "<relative path inside the kit or null>",
+   "density": "<how much animation, in the client's words>", "fonts": [...], "colors": {"name": "#hex"}}
+2. START HERE.md: one-time setup that is specific to this client only (fonts to install and where to get them, SFX
+   pack, any extra software). Do not repeat the general Action Axis install. Then lessons learned and troubleshooting.
+3. CLAUDE.md: "Use /new-edit for the workflow. This file holds <CLIENT>'s rules." Then:
+   - the client rules that always hold, saying which house rule each one overrides
+   - what to check at the hook stop
+   - a table of the kit's skills and tools.
+   Keep it to the rules. No separate checkpoint workflow.
+4. .claude/skills/<client-lowercase>-channel-style/SKILL.md (+ references/, assets/). This skill name is required. Include:
+   - the exact look: hex colours, fonts, sizes, shapes, motion and easing
+   - layouts that worked, host framing and the safe zone for graphics
+   - content rules: real assets only, and which claims need sign-off
+   - captions, SFX and music rules, and export settings
+   - EVERY client review note that became a rule, quoting the client's words
+   - a pre-flight checklist for the hook stop and the final QC
+   - small reference stills of approved scenes
+   Frontmatter: the name, plus a description that triggers on the client's name, channel and topics.
+5. .claude/skills/ (optional): other skills only if this client needs something /new-edit doesn't cover, for example a
+   special AE engine. Remove every fact that belongs to another client.
+6. .claude/commands/apply-review-notes.md: how to apply this client's review notes (where notes come from, version
+   naming, what usually goes wrong). Do NOT make a video-kickoff command; /new-edit replaces it.
+7. tools/: copies of the reusable graphics / AE / placement scripts from the projects, as code and small config examples
+   only (no footage, renders, caches, .prproj/.aep, virtual environments). Make every path relative or a parameter, with
+   no hard-coded drive letters. tools/README.md explains what each script does and where it fits in the /new-edit phases.
+8. examples/: one short handover note per real video: versions, what was built, each client round and what changed,
+   what stayed open.
+9. BEST VIDEO TYPES.txt, in plain text:
+   - the video types this kit works well for, and why
+   - the types it doesn't fit, and what to change or ask first
+   - what the editor must supply up front.
+Then zip it as "<CLIENT NAME> - Editor Kit.zip" (top folder inside the zip = "<CLIENT NAME> - Editor Kit").
+
+RULES:
+- Use facts from the sources only. Never invent brand values, numbers or client preferences. Write "ask the senior
+  editor" where something is unknown, and use null in kit.json.
+- If the sources disagree (two review rounds asking for opposite things), list both, say which is newer, and ask me which
+  one wins before you finish.
+- If a project looks like it belongs to a different client, stop and ask me.
+- Don't open Premiere or After Effects, and don't run GPU jobs, while building the kit.
+- No passwords, API keys, tokens or private client data. Scan the copied scripts for them.
+- Keep the zip under about 30 MB. Write in clear, plain English for a junior editor.
+
+When done, report:
+- the zip path and size
+- the file tree (top 2 levels)
+- the kit.json contents
+- the client's 5-8 most important rules
+- every gap or assumption.
+Then tell me how to install it: unzip it anywhere (Downloads, Desktop, Documents or any drive). /new-edit finds it by
+itself. If it's somewhere else, run once:
+python "%USERPROFILE%\.claude\skills\new-edit\scripts\aa_find_kit.py" "<any project folder>" --add "<kit folder>"
+----------------------------------------------------------------------------------------------------

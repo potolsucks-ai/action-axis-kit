@@ -1,0 +1,36 @@
+# word-id ranges dropped from the A-roll (ids = data/transcript_ids.txt). Later/complete take kept unless noted.
+0-14        # opening take 1 + "And these have been," -> keep take 2 "I've written over 300 scripts..."
+45-52       # "And in this video, I'm going to keep" false start
+89-110      # "if you've tried writing a script before" x2 -> keep 3rd "so if you've tried writing scripts before, ... one of two places"
+181-190     # "What I learned is that you don't need to be," restart
+208-279     # "You just need a structure" take 1 + "three parts" attempts / swearing -> keep 106.48 take
+550-551     # "So now," false start
+618-620     # "the five," -> "And those five P's stand for"
+668-669     # "Like, so"
+687         # "like,"
+712-713     # "Plant is," -> "the plant is where you meet them"
+728-742     # flubbed "same spot as ... clients mine were"
+818-826     # "the plan is the tactical aspect" take 1
+943         # "like,"
+957-973     # "and I would just at least try and use up to four ... Ps here" -> keep "I just aim for at least four of them"
+1016-1017      # "okay,"
+1072        # "like,"
+1091-1097   # "So now you just need to teach." take 1
+1105-1112   # "And my rule here is to follow 80," false start
+1192-1196   # "but to be clear though," -> "To be clear, I do script out..."
+1318-1322   # "And so for business growth." false start
+1590-1596   # "So put your second best point and." false start
+1694-1697   # "it's going to split" -> "It's gonna spit basic information back at you"
+1734-1742   # "And if your insight is what makes it yours," restart
+1778        # "three" in "my three free, three hour course"
+1787-1798   # "So now you've delivered ... You're on the last." take 1 + "Okay,"
+1898-1912   # "hard, like, call to action, which means..." take 1
+1952-1956   # repeated "You haven't earned the ask."
+1966-2032   # outro steps take 1 + "Okay, let's go back."
+2108-2119   # "So you can now just go and do this on your own." repeat
+2158-2172   # objections line + "Cut that part."
+2262-2272   # "and you've now got a whole template to help you out." (said again 3 s later)
+2294-2397   # outro close take 1 (re-recorded from 793 s)
+2437-2443   # "want a full breakdown though, if you" -> "Or if you want more information"
+1495-1498   # "And think about this." restart -> "Think about an album."
+32-38       # user 2026-10-19: double take "all kinds of service business owners and" -> keep "all kinds of service business channels"

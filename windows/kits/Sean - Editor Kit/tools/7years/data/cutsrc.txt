@@ -1,0 +1,5 @@
+1010.00 1012.95  # 'especially mentally and psychologically' said twice (16:49 source); small.en missed the repeat. Keep the first.
+1125.80 1126.15  # stray "Yeah." between Lesson 2 and Lesson 3 (final-pass find: untranscribed 7-frame island)
+1433.44 1433.98  # breath island (-42 dB) before "for example, you can see here"
+2208.90 2209.28  # click/breath island before "The way to fix this"
+3280.00 3280.34  # lip click before "and that's it, risk versus your reward"

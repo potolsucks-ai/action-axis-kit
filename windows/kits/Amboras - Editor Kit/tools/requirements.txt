@@ -1,0 +1,5 @@
+numpy
+opencv-python-headless
+mlx-whisper   # Apple Silicon only
+Pillow        # optional
+PyMuPDF       # optional: read Frame.io PDFs

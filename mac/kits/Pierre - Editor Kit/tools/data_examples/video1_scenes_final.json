@@ -1,0 +1,2689 @@
+[
+ {
+  "name": "STEP01",
+  "src": "STEP01_Card",
+  "mode": "scene",
+  "tpl": "STEP",
+  "num": 1,
+  "title": "Define your ICP",
+  "beats": [
+   42.3
+  ],
+  "t0": 42.3,
+  "t1": 44.65,
+  "minlen": 2.3,
+  "old": false,
+  "id": "001_STEP01",
+  "wipe": true
+ },
+ {
+  "name": "I01_SalesNotViews",
+  "src": "IMPACT01_SalesNotViews",
+  "beats": [
+   45.006,
+   45.886
+  ],
+  "t0": 44.777,
+  "t1": 47.47,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "Sales",
+  "pill": null,
+  "sub": "not random views",
+  "strike": "views",
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "002_I01_SalesNotViews",
+  "wipe": false
+ },
+ {
+  "name": "I02_KnownLikedTrusted",
+  "src": "IMPACT02_KnownLikedTrusted",
+  "beats": [
+   48.951,
+   49.631,
+   50.371
+  ],
+  "t0": 48.67,
+  "t1": 53.47,
+  "old": true,
+  "mode": "scene",
+  "tpl": "LIST",
+  "title": "YOUR ICP",
+  "items": [
+   "Known",
+   "Liked",
+   "Trusted"
+  ],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "YOUR ICP",
+  "id": "003_I02_KnownLikedTrusted",
+  "wipe": false
+ },
+ {
+  "name": "I21_BestCustomers",
+  "src": "IMPACT21_BestCustomers",
+  "beats": [
+   57.794,
+   58.229
+  ],
+  "t0": 57.513,
+  "t1": 60.114,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "Your best customers",
+  "pill": "customers",
+  "sub": null,
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "004_I21_BestCustomers",
+  "wipe": false
+ },
+ {
+  "name": "I03_ICPSheetLower3",
+  "src": "IMPACT03_ICPSheetLower3",
+  "beats": [
+   82.089
+  ],
+  "t0": 81.869,
+  "t1": 86.012,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "LOWER3",
+  "head": null,
+  "pill": null,
+  "sub": null,
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": "FREE",
+  "text": "ICP sheet in the description",
+  "id": "005_I03_ICPSheetLower3",
+  "wipe": false
+ },
+ {
+  "name": "I04_FilterKLT",
+  "src": "IMPACT04_FilterKLT",
+  "beats": [
+   92.469,
+   96.852,
+   97.503,
+   98.202
+  ],
+  "t0": 92.269,
+  "t1": 98.605,
+  "old": true,
+  "mode": "scene",
+  "tpl": "FILTER",
+  "title": "THE FILTER",
+  "items": [
+   "Know me",
+   "Like me",
+   "Trust me"
+  ],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "THE FILTER",
+  "id": "006_I04_FilterKLT",
+  "wipe": false
+ },
+ {
+  "name": "I05_KLTMap",
+  "src": "IMPACT05_KLTMap",
+  "beats": [
+   98.961,
+   100.661,
+   102.93
+  ],
+  "t0": 98.805,
+  "t1": 104.92,
+  "old": true,
+  "mode": "scene",
+  "tpl": "MAP3",
+  "title": "WHERE IT COMES FROM",
+  "items": [],
+  "rows": [
+   [
+    "Known",
+    "Views"
+   ],
+   [
+    "Liked",
+    "Personality"
+   ],
+   [
+    "Trusted",
+    "Proof"
+   ]
+  ],
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "WHERE IT COMES FROM",
+  "id": "007_I05_KLTMap",
+  "wipe": false
+ },
+ {
+  "name": "I06_ProofLevels",
+  "src": "IMPACT06_ProofLevels",
+  "beats": [
+   107.912,
+   112.103,
+   116.245
+  ],
+  "t0": 105.419,
+  "t1": 120.716,
+  "old": true,
+  "mode": "scene",
+  "tpl": "LIST",
+  "title": "THREE LEVELS OF PROOF",
+  "items": [],
+  "rows": [
+   "What you say",
+   "What others say",
+   "What your ICP experiences"
+  ],
+  "tags": [
+   "WEAKEST",
+   "BETTER",
+   "BEST"
+  ],
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "THREE LEVELS OF PROOF",
+  "id": "008_I06_ProofLevels",
+  "wipe": true
+ },
+ {
+  "name": "I23_ProofInPractice",
+  "src": "IMPACT23_ProofInPractice",
+  "beats": [
+   122.629,
+   128.222,
+   137.349
+  ],
+  "t0": 122.506,
+  "t1": 141.347,
+  "old": true,
+  "mode": "scene",
+  "tpl": "MAP3",
+  "title": "PROOF IN PRACTICE",
+  "items": [],
+  "rows": [
+   [
+    "Level 1",
+    "I tell you"
+   ],
+   [
+    "Level 2",
+    "A friend tells you"
+   ],
+   [
+    "Level 3",
+    "You get results"
+   ]
+  ],
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "PROOF IN PRACTICE",
+  "id": "009_I23_ProofInPractice",
+  "wipe": true
+ },
+ {
+  "name": "STEP02_Card",
+  "src": "STEP02_Card",
+  "beats": [
+   147.935
+  ],
+  "t0": 147.935,
+  "t1": 151.135,
+  "old": true,
+  "mode": "scene",
+  "tpl": "STEP",
+  "title": "The 3-6 month lag",
+  "items": [],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": 2,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": null,
+  "id": "010_STEP02_Card",
+  "wipe": true
+ },
+ {
+  "name": "I07_15_85",
+  "src": "IMPACT07_15_85",
+  "beats": [
+   156.707,
+   161.006
+  ],
+  "t0": 156.401,
+  "t1": 164.905,
+  "old": true,
+  "mode": "scene",
+  "tpl": "SPLIT",
+  "title": "",
+  "items": [],
+  "rows": null,
+  "tags": null,
+  "segs": [
+   [
+    15,
+    "TODAY"
+   ],
+   [
+    85,
+    "IN 3-6 MONTHS"
+   ]
+  ],
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": null,
+  "id": "011_I07_15_85",
+  "wipe": false
+ },
+ {
+  "name": "I24_TrustOverTime",
+  "src": "IMPACT24_TrustOverTime",
+  "beats": [
+   226.403,
+   228.343
+  ],
+  "t0": 226.261,
+  "t1": 230.341,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "Trust is over time",
+  "pill": "time",
+  "sub": null,
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "012_I24_TrustOverTime",
+  "wipe": false
+ },
+ {
+  "name": "I25_WhenTheyKnowYou",
+  "src": "IMPACT25_WhenTheyKnowYou",
+  "beats": [
+   235.778,
+   237.617,
+   240.394
+  ],
+  "t0": 235.458,
+  "t1": 243.119,
+  "old": true,
+  "mode": "scene",
+  "tpl": "LIST",
+  "title": "WHEN THEY ALREADY KNOW YOU",
+  "items": [
+   "Easier close",
+   "Stay longer",
+   "Better results"
+  ],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "WHEN THEY ALREADY KNOW YOU",
+  "id": "013_I25_WhenTheyKnowYou",
+  "wipe": false
+ },
+ {
+  "name": "I08_Trap",
+  "src": "IMPACT08_Trap",
+  "beats": [
+   249.803
+  ],
+  "t0": 249.55,
+  "t1": 253.15,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": null,
+  "strike": null,
+  "label": "THE BIGGEST TRAP",
+  "big": "Changing strategy too soon",
+  "tag": null,
+  "text": null,
+  "id": "014_I08_Trap",
+  "wipe": false
+ },
+ {
+  "name": "N01_clear_metrics",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "clear",
+   "metrics",
+   "for",
+   "success"
+  ],
+  "wt": [
+   259.662,
+   260.002,
+   260.463,
+   260.603
+  ],
+  "hl": "metrics",
+  "sub": null,
+  "beats": [
+   259.662
+  ],
+  "t0": 259.522,
+  "t1": 262.443,
+  "old": false,
+  "id": "015_N01_clear_metrics",
+  "wipe": false
+ },
+ {
+  "name": "N02_five_metrics",
+  "mode": "scene",
+  "tpl": "LIST",
+  "title": "Your five metrics",
+  "items": [
+   "MQLs",
+   "New subscribers",
+   "Comments",
+   "Views",
+   "Average view duration"
+  ],
+  "beats": [
+   266.85,
+   267.15,
+   267.45,
+   267.75,
+   268.05
+  ],
+  "tags": null,
+  "num": false,
+  "t0": 266.45,
+  "t1": 269.4,
+  "old": false,
+  "minlen": 2.9,
+  "id": "016_N02_five_metrics",
+  "wipe": false
+ },
+ {
+  "name": "I09_MQLs",
+  "src": "IMPACT09_MQLs",
+  "beats": [
+   269.906
+  ],
+  "t0": 269.611,
+  "t1": 273.211,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": "MARKETING QUALIFIED LEADS",
+  "strike": null,
+  "label": "THE GOLDEN METRIC",
+  "big": "MQLs",
+  "tag": null,
+  "text": null,
+  "id": "017_I09_MQLs",
+  "wipe": false
+ },
+ {
+  "name": "I26_CallsFromICP",
+  "src": "IMPACT26_CallsFromICP",
+  "beats": [
+   278.211,
+   283.87
+  ],
+  "t0": 277.93,
+  "t1": 286.237,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "Booked calls",
+  "pill": null,
+  "sub": "from your ICP",
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "018_I26_CallsFromICP",
+  "wipe": false
+ },
+ {
+  "name": "N03_youtube_vsl",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "YouTube",
+   "VSL"
+  ],
+  "wt": [
+   296.707,
+   297.408
+  ],
+  "hl": "VSL",
+  "sub": null,
+  "beats": [
+   296.707
+  ],
+  "t0": 296.567,
+  "t1": 299.468,
+  "old": false,
+  "id": "019_N03_youtube_vsl",
+  "wipe": false
+ },
+ {
+  "name": "N04_made_to_convert",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "made",
+   "to",
+   "convert"
+  ],
+  "wt": [
+   299.869,
+   300.349,
+   300.529
+  ],
+  "hl": "convert",
+  "sub": null,
+  "beats": [
+   299.869
+  ],
+  "t0": 299.72900000000004,
+  "t1": 302.529,
+  "old": false,
+  "id": "020_N04_made_to_convert",
+  "wipe": false
+ },
+ {
+  "name": "I27_LikeForLike",
+  "src": "IMPACT27_LikeForLike",
+  "beats": [
+   315.803,
+   318.583
+  ],
+  "t0": 315.537,
+  "t1": 322.083,
+  "old": true,
+  "mode": "scene",
+  "tpl": "MAP3",
+  "title": "COMPARE LIKE FOR LIKE",
+  "items": [],
+  "rows": [
+   [
+    "Top of funnel",
+    "Views"
+   ],
+   [
+    "Bottom of funnel",
+    "MQLs"
+   ]
+  ],
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "COMPARE LIKE FOR LIKE",
+  "id": "021_I27_LikeForLike",
+  "wipe": false
+ },
+ {
+  "name": "N05_warm_up_flow",
+  "mode": "scene",
+  "tpl": "FLOW",
+  "title": "Warm up then book",
+  "items": [
+   "Other videos",
+   "Warm up the audience",
+   "Send them to the VSL",
+   "Book the call"
+  ],
+  "beats": [
+   333.629,
+   334.63,
+   337.854,
+   340.136
+  ],
+  "tags": null,
+  "num": false,
+  "t0": 331.6,
+  "t1": 342.93600000000004,
+  "old": false,
+  "id": "022_N05_warm_up_flow",
+  "wipe": true
+ },
+ {
+  "name": "N06_track_per_video",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "track",
+   "per",
+   "video"
+  ],
+  "wt": [
+   348.375,
+   348.775,
+   349.015
+  ],
+  "hl": "track",
+  "sub": null,
+  "beats": [
+   348.375
+  ],
+  "t0": 348.235,
+  "t1": 350.30199999999996,
+  "old": false,
+  "id": "023_N06_track_per_video",
+  "wipe": false
+ },
+ {
+  "name": "I10_TrackingLink",
+  "src": "IMPACT10_TrackingLink",
+  "beats": [
+   350.811
+  ],
+  "t0": 350.402,
+  "t1": 355.723,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "TYPE",
+  "head": null,
+  "pill": null,
+  "sub": null,
+  "strike": null,
+  "label": "ONE LINK PER VIDEO",
+  "big": null,
+  "tag": null,
+  "text": "yourwebsite.com/yt/147",
+  "id": "024_I10_TrackingLink",
+  "wipe": false
+ },
+ {
+  "name": "I28_NewSubs",
+  "src": "IMPACT28_NewSubs",
+  "beats": [
+   369.933
+  ],
+  "t0": 369.583,
+  "t1": 373.931,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": "NEW PEOPLE IN YOUR WORLD",
+  "strike": null,
+  "label": "METRIC 01",
+  "big": "New subscribers",
+  "tag": null,
+  "text": null,
+  "id": "025_I28_NewSubs",
+  "wipe": false
+ },
+ {
+  "name": "N07_health_account",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "health",
+   "of",
+   "your",
+   "account"
+  ],
+  "wt": [
+   384.938,
+   385.218,
+   385.318,
+   385.478
+  ],
+  "hl": "health",
+  "sub": null,
+  "beats": [
+   384.938
+  ],
+  "t0": 384.798,
+  "t1": 387.538,
+  "old": false,
+  "id": "026_N07_health_account",
+  "wipe": false
+ },
+ {
+  "name": "I58_NewPeople",
+  "src": "IMPACT58_NewPeople",
+  "beats": [
+   394.379,
+   396.037
+  ],
+  "t0": 394.098,
+  "t1": 398.343,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "New people",
+  "pill": null,
+  "sub": "entering the 3 to 6 month cycle",
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "027_I58_NewPeople",
+  "wipe": false
+ },
+ {
+  "name": "N08_stood_out",
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "label": "WHEN SOMEONE COMMENTS",
+  "big": "Stood out",
+  "sub": "THAT VIDEO",
+  "beats": [
+   422.168
+  ],
+  "t0": 421.918,
+  "t1": 425.968,
+  "old": false,
+  "id": "028_N08_stood_out",
+  "wipe": false
+ },
+ {
+  "name": "N09_opinion_matters",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "their",
+   "opinion",
+   "matters"
+  ],
+  "wt": [
+   436.619,
+   436.88,
+   437.24
+  ],
+  "hl": "opinion",
+  "sub": null,
+  "beats": [
+   436.619
+  ],
+  "t0": 436.47900000000004,
+  "t1": 439.21900000000005,
+  "old": false,
+  "id": "029_N09_opinion_matters",
+  "wipe": false
+ },
+ {
+  "name": "I30_CommentAnalysis",
+  "src": "IMPACT30_CommentAnalysis",
+  "beats": [
+   447.09,
+   448.969,
+   457.673
+  ],
+  "t0": 446.944,
+  "t1": 460.261,
+  "old": true,
+  "mode": "scene",
+  "tpl": "LIST",
+  "title": "READ THE COMMENTS",
+  "items": [
+   "Recurring topics",
+   "Sentiment",
+   "No reactions"
+  ],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "READ THE COMMENTS",
+  "id": "030_I30_CommentAnalysis",
+  "wipe": true
+ },
+ {
+  "name": "I31_Views",
+  "src": "IMPACT31_Views",
+  "beats": [
+   461.42
+  ],
+  "t0": 461.099,
+  "t1": 465.807,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": "WHEN YOU ONLY TALK TO YOUR ICP",
+  "strike": null,
+  "label": "METRIC 03",
+  "big": "Views",
+  "tag": null,
+  "text": null,
+  "id": "031_I31_Views",
+  "wipe": false
+ },
+ {
+  "name": "N10_views_vanity",
+  "mode": "scene",
+  "tpl": "MAP3",
+  "title": "VIEWS",
+  "rows": [
+   [
+    "Right people",
+    "More is better"
+   ],
+   [
+    "Random people",
+    "Vanity metric"
+   ]
+  ],
+  "beats": [
+   474.408,
+   478.591
+  ],
+  "t0": 468.9,
+  "t1": 481.791,
+  "old": false,
+  "id": "032_N10_views_vanity",
+  "wipe": true
+ },
+ {
+  "name": "I32_AVD",
+  "src": "IMPACT32_AVD",
+  "beats": [
+   492.253
+  ],
+  "t0": 491.932,
+  "t1": 496.854,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": "AND WHO REACHES 70%",
+  "strike": null,
+  "label": "METRIC 04",
+  "big": "Average view duration",
+  "tag": null,
+  "text": null,
+  "id": "033_I32_AVD",
+  "wipe": false
+ },
+ {
+  "name": "N11_time_spent",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "time",
+   "they",
+   "spent",
+   "with",
+   "you"
+  ],
+  "wt": [
+   505.842,
+   506.182,
+   506.382,
+   506.663,
+   506.823
+  ],
+  "hl": "time",
+  "sub": null,
+  "beats": [
+   505.842
+  ],
+  "t0": 505.702,
+  "t1": 508.463,
+  "old": false,
+  "id": "034_N11_time_spent",
+  "wipe": false
+ },
+ {
+  "name": "N12_diff_moment",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "different",
+   "purpose",
+   "in",
+   "a",
+   "different",
+   "moment"
+  ],
+  "wt": [
+   532.695,
+   532.955,
+   533.275,
+   533.375,
+   533.435,
+   533.695
+  ],
+  "hl": "different",
+  "sub": null,
+  "beats": [
+   532.695
+  ],
+  "t0": 532.5550000000001,
+  "t1": 535.495,
+  "old": false,
+  "id": "035_N12_diff_moment",
+  "wipe": false
+ },
+ {
+  "name": "I59_AlreadyWorking",
+  "src": "IMPACT59_AlreadyWorking",
+  "beats": [
+   542.752,
+   543.335
+  ],
+  "t0": 542.404,
+  "t1": 545.607,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "Already working",
+  "pill": null,
+  "sub": "during the 3 to 6 months",
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "036_I59_AlreadyWorking",
+  "wipe": false
+ },
+ {
+  "name": "STEP03_Card",
+  "src": "STEP03_Card",
+  "beats": [
+   546.698
+  ],
+  "t0": 546.698,
+  "t1": 549.898,
+  "old": true,
+  "mode": "scene",
+  "tpl": "STEP",
+  "title": "What content should you make",
+  "items": [],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": 3,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": null,
+  "id": "037_STEP03_Card",
+  "wipe": true
+ },
+ {
+  "name": "I11_Pipeline",
+  "src": "IMPACT11_Pipeline",
+  "beats": [
+   561.093,
+   561.794,
+   563.364,
+   564.222,
+   565.366,
+   566.257
+  ],
+  "t0": 560.801,
+  "t1": 566.911,
+  "old": true,
+  "mode": "scene",
+  "tpl": "FLOW",
+  "title": "EVERY VIDEO",
+  "items": [
+   "Idea",
+   "Packaging",
+   "Script",
+   "Edit",
+   "Publish",
+   "Data"
+  ],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "EVERY VIDEO",
+  "id": "038_I11_Pipeline",
+  "wipe": false
+ },
+ {
+  "name": "I33_SystemizeEarly",
+  "src": "IMPACT33_SystemizeEarly",
+  "beats": [
+   573.61
+  ],
+  "t0": 573.311,
+  "t1": 576.9110000000001,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": null,
+  "strike": null,
+  "label": "THE KEY MISTAKE",
+  "big": "Systematize from the beginning",
+  "tag": null,
+  "text": null,
+  "id": "039_I33_SystemizeEarly",
+  "wipe": false
+ },
+ {
+  "name": "I12_PeopleBuyYou",
+  "src": "IMPACT12_PeopleBuyYou",
+  "beats": [
+   588.815
+  ],
+  "t0": 588.536,
+  "t1": 591.1999999999999,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "People buy you",
+  "pill": "you",
+  "sub": null,
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "040_I12_PeopleBuyYou",
+  "wipe": false
+ },
+ {
+  "name": "N13_two_parts",
+  "mode": "scene",
+  "tpl": "LIST",
+  "title": "Stay involved in the ideation",
+  "items": [
+   "Keep a flow of ideas",
+   "Check the ideation"
+  ],
+  "beats": [
+   595.786,
+   597.6
+  ],
+  "tags": null,
+  "num": false,
+  "t0": 591.3,
+  "t1": 600.4,
+  "old": false,
+  "id": "041_N13_two_parts",
+  "wipe": false
+ },
+ {
+  "name": "N14_unlimited",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "unlimited",
+   "ideas"
+  ],
+  "wt": [
+   603.48,
+   604.161
+  ],
+  "hl": "unlimited",
+  "sub": null,
+  "beats": [
+   603.48
+  ],
+  "t0": 603.34,
+  "t1": 606.182,
+  "old": false,
+  "id": "042_N14_unlimited",
+  "wipe": false
+ },
+ {
+  "name": "I34_IdeaFlow",
+  "src": "IMPACT34_IdeaFlow",
+  "beats": [
+   610.582,
+   611.402,
+   614.485
+  ],
+  "t0": 610.287,
+  "t1": 617.488,
+  "old": true,
+  "mode": "scene",
+  "tpl": "FLOW",
+  "title": "KEEP A FLOW OF IDEAS",
+  "items": [
+   "You",
+   "YouTube strategist",
+   "Format"
+  ],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "KEEP A FLOW OF IDEAS",
+  "id": "043_I34_IdeaFlow",
+  "wipe": false
+ },
+ {
+  "name": "I35_CaptureIdeas",
+  "src": "IMPACT35_CaptureIdeas",
+  "beats": [
+   624.045,
+   625.239,
+   626.28,
+   627.521
+  ],
+  "t0": 623.873,
+  "t1": 629.802,
+  "old": true,
+  "mode": "scene",
+  "tpl": "LIST",
+  "title": "WAYS TO CAPTURE IDEAS",
+  "items": [
+   "Meeting notes",
+   "Voice notes",
+   "Phone notes",
+   "DMs"
+  ],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "WAYS TO CAPTURE IDEAS",
+  "id": "044_I35_CaptureIdeas",
+  "wipe": false
+ },
+ {
+  "name": "I36_ReviewIdeas",
+  "src": "IMPACT36_ReviewIdeas",
+  "beats": [
+   641.234
+  ],
+  "t0": 640.955,
+  "t1": 645.256,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": "10 TO 20 IDEAS PER CALL",
+  "strike": null,
+  "label": "PART 02",
+  "big": "Check the ideation",
+  "tag": null,
+  "text": null,
+  "id": "045_I36_ReviewIdeas",
+  "wipe": false
+ },
+ {
+  "name": "I60_TrainYourTeam",
+  "src": "IMPACT60_TrainYourTeam",
+  "beats": [
+   652.402,
+   653.546
+  ],
+  "t0": 652.167,
+  "t1": 655.721,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "Train your team",
+  "pill": "team",
+  "sub": null,
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "046_I60_TrainYourTeam",
+  "wipe": false
+ },
+ {
+  "name": "N15_slow_process",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "YouTube",
+   "is",
+   "a",
+   "slow",
+   "process"
+  ],
+  "wt": [
+   664.671,
+   664.991,
+   665.111,
+   665.191,
+   665.411
+  ],
+  "hl": "slow",
+  "sub": null,
+  "beats": [
+   664.671
+  ],
+  "t0": 664.5310000000001,
+  "t1": 667.331,
+  "old": false,
+  "id": "047_N15_slow_process",
+  "wipe": false
+ },
+ {
+  "name": "I37_OneVideo",
+  "src": "IMPACT37_OneVideo",
+  "beats": [
+   687.318,
+   688.713,
+   691.714,
+   693.334
+  ],
+  "t0": 687.08,
+  "t1": 695.924,
+  "old": true,
+  "mode": "scene",
+  "tpl": "FLOW",
+  "title": "ONE VIDEO",
+  "items": [
+   "Idea",
+   "Script",
+   "Record",
+   "Edit"
+  ],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "ONE VIDEO",
+  "id": "048_I37_OneVideo",
+  "wipe": false
+ },
+ {
+  "name": "I38_IdeaIsTheLimit",
+  "src": "IMPACT38_IdeaIsTheLimit",
+  "beats": [
+   706.758,
+   707.714
+  ],
+  "t0": 706.477,
+  "t1": 709.737,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "Your idea is the limit",
+  "pill": "limit",
+  "sub": null,
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "049_I38_IdeaIsTheLimit",
+  "wipe": false
+ },
+ {
+  "name": "N16_where_lands",
+  "mode": "scene",
+  "tpl": "LIST",
+  "title": "Where each idea lands",
+  "items": [
+   "Top of funnel",
+   "Middle of funnel",
+   "Bottom of funnel",
+   "Aware or unaware"
+  ],
+  "beats": [
+   724.763,
+   725.403,
+   726.104,
+   727.986
+  ],
+  "tags": null,
+  "num": false,
+  "t0": 720.3,
+  "t1": 730.786,
+  "old": false,
+  "id": "050_N16_where_lands",
+  "wipe": false
+ },
+ {
+  "name": "I39_ThreeWaysVolume",
+  "src": "IMPACT39_ThreeWaysVolume",
+  "beats": [
+   735.999,
+   741.161
+  ],
+  "t0": 735.667,
+  "t1": 745.408,
+  "old": true,
+  "mode": "scene",
+  "tpl": "LIST",
+  "title": "APPROACHING VOLUME",
+  "items": [],
+  "rows": [
+   "Random volume",
+   "More of the top 10%"
+  ],
+  "tags": [
+   "WORST",
+   "COMMON ADVICE"
+  ],
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "APPROACHING VOLUME",
+  "id": "051_I39_ThreeWaysVolume",
+  "wipe": false
+ },
+ {
+  "name": "I40_HundredVideos",
+  "src": "IMPACT40_HundredVideos",
+  "beats": [
+   752.191,
+   756.699,
+   761.994
+  ],
+  "t0": 752.106,
+  "t1": 762.988,
+  "old": true,
+  "mode": "scene",
+  "tpl": "GRID",
+  "title": "100 VIDEOS",
+  "items": [],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": 10,
+  "lit": [
+   3,
+   17,
+   22,
+   38,
+   45,
+   51,
+   66,
+   72,
+   89,
+   94
+  ],
+  "note": "SAME 10 AGAIN",
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "100 VIDEOS",
+  "id": "052_I40_HundredVideos",
+  "wipe": true
+ },
+ {
+  "name": "N17_experiment",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "keep",
+   "that",
+   "experimentation"
+  ],
+  "wt": [
+   763.693,
+   763.873,
+   764.033
+  ],
+  "hl": "experimentation",
+  "sub": null,
+  "beats": [
+   763.693
+  ],
+  "t0": 763.553,
+  "t1": 766.354,
+  "old": false,
+  "id": "053_N17_experiment",
+  "wipe": false
+ },
+ {
+  "name": "N18_70_20_10",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "70-20-10"
+  ],
+  "wt": [
+   769.636
+  ],
+  "hl": "70-20-10",
+  "sub": null,
+  "beats": [
+   769.636
+  ],
+  "t0": 769.496,
+  "t1": 772.236,
+  "old": false,
+  "id": "054_N18_70_20_10",
+  "wipe": false
+ },
+ {
+  "name": "I14_ViewsNoSales",
+  "src": "IMPACT14_ViewsNoSales",
+  "beats": [
+   803.451,
+   804.322
+  ],
+  "t0": 800.634,
+  "t1": 805.522,
+  "old": true,
+  "mode": "scene",
+  "tpl": "CHART",
+  "title": "",
+  "items": [],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": "VIEWS",
+  "flat": "SALES",
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": null,
+  "id": "055_I14_ViewsNoSales",
+  "wipe": false
+ },
+ {
+  "name": "N19_views_no_sales",
+  "mode": "scene",
+  "tpl": "FLOW",
+  "title": "More views and no sales",
+  "items": [
+   "More videos",
+   "More views",
+   "Only top of funnel",
+   "No sales"
+  ],
+  "beats": [
+   815.997,
+   816.998,
+   818.719,
+   824.681
+  ],
+  "tags": null,
+  "num": false,
+  "t0": 814.1,
+  "t1": 827.481,
+  "old": false,
+  "id": "056_N19_views_no_sales",
+  "wipe": true
+ },
+ {
+  "name": "I61_Banger",
+  "src": "IMPACT61_Banger",
+  "beats": [
+   829.17
+  ],
+  "t0": 828.89,
+  "t1": 832.49,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": null,
+  "strike": null,
+  "label": "WHEN YOU GET A",
+  "big": "Banger",
+  "tag": null,
+  "text": null,
+  "id": "057_I61_Banger",
+  "wipe": false
+ },
+ {
+  "name": "I41_AfterABanger",
+  "src": "IMPACT41_AfterABanger",
+  "beats": [
+   840.11,
+   842.728
+  ],
+  "t0": 839.788,
+  "t1": 846.113,
+  "old": true,
+  "mode": "scene",
+  "tpl": "MAP3",
+  "title": "AFTER A BANGER",
+  "items": [],
+  "rows": [
+   [
+    "Not",
+    "Another top funnel video"
+   ],
+   [
+    "Instead",
+    "Middle or bottom funnel"
+   ]
+  ],
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "AFTER A BANGER",
+  "id": "058_I41_AfterABanger",
+  "wipe": false
+ },
+ {
+  "name": "I62_SetExpectations",
+  "src": "IMPACT62_SetExpectations",
+  "beats": [
+   859.679,
+   860.118
+  ],
+  "t0": 859.387,
+  "t1": 861.9,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "Set the right expectations",
+  "pill": "expectations",
+  "sub": null,
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "059_I62_SetExpectations",
+  "wipe": false
+ },
+ {
+  "name": "N20_expectations",
+  "mode": "scene",
+  "tpl": "MAP3",
+  "title": "SET EXPECTATIONS",
+  "rows": [
+   [
+    "Top of funnel",
+    "Focus on views"
+   ],
+   [
+    "Bottom of funnel",
+    "Fewer views"
+   ]
+  ],
+  "beats": [
+   863.796,
+   870.096
+  ],
+  "t0": 862.0,
+  "t1": 873.296,
+  "old": false,
+  "id": "060_N20_expectations",
+  "wipe": true
+ },
+ {
+  "name": "I63_YouTubeStudio",
+  "src": "IMPACT63_YouTubeStudio",
+  "beats": [
+   889.119
+  ],
+  "t0": 888.837,
+  "t1": 892.437,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": null,
+  "strike": null,
+  "label": "YOUR TEAM ONLY SEES",
+  "big": "YouTube Studio",
+  "tag": null,
+  "text": null,
+  "id": "061_I63_YouTubeStudio",
+  "wipe": false
+ },
+ {
+  "name": "I42_ShowTeamMQLs",
+  "src": "IMPACT42_ShowTeamMQLs",
+  "beats": [
+   897.877
+  ],
+  "t0": 897.539,
+  "t1": 901.89,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": "ARE WE WINNING",
+  "strike": null,
+  "label": "SHOW YOUR TEAM",
+  "big": "MQLs per video",
+  "tag": null,
+  "text": null,
+  "id": "062_I42_ShowTeamMQLs",
+  "wipe": false
+ },
+ {
+  "name": "STEP05_Card",
+  "src": "STEP05_Card",
+  "beats": [
+   1210.74
+  ],
+  "t0": 1210.74,
+  "t1": 1213.94,
+  "old": true,
+  "mode": "scene",
+  "tpl": "STEP",
+  "title": "A conversion machine",
+  "items": [],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": 5,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": null,
+  "id": "063_STEP05_Card",
+  "wipe": true
+ },
+ {
+  "name": "I15_DontTrack",
+  "src": "IMPACT15_DontTrack",
+  "beats": [
+   1222.402,
+   1223.484
+  ],
+  "t0": 1222.202,
+  "t1": 1225.162,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "Don't track",
+  "pill": null,
+  "sub": "don't care",
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "064_I15_DontTrack",
+  "wipe": false
+ },
+ {
+  "name": "I43_Place1Pinned",
+  "src": "IMPACT43_Place1Pinned",
+  "beats": [
+   1239.003
+  ],
+  "t0": 1238.738,
+  "t1": 1242.399,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": null,
+  "strike": null,
+  "label": "CTA PLACE 01",
+  "big": "Pinned comment",
+  "tag": null,
+  "text": null,
+  "id": "065_I43_Place1Pinned",
+  "wipe": false
+ },
+ {
+  "name": "I44_Place2Description",
+  "src": "IMPACT44_Place2Description",
+  "beats": [
+   1271.295
+  ],
+  "t0": 1271.024,
+  "t1": 1274.717,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": "MOBILE NEEDS A TAP",
+  "strike": null,
+  "label": "CTA PLACE 02",
+  "big": "Description",
+  "tag": null,
+  "text": null,
+  "id": "066_I44_Place2Description",
+  "wipe": false
+ },
+ {
+  "name": "N21_mobile",
+  "mode": "scene",
+  "tpl": "MAP3",
+  "title": "ON MOBILE",
+  "rows": [
+   [
+    "Description",
+    "Tap to open"
+   ],
+   [
+    "Comments",
+    "Already there"
+   ]
+  ],
+  "beats": [
+   1282.194,
+   1287.999
+  ],
+  "t0": 1275.4,
+  "t1": 1290.5539999999999,
+  "old": false,
+  "id": "067_N21_mobile",
+  "wipe": true
+ },
+ {
+  "name": "I45_TwoCTAs",
+  "src": "IMPACT45_TwoCTAs",
+  "beats": [
+   1293.191,
+   1296.11
+  ],
+  "t0": 1290.754,
+  "t1": 1299.72,
+  "old": true,
+  "mode": "scene",
+  "tpl": "TIMELINE",
+  "title": "CTA PLACE 03  TWO PER VIDEO",
+  "items": [],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": [
+   [
+    0.3333333333333333,
+    "First third"
+   ],
+   [
+    1.0,
+    "End"
+   ]
+  ],
+  "value": null,
+  "sub": null,
+  "label": "CTA PLACE 03  TWO PER VIDEO",
+  "id": "068_I45_TwoCTAs",
+  "wipe": false
+ },
+ {
+  "name": "I64_EnoughValue",
+  "src": "IMPACT64_EnoughValue",
+  "beats": [
+   1304.707,
+   1306.918
+  ],
+  "t0": 1304.456,
+  "t1": 1308.967,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "Enough value",
+  "pill": null,
+  "sub": "before the CTA",
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "069_I64_EnoughValue",
+  "wipe": false
+ },
+ {
+  "name": "N22_cta_funnel",
+  "mode": "scene",
+  "tpl": "FLOW",
+  "title": "Who sees your CTA",
+  "items": [
+   "Thumbnail seen",
+   "Click",
+   "Watch to the end",
+   "See the CTA"
+  ],
+  "beats": [
+   1327.119,
+   1329.121,
+   1334.507,
+   1338.23
+  ],
+  "tags": null,
+  "num": false,
+  "t0": 1324.3,
+  "t1": 1341.03,
+  "old": false,
+  "id": "070_N22_cta_funnel",
+  "wipe": true
+ },
+ {
+  "name": "I65_MorePeopleSee",
+  "src": "IMPACT65_MorePeopleSee",
+  "beats": [
+   1345.728,
+   1346.448
+  ],
+  "t0": 1345.448,
+  "t1": 1348.048,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "More people see your CTA",
+  "pill": "CTA",
+  "sub": null,
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "071_I65_MorePeopleSee",
+  "wipe": false
+ },
+ {
+  "name": "I46_LeadMagnets",
+  "src": "IMPACT46_LeadMagnets",
+  "beats": [
+   1351.786
+  ],
+  "t0": 1351.51,
+  "t1": 1354.204,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "Lead magnets",
+  "pill": null,
+  "sub": "not a hard CTA",
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "072_I46_LeadMagnets",
+  "wipe": false
+ },
+ {
+  "name": "I47_AudienceMatch",
+  "src": "IMPACT47_AudienceMatch",
+  "beats": [
+   1357.043,
+   1371.676
+  ],
+  "t0": 1356.723,
+  "t1": 1377.683,
+  "old": true,
+  "mode": "scene",
+  "tpl": "MAP3",
+  "title": "MATCH THE CTA",
+  "items": [],
+  "rows": [
+   [
+    "Advanced audience",
+    "Lead magnet"
+   ],
+   [
+    "Beginner audience",
+    "Webinar / book call"
+   ]
+  ],
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "MATCH THE CTA",
+  "id": "073_I47_AudienceMatch",
+  "wipe": true
+ },
+ {
+  "name": "I48_Place4Bio",
+  "src": "IMPACT48_Place4Bio",
+  "beats": [
+   1382.844
+  ],
+  "t0": 1382.524,
+  "t1": 1386.1239999999998,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": null,
+  "strike": null,
+  "label": "CTA PLACE 04",
+  "big": "Channel bio",
+  "tag": null,
+  "text": null,
+  "id": "074_I48_Place4Bio",
+  "wipe": false
+ },
+ {
+  "name": "I17_LowerThirdDemo",
+  "src": "IMPACT17_LowerThirdDemo",
+  "beats": [
+   1399.038
+  ],
+  "t0": 1398.918,
+  "t1": 1403.918,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "LOWER3",
+  "head": null,
+  "pill": null,
+  "sub": null,
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": "FREE",
+  "text": "ICP sheet in the description",
+  "id": "075_I17_LowerThirdDemo",
+  "wipe": false
+ },
+ {
+  "name": "N23_popup",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "little",
+   "pop-up",
+   "on",
+   "the",
+   "side"
+  ],
+  "wt": [
+   1410.485,
+   1410.665,
+   1411.305,
+   1411.405,
+   1411.505
+  ],
+  "hl": "pop-up",
+  "sub": null,
+  "beats": [
+   1410.485
+  ],
+  "t0": 1410.3449999999998,
+  "t1": 1413.205,
+  "old": false,
+  "id": "076_N23_popup",
+  "wipe": false
+ },
+ {
+  "name": "I49_TimePassing",
+  "src": "IMPACT49_TimePassing",
+  "beats": [
+   1419.915
+  ],
+  "t0": 1419.593,
+  "t1": 1424.024,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": null,
+  "strike": null,
+  "label": "CTA MISTAKE",
+  "big": "Showing the time passing",
+  "tag": null,
+  "text": null,
+  "id": "077_I49_TimePassing",
+  "wipe": false
+ },
+ {
+  "name": "N24_real_quick",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "hey",
+   "real",
+   "quick",
+   "I",
+   "have",
+   "a",
+   "CTA"
+  ],
+  "wt": [
+   1443.357,
+   1443.557,
+   1443.758,
+   1443.998,
+   1444.518,
+   1444.719,
+   1444.799
+  ],
+  "hl": "real",
+  "sub": null,
+  "beats": [
+   1443.357
+  ],
+  "t0": 1443.2169999999999,
+  "t1": 1446.0040000000001,
+  "old": false,
+  "id": "078_N24_real_quick",
+  "wipe": false
+ },
+ {
+  "name": "I50_FreeValue",
+  "src": "IMPACT50_FreeValue",
+  "beats": [
+   1446.238,
+   1447.907
+  ],
+  "t0": 1446.104,
+  "t1": 1448.704,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "A CTA is free value",
+  "pill": "value",
+  "sub": null,
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "079_I50_FreeValue",
+  "wipe": false
+ },
+ {
+  "name": "I66_FreeRoadmap",
+  "src": "IMPACT66_FreeRoadmap",
+  "beats": [
+   1450.346
+  ],
+  "t0": 1450.044,
+  "t1": 1453.644,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "METRIC",
+  "head": null,
+  "pill": null,
+  "sub": null,
+  "strike": null,
+  "label": "ALEX HORMOZI",
+  "big": "Free roadmap",
+  "tag": null,
+  "text": null,
+  "id": "080_I66_FreeRoadmap",
+  "wipe": false
+ },
+ {
+  "name": "N25_feel_proud",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "feel",
+   "proud"
+  ],
+  "wt": [
+   1459.615,
+   1459.815
+  ],
+  "hl": "proud",
+  "sub": null,
+  "beats": [
+   1459.615
+  ],
+  "t0": 1459.475,
+  "t1": 1462.215,
+  "old": false,
+  "id": "081_N25_feel_proud",
+  "wipe": false
+ },
+ {
+  "name": "N26_dont_skip",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "don't",
+   "skip",
+   "yet"
+  ],
+  "wt": [
+   1479.341,
+   1479.521,
+   1479.681
+  ],
+  "hl": "skip",
+  "sub": null,
+  "beats": [
+   1479.341
+  ],
+  "t0": 1479.2009999999998,
+  "t1": 1481.9409999999998,
+  "old": false,
+  "id": "082_N26_dont_skip",
+  "wipe": false
+ },
+ {
+  "name": "STEP06_Card",
+  "src": "STEP06_Card",
+  "beats": [
+   1624.762
+  ],
+  "t0": 1624.762,
+  "t1": 1627.962,
+  "old": true,
+  "mode": "scene",
+  "tpl": "STEP",
+  "title": "Iterate faster than you plan",
+  "items": [],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": 6,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": null,
+  "id": "083_STEP06_Card",
+  "wipe": true
+ },
+ {
+  "name": "I51_Testing",
+  "src": "IMPACT51_Testing",
+  "beats": [
+   1640.091,
+   1642.03
+  ],
+  "t0": 1639.771,
+  "t1": 1644.391,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "It's all about testing",
+  "pill": "testing",
+  "sub": null,
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "084_I51_Testing",
+  "wipe": false
+ },
+ {
+  "name": "N27_expected_real",
+  "mode": "scene",
+  "tpl": "MAP3",
+  "title": "WHAT I EXPECTED",
+  "rows": [
+   [
+    "Expected",
+    "A crazy strategy"
+   ],
+   [
+    "Reality",
+    "Nothing I did not know"
+   ]
+  ],
+  "beats": [
+   1651.788,
+   1661.247
+  ],
+  "t0": 1649.0,
+  "t1": 1664.4470000000001,
+  "old": false,
+  "id": "085_N27_expected_real",
+  "wipe": true
+ },
+ {
+  "name": "I18_SpeedOfAction",
+  "src": "IMPACT18_SpeedOfAction",
+  "beats": [
+   1673.554
+  ],
+  "t0": 1673.27,
+  "t1": 1676.074,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "Speed of action",
+  "pill": null,
+  "sub": null,
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "086_I18_SpeedOfAction",
+  "wipe": false
+ },
+ {
+  "name": "I52_TheLoop",
+  "src": "IMPACT52_TheLoop",
+  "beats": [
+   1680.454,
+   1688.819,
+   1690.281
+  ],
+  "t0": 1680.17,
+  "t1": 1691.342,
+  "old": true,
+  "mode": "scene",
+  "tpl": "FLOW",
+  "title": "THE LOOP",
+  "items": [
+   "Best assumption",
+   "Run with it",
+   "Iterate"
+  ],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "THE LOOP",
+  "id": "087_I52_TheLoop",
+  "wipe": true
+ },
+ {
+  "name": "N28_filters",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "what",
+   "are",
+   "the",
+   "filters"
+  ],
+  "wt": [
+   1695.759,
+   1695.959,
+   1696.08,
+   1696.18
+  ],
+  "hl": "filters",
+  "sub": null,
+  "beats": [
+   1695.759
+  ],
+  "t0": 1695.619,
+  "t1": 1698.359,
+  "old": false,
+  "id": "088_N28_filters",
+  "wipe": false
+ },
+ {
+  "name": "I19_BuildHireTrain",
+  "src": "IMPACT19_BuildHireTrain",
+  "beats": [
+   1706.642,
+   1707.201,
+   1707.7
+  ],
+  "t0": 1706.553,
+  "t1": 1712.121,
+  "old": true,
+  "mode": "scene",
+  "tpl": "LIST",
+  "title": "FRACTIONAL HEAD OF MEDIA",
+  "items": [
+   "Build",
+   "Hire",
+   "Train"
+  ],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "FRACTIONAL HEAD OF MEDIA",
+  "id": "089_I19_BuildHireTrain",
+  "wipe": false
+ },
+ {
+  "name": "I53_AnyPlatform",
+  "src": "IMPACT53_AnyPlatform",
+  "beats": [
+   1718.838,
+   1719.317,
+   1719.877
+  ],
+  "t0": 1718.518,
+  "t1": 1723.318,
+  "old": true,
+  "mode": "scene",
+  "tpl": "LIST",
+  "title": "I LEAD YOUR TEAM",
+  "items": [
+   "YouTube",
+   "Instagram",
+   "Any platform"
+  ],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "I LEAD YOUR TEAM",
+  "id": "090_I53_AnyPlatform",
+  "wipe": false
+ },
+ {
+  "name": "I54_TheBridge",
+  "src": "IMPACT54_TheBridge",
+  "beats": [
+   1734.715,
+   1735.713,
+   1736.211
+  ],
+  "t0": 1734.036,
+  "t1": 1737.918,
+  "old": true,
+  "mode": "scene",
+  "tpl": "FLOW",
+  "title": "THE ONE IN BETWEEN",
+  "items": [
+   "Founder",
+   "Bridge",
+   "Content team"
+  ],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "THE ONE IN BETWEEN",
+  "id": "091_I54_TheBridge",
+  "wipe": false
+ },
+ {
+  "name": "I55_TwoLanguages",
+  "src": "IMPACT55_TwoLanguages",
+  "beats": [
+   1738.393,
+   1739.753
+  ],
+  "t0": 1738.118,
+  "t1": 1742.411,
+  "old": true,
+  "mode": "scene",
+  "tpl": "LIST",
+  "title": "SPEAKS BOTH LANGUAGES",
+  "items": [
+   "Business",
+   "Content"
+  ],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "SPEAKS BOTH LANGUAGES",
+  "id": "092_I55_TwoLanguages",
+  "wipe": false
+ },
+ {
+  "name": "I67_TwoRealities",
+  "src": "IMPACT67_TwoRealities",
+  "beats": [
+   1742.793,
+   1753.042
+  ],
+  "t0": 1742.611,
+  "t1": 1756.027,
+  "old": true,
+  "mode": "scene",
+  "tpl": "MAP3",
+  "title": "TWO REALITIES",
+  "items": [],
+  "rows": [
+   [
+    "Editor",
+    "Monday's video"
+   ],
+   [
+    "Founder",
+    "The business"
+   ]
+  ],
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": null,
+  "sub": null,
+  "label": "TWO REALITIES",
+  "id": "093_I67_TwoRealities",
+  "wipe": true
+ },
+ {
+  "name": "N29_business_context",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "business",
+   "context"
+  ],
+  "wt": [
+   1767.482,
+   1767.822
+  ],
+  "hl": "context",
+  "sub": null,
+  "beats": [
+   1767.482
+  ],
+  "t0": 1767.3419999999999,
+  "t1": 1770.0819999999999,
+  "old": false,
+  "id": "094_N29_business_context",
+  "wipe": false
+ },
+ {
+  "name": "I20_100kReprise",
+  "src": "IMPACT20_100kReprise",
+  "beats": [
+   1779.717,
+   1780.318,
+   1782.76
+  ],
+  "t0": 1779.512,
+  "t1": 1783.912,
+  "old": true,
+  "mode": "scene",
+  "tpl": "COUNTER",
+  "title": "PER MONTH",
+  "items": [],
+  "rows": null,
+  "tags": null,
+  "segs": null,
+  "num": null,
+  "up": null,
+  "flat": null,
+  "n": null,
+  "lit": null,
+  "note": null,
+  "marks": null,
+  "value": 100000,
+  "sub": "NOT A GUARANTEE",
+  "label": "PER MONTH",
+  "id": "095_I20_100kReprise",
+  "wipe": false
+ },
+ {
+  "name": "I56_DoneForYou",
+  "src": "IMPACT56_DoneForYou",
+  "beats": [
+   1789.776,
+   1793.998
+  ],
+  "t0": 1789.487,
+  "t1": 1795.599,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "Done for you agency",
+  "pill": null,
+  "sub": "disconnected from you",
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "096_I56_DoneForYou",
+  "wipe": false
+ },
+ {
+  "name": "N30_build_brand",
+  "mode": "overlay",
+  "tpl": "CAP",
+  "words": [
+   "build",
+   "a",
+   "brand"
+  ],
+  "wt": [
+   1801.849,
+   1802.029,
+   1802.089
+  ],
+  "hl": "brand",
+  "sub": null,
+  "beats": [
+   1801.849
+  ],
+  "t0": 1801.7089999999998,
+  "t1": 1804.4489999999998,
+  "old": false,
+  "id": "097_N30_build_brand",
+  "wipe": false
+ },
+ {
+  "name": "I57_InYourBusiness",
+  "src": "IMPACT57_InYourBusiness",
+  "beats": [
+   1811.059,
+   1813.3
+  ],
+  "t0": 1810.739,
+  "t1": 1815.681,
+  "old": true,
+  "mode": "overlay",
+  "tpl": "CAP",
+  "head": "Someone in your business",
+  "pill": "business",
+  "sub": null,
+  "strike": null,
+  "label": null,
+  "big": null,
+  "tag": null,
+  "text": null,
+  "id": "098_I57_InYourBusiness",
+  "wipe": false
+ }
+]

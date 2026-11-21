@@ -1,0 +1,72 @@
+AMBORAS EDITOR KIT - WHICH VIDEOS IT FITS
+==========================================
+
+This kit was built from two delivered Amboras videos:
+  - Amboras 1 "Amboras OpenAI dots" (16:05, Oct 2026)
+  - Amboras 2 "The Art of Using Agents in E-commerce" (about 11:18, Nov 2026)
+It also draws on the review notes of three earlier ones (Amboras LF, LF 2, Amboras 3).
+It gives good results only on videos shaped like those.
+
+
+GOOD FIT
+--------
+Format    Long-form horizontal YouTube video, 4K 3840x2160, 23.976 fps.
+Length    About 10-17 minutes, with a 55-90 second hook up front.
+Topic     The founder builds, clones or tests an e-commerce store with AI tools,
+          on screen, in real time: Amboras, OpenAI dots, Meta Muse, Claude, etc.
+          Usually he compares it with a real brand's store (Ridge, Dr Squatch,
+          IM8, AG1, Bloom, Graza...) and explains what agents mean for e-commerce.
+Setup     One camera at a desk, frontal: grey wall, laptop, Shure mic in frame.
+          Separate Shure WAV. Plus his own full-screen recordings at 30 fps
+          (long uninterrupted builds) and a script + editor note PDF with
+          timestamps.
+Speakers  One (the founder). Webcam PiP over the screen recordings, full-screen
+          A-roll on to-camera lines.
+Graphics  Heavy in the hook (cream boards, real articles, real screenshots in
+          orange-framed cards, LATER IN THE VIDEO tease). In the body, mostly
+          real screen recordings with yellow page highlights, gentle zooms,
+          screenshot snaps and pixelation. A few full-screen explainer cards and
+          an outro recap. SFX and music in the hook only.
+
+Why it works: every rule, colour, layout, script and lesson in the kit comes from
+this exact shape. The track map, the screen-sync method, the privacy method, the
+hook kit and the revision workflow all assume one speaker + his recordings + a
+script that says which recording shows each line.
+
+
+DOES NOT FIT (change or ask before you start)
+---------------------------------------------
+- Shorts, Reels, vertical 9:16 video. No vertical layouts, captions or pacing
+  exist here. Ask the senior editor for a vertical spec. Captions were never
+  used on Amboras.
+- Two or more speakers, interviews, podcasts. There is no two-camera or
+  multi-mic logic. The PiP and punch-in rules assume one face.
+- Videos without his own screen recordings: pure talking head, slides,
+  animation-only explainers. The body method depends on real recordings.
+  You would need a new body style; ask what the client wants.
+- Ads, promos, product launch videos for Amboras itself. Those need claims,
+  brand sign-off and probably the client's official brand assets. This kit
+  only has a visual match (Inter, measured colours). Ask for the brand guide.
+- Videos where the result is not actually shown in the recording, or where
+  numbers, launches or A/B winners would have to be implied. The client rules
+  forbid invented results. Ask for the real outcome footage first.
+- Footage at other frame rates (25/29.97/60 A-roll) or 1080p cameras. The
+  scripts hard-code 23.976 and 3840x2160 (recordings at 30). Ask before mixing.
+- Non-English videos. The transcription and QA scripts are set to English.
+
+
+WHAT THE EDITOR MUST SUPPLY UP FRONT
+-----------------------------------
+1. A-roll camera files + the separate Shure mic WAV.
+2. ALL his screen recordings for the video, unzoomed. Ask for clean versions
+   rather than zooming yourself. Include any A/B or test recordings.
+3. The script + editor note PDF (italic edit directions, source timestamps,
+   send lines, what must not be claimed).
+4. A list of private material in the recordings, or time to index it:
+   inboxes, docs, account e-mails, other chats.
+5. Any client reference video with exact time ranges, and logos as
+   transparent PNGs.
+6. The previous video's final render (to match grade, skin tone and look).
+7. Licensed music (a new track; not the last video's) and the approved SFX folder.
+8. From the senior editor: the export preset, master loudness, how many CTAs,
+   the canonical orange/yellow, and whether a hook-length target applies.

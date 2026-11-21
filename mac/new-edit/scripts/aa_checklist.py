@@ -1,0 +1,98 @@
+"""Per-client QC checklist. usage: python aa_checklist.py <project> <phase>    phase = aroll | hook | body | final | export
+Builds _axis/qc/checklist_<phase>.md from:
+  1. the client kit's own pre-flight / checklist / QC sections (channel-style SKILL.md + references/*.md + CLAUDE.md),
+  2. the review-notes log of that kit (every past client note is a check),
+  2b. the client's extra instructions for this video (project.json "instructions", intake question 4),
+  3. the Action Axis checks for that phase.
+Claude then goes through EVERY line: [x] pass or [!] fail, each with proof (a still path, a script result line, a timecode).
+A fail is fixed and re-checked before the phase report. The filled checklist is quoted in the phase report.
+"""
+import glob
+import os
+import re
+import sys
+
+from aa_common import load, work
+
+project, phase = os.path.abspath(sys.argv[1]), (sys.argv[2] if len(sys.argv) > 2 else "final").lower()
+P = load(os.path.join(work(project), "project.json"), {}) or {}
+kit = P.get("client_kit")
+
+HOUSE = {
+    "aroll": ["aa_qa.py exit 0 (or every remaining item explained as a false positive)", "AA.check(): 0 issues, V1 starts at 0, no gaps",
+              "2-cam: V2 switches ON (whole sentences, ~30 %), V3 full copy DISABLED, cam-2 audio disabled",
+              "live audio = voice file if any (camera audio muted), crossfades on every butt cut", "no vertical clips, originals untouched",
+              "drop-frame timecode kept on any re-encoded copy"],
+    "hook": ["hook is the most creative, highest-impact section; every visual lands on its word",
+             "frame 1 of every comp shows content (no empty fade-in); something moves within the first 0.5 s",
+             "ae-smooth-animation easing on every key (no linear/default); reveals varied", "no shadows, no pops, no stamps/tilts/gimmicks",
+             "graphics off the host's face (faces.json zone); no text overlaps another element", "fonts: aa_fonts.py passed",
+             "built as approved in the HTML mockups; aa_still_check.py clean", "AA.snapCuts + AA.gfxCheck: opens on the host, no NEAR-MISS CUT (nothing a few frames off a cut), no host flash",
+             "AX.designCheck = DESIGN OK on every comp: exact centring, text centred in its box, anchors centred, aligned edges, safe area, no overlaps (references/design-rules.md)",
+             "aa_variety.py --built (AX.fingerprints) = 0 issues: no comp looks like the 2 before it",
+             "Dynamic Link only (no renders); AA.offline() = 0"],
+    "body": ["only important lines / eyes-down moments animated; most visuals in the first 3 minutes",
+             "each beat its own practical, literal visual (real UI / real logos); no text-card templates",
+             "a graphic near a cut sits EXACTLY on it (AA.gfxCheck: 0 NEAR-MISS CUT); no host flash < 10 frames between graphics",
+             "AX.designCheck = DESIGN OK on every comp (alignment, padding, anchors, safe area, overlaps)",
+             "aa_variety.py plan + --built = 0 issues: no repeated device / entrance / layout / motion recipe",
+             "never the same words twice (title + caption)", "full-screen scenes cut back ~3 s after the last reveal",
+             "built as approved in the HTML mockups; aa_still_check.py clean", "AA.snapCuts + AA.gfxCheck clean",
+             "assets real, origin logged in _axis/assets/sources.json", "editor's timeline changes kept (aa_diff.py)", "AA.offline() = 0"],
+    "final": ["AA.qc(): 0 issues (flash clips, gaps, offline, stray disabled clips)", "AA.gfxCheck() clean; voice levelled (aa_level.py + AA.level)", "SFX: whoosh/hit/metal click only, NO pops, sparse and low",
+              "music only where the kit says; no captions unless asked", "stills checked: each graphic's first + last frame + 2 frames after",
+              "nothing rendered/exported unless the editor asked", "HANDOVER.md current; newest _V saved via saveAs"],
+    "export": ["aa_video_qc.py run on the EDITOR's export (Claude never rendered it), Premiere + AE closed",
+               "every HIGH + MED still / waveform opened; false positives dropped with a reason",
+               "owner=editor issues (cuts, silences, pauses, audio, grade, export) REPORTED ONLY - timeline not touched for them "
+               "(no edits.json / aa_cut / aa_tighten / aa_autofix / trims / gain / crossfades)",
+               "owner=graphics issues fixed in AE / graphics tracks only, A-roll untouched, next _V saved, each change listed",
+               "_axis/reports/export_qc.md written; report.html path given to the editor"],
+}
+
+
+def sections(path):
+    """bullet lines under any heading that says checklist / pre-flight / QC / review / before export."""
+    out, take, level = [], False, 0
+    for line in open(path, encoding="utf-8", errors="replace"):
+        h = re.match(r"^(#+)\s+(.*)", line)
+        if h:
+            lv = len(h.group(1))
+            if re.search(r"check ?list|pre-?flight|\bqc\b|before (export|sending|delivery)|review", h.group(2), re.I) and "Never repeat" not in h.group(2):  # that list is the log below
+                take, level = True, lv
+                out.append(f"\n**{h.group(2).strip()}** ({os.path.basename(path)})")
+            elif take and lv <= level:
+                take = False
+            continue
+        if take and re.match(r"^\s*([-*]|\d+[.)])\s+", line):
+            out.append("- [ ] " + re.sub(r"^\s*([-*]|\d+[.)])\s+(\[.\]\s*)?", "", line.rstrip()) + "  — proof: ")
+    return out
+
+
+lines = [f"# QC checklist: {phase} | {os.path.basename(project)} | kit: {os.path.basename(kit) if kit else 'none (house rules)'}", ""]
+if kit and os.path.isdir(kit):
+    files = glob.glob(os.path.join(kit, ".claude", "skills", "*-channel-style", "SKILL.md"))
+    files += glob.glob(os.path.join(kit, ".claude", "skills", "*-channel-style", "references", "*.md"))
+    files += [os.path.join(kit, "CLAUDE.md")]
+    found = []
+    for f in files:
+        if os.path.exists(f) and not f.endswith("review-notes-log.md"):
+            found += sections(f)
+    lines += ["## Client checks"] + (found or ["- (the kit has no checklist section: use its rules list in CLAUDE.md as the checks)"])
+    for log in glob.glob(os.path.join(kit, ".claude", "skills", "*-channel-style", "references", "review-notes-log.md")):
+        notes = [l.strip() for l in open(log, encoding="utf-8") if l.strip().startswith("- ")]
+        if notes:
+            lines += ["", "## Past client notes (each one must still hold)"] + ["- [ ] " + n[2:] + "  — proof: " for n in notes]
+sop = load(os.path.join(work(project), "banned.json"), {}) or {}
+if sop.get("checks") or sop.get("banned"):
+    lines += ["", "## Client SOP (from _axis/banned.json)"] + ["- [ ] " + c + "  — proof: " for c in sop.get("checks", [])]
+    if sop.get("banned"):
+        lines.append("- [ ] aa_sop.py scan: 0 banned words spoken or on screen  — proof: ")
+ins = P.get("instructions") or []
+if ins and phase != "aroll" or ins and any(re.search(r"cut|pace|pacing|silence|pause|a-roll|aroll|word", i, re.I) for i in ins):
+    lines += ["", "## Client instructions for this video (project.json, intake question 4) - override kit + house rules"]
+    lines += ["- [ ] " + i + "  — proof: " for i in ins]
+lines += ["", f"## Action Axis checks ({phase})"] + ["- [ ] " + c + "  — proof: " for c in HOUSE.get(phase, HOUSE["final"])]
+dst = os.path.join(work(project, "qc"), f"checklist_{phase}.md")
+open(dst, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+print(f"{sum(1 for l in lines if l.startswith('- [ ]'))} checks -> {dst} (fill every line: [x] pass / [!] fail + proof)")

@@ -1,0 +1,113 @@
+# Amboras 2 – A-roll cut list (nest = Main time, seconds)
+# row: searchFrom | first words | last words | section | note
+# A piece runs from the first word's start to the last word's end. Rows play in this order.
+## HOOK
+36|AI agents have become a pressing topic|easy to see why|hook|take 5 of 5 (only take with "easy to see why", script wording)
+43|These are assistants that operate|choose products|hook|
+55.9|but also help brand owners manage|so much more|hook|last of 3 "but also help brand owners" takes (first two cut off)
+111|now we've heard the claims that Jarvis|has been released|hook|last of 6 "Jarvis for e-commerce" takes; earlier "Jarvis from Ironman" version (68.8–83.9) dropped
+115.6|But with some of the largest tech companies|releasing personal assistance|hook|
+129.8|It seems like those claims are starting|some substance|hook|3rd try, first complete one
+137.8|Today, I'm putting Meta's Muse|what needs correcting|hook|
+177|In this video we'll create a brand inspired|generate a brief|hook|take 3 of 3 (script wording "generate a brief")
+209.5|then we'll use amboros because it helps you connect these ai agents into your|a b tests|hook|last take ("into your e-com store")
+228.5|let's jump into the brand brief|let's jump into the brand brief|hook|take 3 of 3
+## ROUND 1 – Muse brief
+231.6|so first i'm going to ask muse|dr squatch|r1|
+243.7|i want four products|store builder|r1|
+250.7|and i'll send that now|which is brilliant|r1|
+262.9|it suggested 8 for each|each soap|r1|drops "it suggested it's" false start
+265|and different prices with a 15|which is cool|r1|drops "um these are proposed forget that um"
+273.5|now i want a name and a color scheme|a name and a color scheme|r1|
+276|so i'm going to say come up with|brand slash website|r1|drops "and match the visible submission" (script direction read aloud)
+282|and i'll send that as a follow|simpler text underneath|r1|
+295|now why it's useful|has its own computer|r1|
+300|it can actually go screenshot|the best brief possible|r1|drops "it's an actually"
+311.6|So now Muse has given us a brand brief|connect your Slack or Gmail to this|r1|
+320.8|and Muse will actually flag|will send it for you|r1|take 2 ("flag" – take 1 "go and reply" abandoned)
+328|If you have some employees|for your approval|r1|
+336.7|Now, it makes it so much easier|remember to do things|r1|
+345.3|you just ask the AI agent|et cetera|r1|take 2 ("AI agent"; "You just ask the assistant" abandoned)
+363.2|it really could have the capability|full-time employee|r1|take 2
+369.1|But now I'm going to take this Muse brand brief|within that workflow|r1|
+## ROUND 2 – Amboras build
+376.6|So I'm inside Amborish now|that I'm going to do|r2|
+394|so i've uploaded my product imagery|as a reference|r2|
+404|okay the products are there|uk at the moment|r2|drops "brilliant okay" double
+420.8|okay now i'm going to go into dr squatch's page|of the layout|r2|
+429.5|i'm going to ask it to get the structure|send that prompt now|r2|drops leading "um"
+446.9|Okay, cool. And you can see|right hand side|r2|
+452.4|we are starting to see|once that's done|r2|drops false start "there are"
+463|Okay, cool. As a first pass|layout of dr squatch|r2|
+470|but there are a few elements|other differences as well|r2|
+488.6|the title price button|rounded white card|r2|
+493|when the ai gets some things|prompt it further right|r2|
+500|i'm going to take a screenshot of that specific element|this is a close-up of the product cards on dr squatch|r2|drops "i'm going to give it" x2
+510|as you can see the product card|the bar soap|r2|
+516|the buttons everything is contained|i'll send that in now|r2|
+530.4|whilst that's generating|spacing the buttons|r2|
+536|i'm going to take a screenshot of the start exploring section|the dr squatch page|r2|drops "i'm going to say this is a close-up of this"
+541.7|I'm going to upload it as a reference and say this is a close-up of the|of the|r2|
+546|start exploring section and show the cards|and the buttons|r2|drops "starting" slip
+588.5|and I'm going to cue that prompt as well|cue that prompt as well|r2|drops "mm-hmm okay um"
+592|and I'm going to publish it|edit the proportions|r2|
+604.5|okay so I'm looking at it now and it's|looking at it now and it's|r2|
+609|fixed all of the prompts|looks really good|r2|drops repeated "fixed"
+620.1|but as you can see I'm looking at the full screen|the videos and the cards|r2|
+630|so i'm just going to say to the ai|the reference of dr squatch|r2|
+644|to the page so it gets a refresh|what it looks like|r2|
+650|brilliant now that looks a lot better|in terms of spacing|r2|drops "perfect okay"
+655.7|and I'm very happy with this as well|happy with this as well|r2|
+660.2|Now if you go on the Dr. Squatch page|create with my agent|r2|
+692.6|okay i have an image|i'm going to upload that|r2|
+700|so i'm going to screenshot the dr squatch pop|on the pop-up as well|r2|drops "um and say to the ai after a few moments this"
+706|and i'll say after a few moments|dr squatch page|r2|
+711|i want the same to happen|the actual functionality|r2|
+717|and i want to get someone's email|they click the card|r2|
+722|now the ai will not only set that up|it will be logged too|r2|drops "and and now what the ai will do"
+745.5|okay brilliant so now that's been generated|that's been generated|r2|
+751|we've got our own stone-faced version on the page|the pop-up is visible|r2|take 2 of the line
+758.5|so now we've done the layout|campaign images|r2|drops "and yeah okay"
+768.3|I'm letting it choose|where it makes sense to put the images|r2|drops false start "I'm letting it chew"
+778|So I'm going to say include these images|sense to the AI|r2|take 2 (take 1 "include these here, these hero images…" abandoned)
+783.7|Okay, cool. That makes the page feel|fix later|r2|
+795|But for now, we're focusing on building the store|building the store|r2|drops "and an issue with the content"
+807|now that's the homepage done|rebuild it|r2|
+833|and i'll send that now|scents you can choose from|r2|
+843.5|that's something we're going to implement as well|in further prompts|r2|take 2 of the line
+876.6|Okay, so if you look at this product page from Dr. Squatch|which is always nice|r2|drops "And if you look at the result, let me first look at Dr. Squatch's page… Perfect."
+904|Okay, so now the result of that prompt|as I go|r2|drops "Now, okay. Okay, now we have in that…"
+912.6|It asks about subscriptions|turn it on|r2|
+920.3|So I'm just going to click that now|options actually do|r2|
+929.8|it doesn't seem like it's created the scents|the particular scent|r2|take 2 (take 1 "created the sense in the bundle" cut off)
+938|and the product page for|and the product page for|r2|
+941|that scent we're going to use the scent picker|within the bundle|r2|drops repeated "the product page for"
+960|okay so i'm going to head to the starter pack product page|starter pack product page|r2|
+966|and you can see it's actually created this scent picker functionality|that's why|r2|last of 3 tries
+973.5|we didn't see them|that with the variance|r2|drops "um"
+992|okay now i'm just going to finish with the gallery|the Dr. Squatch page|r2|
+1003.5|And I want the product images|underneath the navigation|r2|
+1011.6|So I'm just going to say|I'll send that now|r2|
+1025.1|Okay, cool. can see the result|which is great|r2|
+1036.5|so we've gone from a brand brief|buying options|r2|drops "um"
+1050.3|so now we basically have a store similar to a brand|similar to a brand|r2|
+1052|worth hundreds of millions|hundreds of millions|r2|drops "worth of"
+1057|in just a few prompts|a few prompts|r2|drops "um"; "right now there is another unlock…" abandoned
+1073.4|Now, if you want to make stores like this|it involves open AI dots|r2|take 2 of the CTA
+## DOTS – A/B test
+1098.5|okay so as i mentioned before|into open AI dots|dots|drops "Send a blank message" / "Okay" (crew)
+1186|so the dot is connected to my amboris so I'm logged into|stone face brand|dots|take 2 of "dot is connected"; drops "Are you currently logged into my…"
+1227|Okay, cool. So it suggested three different things|good to go|dots|drops "Right, whilst this generates…"
+1264.9|Brilliant. And now I'm just going to wait|previews of the tests|dots|
+## RESULTS (recorded last, C3084) – moved before the wrap-up
+1635.9|okay so it's come back to me with the variant|into a more|results|take 2 of 2 (cleaner, complete)
+1657|readable|good first pass and i can ask it to deploy it|results|drops "um"
+## WRAP-UP
+1344.9|now in one sitting we've seen ai agents create a brand|create a brand|outro|take 3 of 3
+1351.2|a store worthy of generating hundreds of millions of dollars|of dollars|outro|take 1 of the full line (later tries are fragments)
+1388.5|and then suggest and create a b tests without us|lift a finger|outro|last take
+1410.4|now you can understand the power of this|also consumers|outro|
+1420.4|but you need to make sure you are in the best position|you won't be able to supercharge your brand right|outro|
+1441.5|and people who will make the most of this|same as your competitors|outro|drops "the people who will take and"
+1466|now if you want to use on boris the link is in the description|in the description|outro|take 2 of 2
+1473|we've also done previous videos displaying|bye bye|outro|take 2 of the line; drops "okay now i need to do the show the ab test…"

@@ -1,0 +1,62 @@
+{
+ "Mouse, Cursor, Click (1)": {
+  "file": "F:/Adobe PR X Claude/If you dont know cash flow/sfx/click_soft.wav",
+  "dur": 0.567,
+  "peak": 0.275,
+  "peak_db": -8.4,
+  "rms_db": -36.5
+ },
+ "Botanical Whoosh (7)": {
+  "file": "F:/Adobe PR X Claude/If you dont know cash flow/sfx/whoosh_soft_a.wav",
+  "dur": 1.802,
+  "peak": 0.655,
+  "peak_db": -9.8,
+  "rms_db": -29.9
+ },
+ "Deep, Mini, Whoosh (10)": {
+  "file": "F:/Adobe PR X Claude/If you dont know cash flow/sfx/whoosh_soft_c.wav",
+  "dur": 1.667,
+  "peak": 0.842,
+  "peak_db": -7.5,
+  "rms_db": -29.5
+ },
+ "Deep, Mini, Whoosh (2)": {
+  "file": "F:/Adobe PR X Claude/If you dont know cash flow/sfx/whoosh_soft_b.wav",
+  "dur": 2.069,
+  "peak": 0.771,
+  "peak_db": -8.9,
+  "rms_db": -34.3
+ },
+ "Magnetic, Button (13)": {
+  "file": "F:/Adobe PR X Claude/If you dont know cash flow/sfx/pop_soft.wav",
+  "dur": 0.231,
+  "peak": 0.033,
+  "peak_db": -12.5,
+  "rms_db": -34.0,
+  "lufs": -70.0
+ },
+ "Mouse, Click, Cursor, Button (4)": {
+  "file": "F:/Adobe PR X Claude/If you dont know cash flow/sfx/pop_click.wav",
+  "dur": 0.6,
+  "peak": 0.169,
+  "peak_db": -4.2,
+  "rms_db": -35.8,
+  "lufs": -31.1
+ },
+ "Countdown, List, Numbers (1)": {
+  "file": "F:/Adobe PR X Claude/If you dont know cash flow/sfx/tick_counter.wav",
+  "dur": 1.068,
+  "peak": 0.455,
+  "peak_db": -9.3,
+  "rms_db": -35.8,
+  "lufs": -29.6
+ },
+ "Granular, Transform, Move, Splash (32)": {
+  "file": "F:/Adobe PR X Claude/If you dont know cash flow/sfx/sweep_soft.wav",
+  "dur": 1.301,
+  "peak": 0.334,
+  "peak_db": -13.1,
+  "rms_db": -31.5,
+  "lufs": -28.2
+ }
+}

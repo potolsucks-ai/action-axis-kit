@@ -1,0 +1,1683 @@
+[
+ {
+  "id": "B01_ROADMAP",
+  "type": "roadmap",
+  "t0": 39.04,
+  "t1": 44.52,
+  "focus": 1,
+  "cues": {},
+  "data": {},
+  "dur": 5.48,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B02_ONE_ENTITY",
+  "type": "compare",
+  "t0": 44.52,
+  "t1": 58.96,
+  "focus": null,
+  "cues": {
+   "a": 47.51,
+   "b": 50.591,
+   "c": 54.053,
+   "d": 56.074
+  },
+  "data": {
+   "kicker": "Entity design",
+   "title": "One entity, or several?",
+   "left": {
+    "head": "One entity",
+    "t": 47.51,
+    "mark": null,
+    "rows": [
+     [
+      "Everything runs through it",
+      47.51
+     ],
+     [
+      "Which type? LLC, S, C?",
+      50.591
+     ]
+    ]
+   },
+   "right": {
+    "head": "Multi-entity",
+    "t": 54.053,
+    "mark": "check",
+    "rows": [
+     [
+      "Legal reasons",
+      54.053
+     ],
+     [
+      "Tax reasons",
+      54.053
+     ],
+     [
+      "Often a great idea",
+      56.074
+     ]
+    ]
+   }
+  },
+  "dur": 14.44,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B03_ENTITY_MAP",
+  "type": "flow",
+  "t0": 58.96,
+  "t1": 107.8,
+  "focus": null,
+  "cues": {
+   "a": 59.556,
+   "op": 63.743,
+   "pr": 75.815,
+   "mg": 87.705,
+   "hd": 100.106,
+   "hd2": 103.828
+  },
+  "data": {
+   "kicker": "4 types of company",
+   "title": "The multi-entity map",
+   "nodes": [
+    [
+     "hold",
+     "Holding co.",
+     "Owns all of them",
+     650,
+     400,
+     100.106
+    ],
+    [
+     63.743,
+     "Operating co.",
+     "Revenue, employees",
+     300,
+     720,
+     63.743
+    ],
+    [
+     "prop",
+     "Property co.",
+     "Real estate, equipment",
+     650,
+     720,
+     75.815
+    ],
+    [
+     "mgmt",
+     "Management co.",
+     "Paid a fee to run them",
+     1000,
+     720,
+     87.705
+    ]
+   ],
+   "edges": [
+    [
+     "hold",
+     63.743,
+     "",
+     103.828,
+     null
+    ],
+    [
+     "hold",
+     "prop",
+     "",
+     103.828,
+     null
+    ],
+    [
+     "hold",
+     "mgmt",
+     "",
+     103.828,
+     null
+    ]
+   ]
+  },
+  "dur": 48.84,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B04_MA_CAP",
+  "type": "caption",
+  "t0": 107.8,
+  "t1": 120.56,
+  "focus": null,
+  "cues": {},
+  "data": {
+   "text": "M&A deals need these structures"
+  },
+  "dur": 12.76,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B05_WEB",
+  "type": "checklist",
+  "t0": 120.56,
+  "t1": 148.92,
+  "focus": null,
+  "cues": {
+   "a": 122.734,
+   "b": 127.483,
+   "c": 139.755,
+   "d": 140.655,
+   "e": 146.1
+  },
+  "data": {
+   "kicker": "Don't overbuild it",
+   "title": "A giant web of LLCs costs you",
+   "rows": [
+    [
+     "An LLC for everything, no business yet",
+     127.483,
+     "x"
+    ],
+    [
+     "Tax filings for every entity",
+     139.755,
+     "x"
+    ],
+    [
+     "Legal documents for every entity",
+     140.655,
+     "x"
+    ],
+    [
+     "Only add one if it adds value",
+     146.1,
+     "check"
+    ]
+   ]
+  },
+  "dur": 28.36,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B06_LEVER",
+  "type": "overlay",
+  "t0": 148.92,
+  "t1": 170.48,
+  "focus": null,
+  "cues": {
+   "a": 150.41,
+   "b": 160.506,
+   "c": 168.078
+  },
+  "data": {
+   "kicker": "Step 1 for every client",
+   "lines": [
+    [
+     "A massive tax lever",
+     150.41
+    ],
+    [
+     "Map every activity",
+     160.506
+    ],
+    [
+     "Design the entities",
+     168.078
+    ]
+   ]
+  },
+  "dur": 21.56,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B07_ROADMAP",
+  "type": "roadmap",
+  "t0": 170.48,
+  "t1": 173.2,
+  "focus": 2,
+  "cues": {},
+  "data": {},
+  "dur": 2.72,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B08_FLOW",
+  "type": "flow",
+  "t0": 173.2,
+  "t1": 201.08,
+  "focus": null,
+  "cues": {
+   "a": 175.553,
+   "rent": 191.288,
+   "fee": 194.869,
+   "dist": 199.073
+  },
+  "data": {
+   "kicker": "Flow of funds",
+   "title": "Money moves between your companies",
+   "nodes": [
+    [
+     "hold",
+     "Holding co.",
+     "",
+     420,
+     390,
+     175.553
+    ],
+    [
+     "op",
+     "Operating co.",
+     "",
+     420,
+     650,
+     175.553
+    ],
+    [
+     "prop",
+     "Property co.",
+     "",
+     1040,
+     650,
+     175.553
+    ],
+    [
+     "you",
+     "You",
+     "",
+     420,
+     910,
+     194.869
+    ]
+   ],
+   "edges": [
+    [
+     "op",
+     "prop",
+     "Rent",
+     191.288,
+     "lime"
+    ],
+    [
+     "op",
+     "you",
+     "Management fees",
+     194.869,
+     "lime"
+    ],
+    [
+     "op",
+     "hold",
+     "Distributions",
+     199.073,
+     "lime"
+    ]
+   ]
+  },
+  "dur": 27.88,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B09_500K",
+  "type": "flow",
+  "t0": 201.08,
+  "t1": 221.16,
+  "focus": null,
+  "cues": {
+   "a": 202.059,
+   "b": 204.922,
+   "c": 207.489,
+   "f": 216.856
+  },
+  "data": {
+   "kicker": "What you can't do",
+   "title": "Move money just because the math works",
+   "nodes": [
+    [
+     "op",
+     "Operating co.",
+     "Expense  -$500,000",
+     330,
+     620,
+     204.922
+    ],
+    [
+     "prop",
+     "Property co.",
+     "Income  +$500,000",
+     990,
+     620,
+     204.922
+    ]
+   ],
+   "edges": [
+    [
+     "op",
+     "prop",
+     "$500,000",
+     207.489,
+     "lime"
+    ]
+   ],
+   "stamp": [
+    "Not without IRS compliance",
+    216.856
+   ]
+  },
+  "dur": 20.08,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B10_ARMS",
+  "type": "checklist",
+  "t0": 221.16,
+  "t1": 245.88,
+  "focus": null,
+  "cues": {
+   "a": 223.974,
+   "b": 225.595,
+   "c": 229.496,
+   "d": 233.799,
+   "e": 242.32
+  },
+  "data": {
+   "kicker": "IRS arm's length rules",
+   "title": "Pay your own company a fair market rate",
+   "rows": [
+    [
+     "Every deal between your companies",
+     225.595,
+     "check"
+    ],
+    [
+     "Must look like a real business deal",
+     229.496,
+     "check"
+    ],
+    [
+     "Done at fair market rates",
+     233.799,
+     "check"
+    ],
+    [
+     "Same rent a stranger would charge",
+     242.32,
+     "check"
+    ]
+   ]
+  },
+  "dur": 24.72,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B11_TEAM",
+  "type": "overlay",
+  "t0": 245.88,
+  "t1": 263.44,
+  "focus": null,
+  "cues": {
+   "a": 248.302,
+   "b": 251.463,
+   "c": 262.781
+  },
+  "data": {
+   "kicker": "Set it up properly",
+   "lines": [
+    [
+     "Changes your tax bill every year",
+     248.302
+    ],
+    [
+     "CPA + tax attorney",
+     251.463
+    ],
+    [
+     "Under one roof",
+     262.781
+    ]
+   ]
+  },
+  "dur": 17.56,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B12_ROADMAP",
+  "type": "roadmap",
+  "t0": 263.44,
+  "t1": 266.96,
+  "focus": 3,
+  "cues": {},
+  "data": {},
+  "dur": 3.52,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B13_QSBS",
+  "type": "bars",
+  "t0": 266.96,
+  "t1": 297.2,
+  "focus": null,
+  "cues": {
+   "a": 269.784,
+   "b": 279.758,
+   "c": 284.424,
+   "e": 296.095
+  },
+  "data": {
+   "kicker": "QSBS \u00b7 Section 1202",
+   "title": "Qualified small business stock",
+   "rows": [
+    [
+     "Capital gains tax, normal sale",
+     "$$$",
+     0.9,
+     "neg",
+     279.758
+    ],
+    [
+     "Capital gains tax with QSBS",
+     "~$0",
+     0.04,
+     "lime",
+     284.424
+    ]
+   ],
+   "note": [
+    "Plan it years before you sell",
+    296.095
+   ]
+  },
+  "dur": 30.24,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B41_BUYSIDE",
+  "type": "caption",
+  "t0": 297.2,
+  "t1": 307.92,
+  "focus": null,
+  "cues": {},
+  "data": {
+   "text": "Buying? Plan the tax elections first."
+  },
+  "dur": 10.72,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B14_ASSET_STOCK",
+  "type": "compare",
+  "t0": 307.92,
+  "t1": 325.68,
+  "focus": null,
+  "cues": {
+   "b": 310.729,
+   "c": 313.774,
+   "d": 321.083,
+   "e": 324.526
+  },
+  "data": {
+   "kicker": "Buying a company",
+   "title": "Buy the assets or the stock?",
+   "left": {
+    "head": "Asset purchase",
+    "t": 310.729,
+    "mark": "check",
+    "rows": [
+     [
+      "Most deals",
+      313.774
+     ],
+     [
+      "Most tax efficient",
+      313.774
+     ]
+    ]
+   },
+   "right": {
+    "head": "Stock purchase",
+    "t": 310.729,
+    "mark": null,
+    "rows": [
+     [
+      "Contracts and licenses",
+      321.083
+     ],
+     [
+      "Sometimes required",
+      324.526
+     ]
+    ]
+   }
+  },
+  "dur": 17.76,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B15_338",
+  "type": "compare",
+  "t0": 325.68,
+  "t1": 344.88,
+  "focus": null,
+  "cues": {
+   "a": 328.512,
+   "b": 330.852,
+   "c": 334.993,
+   "d": 338.174,
+   "e": 343.637
+  },
+  "data": {
+   "kicker": "Buy-side election",
+   "title": "Section 338(h)(10)",
+   "left": {
+    "head": "Stock purchase",
+    "t": 328.512,
+    "mark": "x",
+    "rows": [
+     [
+      "Can't write off the basis",
+      328.512
+     ],
+     [
+      "Only depreciate what's inside",
+      330.852
+     ],
+     [
+      "Often fully depreciated",
+      334.993
+     ]
+    ]
+   },
+   "right": {
+    "head": "338(h)(10) election",
+    "t": 338.174,
+    "mark": "check",
+    "rows": [
+     [
+      "Treated like an asset purchase",
+      343.637
+     ],
+     [
+      "Write-offs unlocked",
+      343.637
+     ]
+    ]
+   }
+  },
+  "dur": 19.2,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B16_STEPUP",
+  "type": "bars",
+  "t0": 344.88,
+  "t1": 359.72,
+  "focus": null,
+  "cues": {
+   "a": 349.279,
+   "c": 354.381,
+   "d": 358.606
+  },
+  "data": {
+   "kicker": "Example",
+   "title": "The step-up on a $10M purchase",
+   "rows": [
+    [
+     "Purchase price",
+     "$10M",
+     1.0,
+     "deep",
+     349.279
+    ],
+    [
+     "Extra tax deductions",
+     "$3.7M",
+     0.37,
+     "lime",
+     354.381
+    ]
+   ],
+   "note": [
+    "Over the life of your ownership",
+    354.381
+   ]
+  },
+  "dur": 14.84,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B17_ROADMAP",
+  "type": "roadmap",
+  "t0": 359.72,
+  "t1": 364.08,
+  "focus": 4,
+  "cues": {},
+  "data": {},
+  "dur": 4.36,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B18_CREDIT",
+  "type": "bars",
+  "t0": 364.08,
+  "t1": 390.32,
+  "focus": null,
+  "cues": {
+   "a": 367.005,
+   "c": 376.256,
+   "e": 383.542,
+   "f": 386.303
+  },
+  "data": {
+   "kicker": "Credit vs deduction",
+   "title": "What $1 saves you (top bracket)",
+   "rows": [
+    [
+     "$1 deduction (marketing)",
+     "37\u00a2",
+     0.37,
+     "deep",
+     376.256
+    ],
+    [
+     "$1 tax credit",
+     "$1.00",
+     1.0,
+     "lime",
+     383.542
+    ]
+   ],
+   "note": [
+    "Almost 3x the savings",
+    386.303
+   ]
+  },
+  "dur": 26.24,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B19_RD",
+  "type": "checklist",
+  "t0": 390.32,
+  "t1": 418.92,
+  "focus": null,
+  "cues": {
+   "a": 397.947,
+   "b": 404.11,
+   "c": 406.291,
+   "d": 410.113,
+   "e": 412.492,
+   "f": 415.835
+  },
+  "data": {
+   "kicker": "The R&D tax credit",
+   "title": "You may qualify if you are",
+   "rows": [
+    [
+     "Developing technology",
+     404.11,
+     "check"
+    ],
+    [
+     "Building manufacturing capabilities",
+     406.291,
+     "check"
+    ],
+    [
+     "Doing anything that counts as R&D",
+     410.113,
+     "check"
+    ],
+    [
+     "Even if it's not your main activity",
+     412.492,
+     "check"
+    ]
+   ],
+   "pill": [
+    "Credit = % of qualified spend",
+    415.835
+   ]
+  },
+  "dur": 28.6,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B20_ROADMAP",
+  "type": "roadmap",
+  "t0": 426.12,
+  "t1": 430.6,
+  "focus": 5,
+  "cues": {},
+  "data": {},
+  "dur": 4.48,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B21_RE_VS_STOCK",
+  "type": "compare",
+  "t0": 430.6,
+  "t1": 445,
+  "focus": null,
+  "cues": {
+   "a": 432.931,
+   "b": 439.315,
+   "c": 444.379
+  },
+  "data": {
+   "kicker": "Asset purchases",
+   "title": "Real estate vs Apple stock",
+   "left": {
+    "head": "Building / equipment",
+    "t": 439.315,
+    "mark": "check",
+    "rows": [
+     [
+      "Write off what you paid",
+      439.315
+     ]
+    ]
+   },
+   "right": {
+    "head": "Apple stock",
+    "t": 444.379,
+    "mark": null,
+    "rows": [
+     [
+      "No write-off",
+      444.379
+     ]
+    ]
+   }
+  },
+  "dur": 14.4,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B22_DEPREC",
+  "type": "bars",
+  "t0": 445,
+  "t1": 472.28,
+  "focus": null,
+  "cues": {
+   "a": 448.091,
+   "b": 453.92,
+   "c": 464.954,
+   "d": 468.281
+  },
+  "data": {
+   "kicker": "Example: a $1M building",
+   "title": "Write-offs vs the cash you put in",
+   "rows": [
+    [
+     "Purchase price",
+     "$1,000,000",
+     1.0,
+     "deep",
+     448.091
+    ],
+    [
+     "Written off over time",
+     "$1,000,000",
+     1.0,
+     "lime",
+     453.92
+    ],
+    [
+     "Your cash in (with debt)",
+     "less",
+     0.25,
+     "slot",
+     468.281
+    ]
+   ],
+   "note": [
+    "~37\u00a2 saved per $1, top bracket",
+    464.954
+   ]
+  },
+  "dur": 27.28,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B23_STOCK",
+  "type": "checklist",
+  "t0": 472.28,
+  "t1": 490.76,
+  "focus": null,
+  "cues": {
+   "b": 478.191,
+   "c": 480.453,
+   "e": 486.553,
+   "f": 489.356
+  },
+  "data": {
+   "kicker": "Buying stock",
+   "title": "Every $1 in stock just sits there",
+   "rows": [
+    [
+     "Could be a great return",
+     478.191,
+     "check"
+    ],
+    [
+     "Can't deduct the purchase",
+     480.453,
+     "x"
+    ],
+    [
+     "Taxed when you sell",
+     486.553,
+     "x"
+    ],
+    [
+     "No write-offs in the meantime",
+     489.356,
+     "x"
+    ]
+   ]
+  },
+  "dur": 18.48,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B42_TWICE",
+  "type": "caption",
+  "t0": 490.76,
+  "t1": 506.6,
+  "focus": null,
+  "cues": {},
+  "data": {
+   "text": "Write it off now. Don't pay tax twice later."
+  },
+  "dur": 15.84,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B24_CCORP",
+  "type": "flow",
+  "t0": 506.6,
+  "t1": 524.44,
+  "focus": null,
+  "cues": {
+   "c": 509.752,
+   "r": 514.214,
+   "s": 518.717,
+   "d": 519.897,
+   "e": 521.478
+  },
+  "data": {
+   "kicker": "The problem",
+   "title": "Real estate inside a C-corp",
+   "nodes": [
+    [
+     "cc",
+     "C-corp",
+     "Operating company",
+     330,
+     480,
+     509.752
+    ],
+    [
+     "re",
+     "Real estate",
+     "Owned by the C-corp",
+     330,
+     800,
+     514.214
+    ],
+    [
+     "sale",
+     "Sale",
+     "Tax #1: corporate",
+     1010,
+     800,
+     518.717
+    ],
+    [
+     "you",
+     "You",
+     "Tax #2: dividend",
+     1010,
+     480,
+     519.897
+    ]
+   ],
+   "edges": [
+    [
+     "cc",
+     "re",
+     "",
+     514.214,
+     null
+    ],
+    [
+     "re",
+     "sale",
+     "Sell",
+     518.717,
+     "lime"
+    ],
+    [
+     "sale",
+     "you",
+     "Distribute",
+     519.897,
+     "lime"
+    ]
+   ],
+   "stamp": [
+    "Taxed twice on the same sale",
+    521.478
+   ]
+  },
+  "dur": 17.84,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B44_CCORP_FIX",
+  "type": "flow",
+  "t0": 524.44,
+  "t1": 540.52,
+  "focus": null,
+  "cues": {
+   "c": 526.117,
+   "f": 531.384,
+   "g": 534.328,
+   "h": 538.896
+  },
+  "data": {
+   "kicker": "The fix",
+   "title": "Keep the property out of the C-corp",
+   "nodes": [
+    [
+     "cc",
+     "C-corp",
+     "Operating company",
+     330,
+     560,
+     526.117
+    ],
+    [
+     "llc",
+     "LLC",
+     "Owns the real estate",
+     1010,
+     560,
+     531.384
+    ],
+    [
+     "you",
+     "You",
+     "Deductions flow through",
+     1010,
+     860,
+     538.896
+    ]
+   ],
+   "edges": [
+    [
+     "cc",
+     "llc",
+     "Rent",
+     534.328,
+     "lime"
+    ],
+    [
+     "llc",
+     "you",
+     "",
+     538.896,
+     "lime"
+    ]
+   ],
+   "stamp": [
+    "Taxed once",
+    538.896,
+    "lime"
+   ]
+  },
+  "dur": 16.08,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B25_ROADMAP",
+  "type": "roadmap",
+  "t0": 540.52,
+  "t1": 543.6,
+  "focus": 6,
+  "cues": {},
+  "data": {},
+  "dur": 3.08,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B26_SALE",
+  "type": "bars",
+  "t0": 543.6,
+  "t1": 561.12,
+  "focus": null,
+  "cues": {
+   "a": 545.996,
+   "b": 549.801,
+   "d": 555.1
+  },
+  "data": {
+   "kicker": "Capital gains planning",
+   "title": "The biggest tax event of your life",
+   "rows": [
+    [
+     "Gain on the sale",
+     "$$$$",
+     1.0,
+     "deep",
+     545.996
+    ],
+    [
+     "Capital gains tax",
+     "$$",
+     0.4,
+     "neg",
+     549.801
+    ]
+   ],
+   "note": [
+    "QSBS, or another strategy",
+    555.1
+   ]
+  },
+  "dur": 17.52,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B27_OFFSET",
+  "type": "timeline",
+  "t0": 561.12,
+  "t1": 591.08,
+  "focus": null,
+  "cues": {
+   "a": 564.974,
+   "b": 572.898,
+   "c": 574.359,
+   "d": 577.461,
+   "f": 587.8
+  },
+  "data": {
+   "kicker": "Two ways to cut it",
+   "title": "Offset losses or spread the sale",
+   "ticks": [
+    [
+     "Year 1",
+     572.898
+    ],
+    [
+     "Year 2",
+     574.359
+    ],
+    [
+     "Year 3",
+     574.359
+    ],
+    [
+     "Year 4",
+     574.359
+    ],
+    [
+     "Year 5",
+     574.359
+    ]
+   ],
+   "marks": [
+    [
+     0,
+     "Losses offset the gain",
+     564.974
+    ],
+    [
+     2,
+     "Tax as you're paid",
+     577.461
+    ],
+    [
+     4,
+     "Lower bracket",
+     587.8
+    ]
+   ]
+  },
+  "dur": 29.96,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B28_YEARS",
+  "type": "timeline",
+  "t0": 591.08,
+  "t1": 604.24,
+  "focus": null,
+  "cues": {
+   "a": 594.522,
+   "c": 601.084,
+   "d": 602.625
+  },
+  "data": {
+   "kicker": "Plan it early",
+   "title": "Years before the sale, not weeks",
+   "ticks": [
+    [
+     "-3 yrs",
+     594.522
+    ],
+    [
+     "-2 yrs",
+     594.522
+    ],
+    [
+     "-1 yr",
+     594.522
+    ],
+    [
+     "Sale",
+     601.084
+    ]
+   ],
+   "marks": [
+    [
+     0,
+     "Design the plan",
+     594.522
+    ],
+    [
+     1,
+     "Build the losses",
+     602.625
+    ],
+    [
+     3,
+     "Too late to start",
+     601.084
+    ]
+   ]
+  },
+  "dur": 13.16,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B29_ROADMAP",
+  "type": "roadmap",
+  "t0": 604.24,
+  "t1": 609.2,
+  "focus": 7,
+  "cues": {},
+  "data": {},
+  "dur": 4.96,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B30_TRUST",
+  "type": "checklist",
+  "t0": 609.2,
+  "t1": 634.92,
+  "focus": null,
+  "cues": {
+   "a": 612.109,
+   "b": 618.334,
+   "c": 620.095,
+   "e": 631.786
+  },
+  "data": {
+   "kicker": "Trusts and estate planning",
+   "title": "What a trust is really for",
+   "rows": [
+    [
+     "Relevant once you're worth ~$10M+",
+     612.109,
+     "check"
+    ],
+    [
+     "Not for cutting income tax",
+     618.334,
+     "x"
+    ],
+    [
+     "Protects you from estate tax",
+     620.095,
+     "check"
+    ],
+    [
+     "Passes wealth to the next generations",
+     631.786,
+     "check"
+    ]
+   ]
+  },
+  "dur": 25.72,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B31_VALUATION",
+  "type": "flow",
+  "t0": 641.04,
+  "t1": 657.48,
+  "focus": null,
+  "cues": {
+   "b": 646.673,
+   "c": 651.82,
+   "d": 654.124
+  },
+  "data": {
+   "kicker": "Getting it into the trust",
+   "title": "Value it first, then transfer",
+   "nodes": [
+    [
+     "val",
+     "Value the assets",
+     "Private property + stock",
+     330,
+     600,
+     646.673
+    ],
+    [
+     "trust",
+     "The trust",
+     "What gets taxed?",
+     990,
+     600,
+     651.82
+    ]
+   ],
+   "edges": [
+    [
+     "val",
+     "trust",
+     "Transfer",
+     651.82,
+     "lime"
+    ]
+   ],
+   "stamp": [
+    "Valuation expert + tax strategist",
+    654.124,
+    "lime"
+   ]
+  },
+  "dur": 16.44,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B32_ROADMAP",
+  "type": "roadmap",
+  "t0": 657.48,
+  "t1": 668.64,
+  "focus": 8,
+  "cues": {
+   "miss": 662.416
+  },
+  "data": {
+   "pill": [
+    "95-99% of tax planners miss this",
+    662.416
+   ]
+  },
+  "dur": 11.16,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B33_PLAN",
+  "type": "caption",
+  "t0": 668.64,
+  "t1": 675.72,
+  "focus": null,
+  "cues": {},
+  "data": {
+   "text": "Plan the business first. Then the taxes."
+  },
+  "dur": 7.08,
+  "full": false,
+  "pip": false
+ },
+ {
+  "id": "B34_TWO",
+  "type": "compare",
+  "t0": 675.72,
+  "t1": 704.92,
+  "focus": null,
+  "cues": {
+   "a": 677.083,
+   "b": 680.304,
+   "d": 685.246,
+   "e": 688.795,
+   "f": 692.929,
+   "h": 697.257,
+   "i": 698.992,
+   "j": 701.995
+  },
+  "data": {
+   "kicker": "Two owners",
+   "title": "Same taxes? Not even close",
+   "left": {
+    "head": "Owner A",
+    "t": 677.083,
+    "mark": null,
+    "rows": [
+     [
+      "100% owner, service business",
+      680.304
+     ],
+     [
+      "No assets, no plan to sell",
+      685.246
+     ],
+     [
+      "Hand it off or shut it down",
+      688.795
+     ]
+    ]
+   },
+   "right": {
+    "head": "Company B",
+    "t": 692.929,
+    "mark": null,
+    "rows": [
+     [
+      "Products, $3M revenue",
+      697.257
+     ],
+     [
+      "Raising equity",
+      698.992
+     ],
+     [
+      "$50M, sell in 5 years",
+      701.995
+     ]
+    ]
+   }
+  },
+  "dur": 29.2,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B35_GENERIC",
+  "type": "compare",
+  "t0": 704.92,
+  "t1": 724.4,
+  "focus": null,
+  "cues": {
+   "b": 710.426,
+   "c": 712.688,
+   "d": 716.274,
+   "e": 721.222
+  },
+  "data": {
+   "kicker": "Generic vs planned",
+   "title": "Two businesses, two tax plans",
+   "left": {
+    "head": "Generic CPA plan",
+    "t": 710.426,
+    "mark": "x",
+    "rows": [
+     [
+      "Find more deductions",
+      712.688
+     ],
+     [
+      "Minimize taxable income",
+      712.688
+     ]
+    ]
+   },
+   "right": {
+    "head": "Our plan",
+    "t": 716.274,
+    "mark": "check",
+    "rows": [
+     [
+      "Starts with your objectives",
+      716.274
+     ],
+     [
+      "Strategy fits the business",
+      721.222
+     ]
+    ]
+   }
+  },
+  "dur": 19.48,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B36_QUARTERLY",
+  "type": "timeline",
+  "t0": 727.6,
+  "t1": 743.56,
+  "focus": null,
+  "cues": {
+   "a": 730.027,
+   "c": 736.508,
+   "d": 739.369
+  },
+  "data": {
+   "kicker": "Plans change",
+   "title": "Review it every quarter",
+   "ticks": [
+    [
+     "Q1",
+     736.508
+    ],
+    [
+     "Q2",
+     736.508
+    ],
+    [
+     "Q3",
+     736.508
+    ],
+    [
+     "Q4",
+     736.508
+    ]
+   ],
+   "marks": [
+    [
+     0,
+     "New decision?",
+     739.369
+    ],
+    [
+     3,
+     "Annual plan",
+     736.508
+    ]
+   ]
+  },
+  "dur": 15.96,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B37_ROADMAP",
+  "type": "roadmap",
+  "t0": 743.56,
+  "t1": 747.6,
+  "focus": 9,
+  "cues": {},
+  "data": {},
+  "dur": 4.04,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B38_WRITEOFFS",
+  "type": "checklist",
+  "t0": 756.84,
+  "t1": 780.56,
+  "focus": null,
+  "cues": {
+   "b": 760.994,
+   "c": 770.567,
+   "d": 773.509,
+   "e": 774.211,
+   "f": 774.911,
+   "g": 778.313
+  },
+  "data": {
+   "kicker": "Everyday write-offs",
+   "title": "Capture every eligible expense",
+   "rows": [
+    [
+     "Pay business costs from business accounts",
+     760.994,
+     "check"
+    ],
+    [
+     "Home office",
+     770.567,
+     "check"
+    ],
+    [
+     "Internet",
+     773.509,
+     "check"
+    ],
+    [
+     "Insurance",
+     774.211,
+     "check"
+    ],
+    [
+     "Vehicle used for business",
+     774.911,
+     "check"
+    ]
+   ],
+   "pill": [
+    "Tax 101, still worth every dollar",
+    778.313
+   ]
+  },
+  "dur": 23.72,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B39_BOOKS",
+  "type": "compare",
+  "t0": 780.56,
+  "t1": 796.16,
+  "focus": null,
+  "cues": {
+   "b": 784.176,
+   "c": 786.618,
+   "d": 792.0,
+   "e": 793.561
+  },
+  "data": {
+   "kicker": "The one habit",
+   "title": "Clean books, done on time",
+   "left": {
+    "head": "Messy books",
+    "t": 786.618,
+    "mark": "x",
+    "rows": [
+     [
+      "Missed deductions",
+      786.618
+     ],
+     [
+      "Rushing at tax time",
+      793.561
+     ]
+    ]
+   },
+   "right": {
+    "head": "Clean books",
+    "t": 784.176,
+    "mark": "check",
+    "rows": [
+     [
+      "Every expense in one place",
+      786.618
+     ],
+     [
+      "Done on time",
+      792.0
+     ]
+    ]
+   }
+  },
+  "dur": 15.6,
+  "full": true,
+  "pip": true
+ },
+ {
+  "id": "B40_OUTRO",
+  "type": "outro",
+  "t0": 796.16,
+  "t1": 800.36,
+  "focus": null,
+  "cues": {
+   "a": 796.771,
+   "b": 801.85
+  },
+  "data": {
+   "pill": [
+    "Links below",
+    801.85
+   ]
+  },
+  "dur": 4.2,
+  "full": true,
+  "pip": false
+ },
+ {
+  "id": "B43_CTA",
+  "type": "cta",
+  "t0": 800.36,
+  "t1": 804.16,
+  "focus": null,
+  "cues": {
+   "a": 801.85
+  },
+  "data": {
+   "kicker": "Want to learn more?",
+   "text": "Check the links below",
+   "t": 801.85
+  },
+  "dur": 3.8,
+  "full": false,
+  "pip": false
+ }
+]
