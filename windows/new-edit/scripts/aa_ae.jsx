@@ -360,7 +360,9 @@ AX.layoutCheck = function (comp, o) {
             if (Math.abs(dx) > tol && Math.abs(dx) <= zone) bad.push("OFF-CENTRE X " + fg[i].name + ": " + dx.toFixed(1) + " px from the centre line" + at);
             if (Math.abs(dy) > tol && Math.abs(dy) <= zone * 0.6 && fg[i].r.h > H * 0.04) bad.push("OFF-CENTRE Y " + fg[i].name + ": " + dy.toFixed(1) + " px from the middle" + at);
         }
-        // (b) text inside a box: equal padding left/right and top/bottom; enough padding
+        // (b) text inside a box: equal padding left/right and top/bottom; enough padding. Several texts stacked in ONE box
+        //     (label + line, title + subtitle) are judged as a GROUP: the group is centred, each line is centred left/right.
+        var boxes = [];
         for (i = 0; i < fg.length; i++) {
             if (!fg[i].text) continue;
             var T = fg[i].r, box = null;
@@ -369,12 +371,22 @@ AX.layoutCheck = function (comp, o) {
                 var B = fg[j].r;
                 if (B.l <= T.l + 0.5 && B.r >= T.r - 0.5 && B.t <= T.t + 0.5 && B.b >= T.b - 0.5 && (!box || B.w * B.h < box.r.w * box.r.h)) box = fg[j];
             }
-            if (!box) continue;
-            var B2 = box.r, pl = T.l - B2.l, pr = B2.r - T.r, pt = T.t - B2.t, pb = B2.b - T.b;
-            if (B2.w > W * 0.8 && B2.h > H * 0.5) continue; // a big panel, not a pill/box around this text
-            if (Math.abs(pl - pr) > tol * 1.5) bad.push("TEXT NOT CENTRED IN BOX " + fg[i].name + " in " + box.name + ": left " + pl.toFixed(1) + " vs right " + pr.toFixed(1) + " px" + at);
-            if (Math.abs(pt - pb) > Math.max(4, T.h * 0.12)) bad.push("TEXT NOT CENTRED IN BOX (vertical) " + fg[i].name + " in " + box.name + ": top " + pt.toFixed(1) + " vs bottom " + pb.toFixed(1) + " px" + at);
-            if (Math.min(pl, pr) < T.h * 0.35) bad.push("CRAMPED BOX " + box.name + ": " + Math.min(pl, pr).toFixed(0) + " px side padding for " + T.h.toFixed(0) + " px text (>= 0.5x text height)" + at);
+            if (!box || (box.r.w > W * 0.8 && box.r.h > H * 0.5)) continue; // no box, or a big panel (not a pill/box around this text)
+            var slot = null;
+            for (var q = 0; q < boxes.length; q++) if (boxes[q].box === box) slot = boxes[q];
+            if (!slot) { slot = { box: box, texts: [] }; boxes.push(slot); }
+            slot.texts.push(fg[i]);
+        }
+        for (q = 0; q < boxes.length; q++) {
+            var bx = boxes[q].box, B2 = bx.r, ts = boxes[q].texts, G = { l: 1e9, t: 1e9, r: -1e9, b: -1e9 }, hmax = 0;
+            for (var u = 0; u < ts.length; u++) {
+                var R1 = ts[u].r, pl = R1.l - B2.l, pr = B2.r - R1.r;
+                G.l = Math.min(G.l, R1.l); G.t = Math.min(G.t, R1.t); G.r = Math.max(G.r, R1.r); G.b = Math.max(G.b, R1.b); hmax = Math.max(hmax, R1.h);
+                if (Math.abs(pl - pr) > tol * 1.5) bad.push("TEXT NOT CENTRED IN BOX " + ts[u].name + " in " + bx.name + ": left " + pl.toFixed(1) + " vs right " + pr.toFixed(1) + " px" + at);
+                if (Math.min(pl, pr) < R1.h * 0.35) bad.push("CRAMPED BOX " + bx.name + ": " + Math.min(pl, pr).toFixed(0) + " px side padding for " + R1.h.toFixed(0) + " px text (>= 0.5x text height)" + at);
+            }
+            var gt = G.t - B2.t, gb = B2.b - G.b, gh = G.b - G.t;
+            if (Math.abs(gt - gb) > Math.max(4, gh * 0.12)) bad.push("TEXT NOT CENTRED IN BOX (vertical) " + (ts.length > 1 ? "group of " + ts.length + " lines" : ts[0].name) + " in " + bx.name + ": top " + gt.toFixed(1) + " vs bottom " + gb.toFixed(1) + " px" + at);
         }
         // (c) near-miss alignment: edges / centres 1-12 px apart should be identical
         var near = function (a, b) { var d = Math.abs(a - b); return d > tol && d <= 12; };
@@ -519,4 +531,240 @@ AX.designCheck = function (comp, o) {
     var r = [AX.startCheck(comp, o), AX.layoutCheck(comp, o), AX.textKeyCheck(comp)], bad = 0;
     for (var i = 0; i < r.length; i++) if (/BROKEN/.test(r[i])) bad++;
     return (bad ? "DESIGN FAIL (" + bad + "/3) " : "DESIGN OK ") + comp.name + "\n" + r.join("\n");
+};
+
+// =====================================================================================================================
+// VIEWZ PROJECT (project.json "viewz": true) - disclaimer per the Viewz Disclaimer doc (references/viewz.md section 4)
+//   ONE disclaimer as the last line of the hook (kind "hook"), + one at the start of the CTA when a platform / service is
+//   pushed (kind "cta"). Never at the open, never repeated on every number.
+//   AX.disclaimer(comp, {kind: "hook"|"cta", text: "<exact line>", start: s, dur: s, font: "Inter-Medium", label: "DISCLAIMER"})
+//       style (references/viewz/disclaimer_style.png): lower third, dark smoked rounded box, small red monospace DISCLAIMER label,
+//       the line in solid white with a drop shadow, fade in / fade out
+//   AX.disclaimerCheck(comp, kind, text)  exact wording, readable size, hook <= 6 s, inside the safe area, fully visible
+// =====================================================================================================================
+AX.DISCLAIMER_LINES = {
+    income: "Everyone's results are different, and what worked for me is not a promise of what you'll make.",
+    trading: "This is not financial advice. Trading is risky and you can lose money.",
+    tax: "This is general information, not tax advice for your situation. Talk to your own CPA."
+};
+AX.firstFont = function (names) { // first PostScript name that is really installed (AE 24+ app.fonts), else null
+    for (var i = 0; i < names.length; i++) {
+        try { if (app.fonts && app.fonts.getFontsByPostScriptName(names[i]).length) return names[i]; } catch (e) { return names[0]; }
+    }
+    return null;
+};
+AX._discMin = function (comp) { return Math.round(comp.height * 0.03); }; // the line: >= 3 % of the frame height (32 px at 1080p)
+AX.disclaimer = function (comp, o) {
+    o = o || {};
+    var kind = o.kind || "hook", H = comp.height, W = comp.width, fd = comp.frameDuration;
+    var text = o.text || AX.DISCLAIMER_LINES.income, size = o.size || Math.round(H * 0.034);
+    var start = o.start || 0, dur = o.dur || (comp.duration - start), end = Math.min(comp.duration, start + dur);
+    var maxW = W * 0.78;
+    // the line (wraps to 2 lines inside 78 % of the width when long)
+    var T = comp.layers.addBoxText([maxW, size * 3], text), st = T.property("Source Text"), d = st.value;
+    try { d.resetCharStyle(); } catch (e0) {} d.fontSize = size; d.fillColor = [1, 1, 1]; d.justification = ParagraphJustification.CENTER_JUSTIFY; d.tracking = 0;
+    d.leading = Math.round(size * 1.25);
+    if (o.font) { try { d.font = o.font; } catch (e) {} }
+    st.setValue(d); T.name = "DISCLAIMER line";
+    var L = comp.layers.addText(o.label || "DISCLAIMER"), ls = L.property("Source Text"), ld = ls.value;
+    try { ld.resetCharStyle(); } catch (e1) {} ld.fontSize = Math.round(size * 0.62); ld.fillColor = [0.93, 0.27, 0.27]; ld.justification = ParagraphJustification.CENTER_JUSTIFY; ld.tracking = 0;
+    ld.font = AX.firstFont(o.labelFont ? [o.labelFont] : ["RobotoMono-Medium", "JetBrainsMono-Medium", "IBMPlexMono-Medium", "Consolas", "Menlo-Regular", "CourierNewPSMT"]) || ld.font;
+    ls.setValue(ld); L.name = "DISCLAIMER label";
+    var t1 = start + fd, rT = AX._rect(T, t1), rL = AX._rect(L, t1);
+    var gap = Math.round(size * 0.45), padX = Math.round(size * 1.3), padY = Math.round(size * 0.75);
+    var bw = Math.round(Math.max(rT.w, rL.w) + padX * 2), bh = Math.round(rL.h + gap + rT.h + padY * 2);
+    var B = comp.layers.addShape(); B.name = "DISCLAIMER box";
+    var g = B.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
+    var rect = g.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Rect");
+    rect.property("ADBE Vector Rect Size").setValue([bw, bh]); rect.property("ADBE Vector Rect Roundness").setValue(Math.round(size * 0.55));
+    var fill = g.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Fill");
+    fill.property("ADBE Vector Fill Color").setValue([0.12, 0.12, 0.13]); fill.property("ADBE Vector Fill Opacity").setValue(80);
+    var cy = o.y || Math.round(H - H * 0.07 - bh / 2);                      // lower third, inside the safe area
+    B.transform.position.setValue([W / 2, cy]);
+    var top = cy - bh / 2 + padY;
+    function place(Lr, r, ycen) { var p = Lr.transform.position.value; Lr.transform.position.setValue([p[0] + (W / 2 - r.cx), p[1] + (ycen - r.cy)]); }
+    place(L, rL, top + rL.h / 2);
+    place(T, rT, top + rL.h + gap + rT.h / 2);
+    // drop shadow on the line (Viewz doc: "solid text, drop shadow")
+    var sh = T.property("ADBE Effect Parade").addProperty("ADBE Drop Shadow");
+    sh.property("ADBE Drop Shadow-0002").setValue(60); sh.property("ADBE Drop Shadow-0004").setValue(Math.max(2, Math.round(size * 0.06)));
+    sh.property("ADBE Drop Shadow-0005").setValue(Math.round(size * 0.25));
+    var layers = [B, L, T];
+    for (var i = 0; i < layers.length; i++) { layers[i].inPoint = start; layers[i].outPoint = end; }
+    L.parent = B; T.parent = B; L.moveBefore(B); T.moveBefore(L);
+    // fade in / fade out (6 frames) on the box; label + line ride along via opacity expression
+    var op = B.transform.opacity;
+    op.setValueAtTime(start, 20); op.setValueAtTime(start + 6 * fd, 100); // starts at 20 %: visible on its first frame (no empty first frame), still a fade
+    if (end - start > 18 * fd) { op.setValueAtTime(end - 6 * fd, 100); op.setValueAtTime(end, 0); }
+    for (var k = 1; k <= op.numKeys; k++) { var ez = new KeyframeEase(0, 75); op.setTemporalEaseAtKey(k, [ez], [ez]); }
+    L.transform.opacity.expression = 'thisComp.layer("' + B.name + '").transform.opacity';
+    T.transform.opacity.expression = 'thisComp.layer("' + B.name + '").transform.opacity';
+    return AX.disclaimerCheck(comp, kind, text);
+};
+AX.disclaimerCheck = function (comp, kind, text) {
+    kind = kind || "hook";
+    var found = null, bad = [], fd = comp.frameDuration;
+    for (var l = 1; l <= comp.numLayers; l++) {
+        var L = comp.layer(l);
+        if (!(L instanceof TextLayer) || !L.enabled) continue;
+        var s = String(L.property("Source Text").value.text).replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+        if (/results are different|not financial advice|not tax advice|not a promise|results vary|disclaim/i.test(s) && !/^disclaimer$/i.test(s)) { found = L; break; }
+    }
+    if (!found) return "DISCLAIMER MISSING in " + comp.name + ": AX.disclaimer(comp, {kind: '" + kind + "', text: ...})";
+    var s2 = String(found.property("Source Text").value.text).replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    if (text && s2 !== text) bad.push("wording must be exactly '" + text + "' (is '" + s2 + "')");
+    var t = Math.max(found.inPoint, 0) + 8 * fd, sc = 1;
+    for (var x = found; x; x = x.parent) sc *= x.transform.scale.valueAtTime(t, false)[1] / 100;
+    var px = found.property("Source Text").value.fontSize * sc, min = AX._discMin(comp);
+    if (px < min) bad.push("too small to read: " + px.toFixed(0) + " px (min " + min + " px at " + comp.height + "p)");
+    var on = Math.min(found.outPoint, comp.duration) - Math.max(found.inPoint, 0);
+    if (kind === "hook" && on > 6.01) bad.push("hook disclaimer on screen " + on.toFixed(1) + " s - one sentence, under 5 s (match the spoken line)");
+    var r = AX._rect(found, t), m = 0.05;
+    if (r && (r.l < comp.width * m || r.r > comp.width * (1 - m) || r.t < comp.height * m || r.b > comp.height * (1 - m))) bad.push("outside the 5 % safe area");
+    if (AX._opacity(found, t) < 0.95) bad.push("not fully visible 8 frames after it starts");
+    if (!found.property("ADBE Effect Parade").property("ADBE Drop Shadow")) bad.push("no drop shadow on the line (Viewz style)");
+    return bad.length ? "DISCLAIMER RULE BROKEN in " + comp.name + ": " + bad.join("; ") : "disclaimer ok in " + comp.name + " (" + kind + ", " + px.toFixed(0) + " px, " + on.toFixed(1) + " s)";
+};
+
+// =====================================================================================================================
+// PERFORMANCE (editor 2026-11-30: "the project gets heavier, we can't play it back") - with ZERO effect on final quality.
+//   AX.perfCheck(comp, {seqW, seqH, fix: true})
+//       reports what makes the comp slow; with fix:true applies ONLY changes that cannot change the rendered pixels:
+//         - comp preview resolution Half (Quarter at 4K+)   [preview only - Dynamic Link / export always render Full]
+//       everything else is REPORTED for Claude to fix by hand without changing the look:
+//         - comp bigger than the sequence (unless a camera push-in needs it), images far bigger than their largest on-screen size
+//           (incl. animated scale) -> downscale the file (aa_imgfit.py), expressions driven by time on many layers -> AX.bakeExpressions,
+//           heavy effects listed (NEVER swapped for lighter-looking ones), motion blur / 3D / DOF noted (never turned down)
+//   AX.bakeExpressions(comp, {layers: [names] | all})  time-based expressions -> one keyframe per frame (pixel-identical), expression off; layers with motion blur are left alone
+// =====================================================================================================================
+AX.HEAVY_FX = { "ADBE Gaussian Blur 2": "Gaussian Blur", "ADBE Glo2": "Glow", "ADBE Mosaic": "Mosaic", "ADBE Camera Lens Blur": "Camera Lens Blur",
+    "ADBE Turbulent Displace": "Turbulent Displace", "ADBE Fractal Noise": "Fractal Noise", "ADBE Radial Blur": "Radial Blur",
+    "ADBE Motion Blur": "Directional Blur", "CC Particle World": "CC Particle World", "ADBE Drop Shadow": "Drop Shadow",
+    "ADBE Displacement Map": "Displacement Map", "ADBE Lens Flare": "Lens Flare", "ADBE Echo": "Echo", "Pixel Motion Blur": "Pixel Motion Blur",
+    "ADBE Lumetri": "Lumetri", "ADBE Noise": "Noise", "ADBE Bulge": "Bulge" };
+AX._timeExpr = /\b(time|wiggle|loopOut|loopIn|valueAtTime|random|noise|posterizeTime)\b/;
+AX._exprProps = function (group, out, depth) {
+    if (depth > 12) return out;
+    for (var i = 1; i <= group.numProperties; i++) {
+        var p = group.property(i);
+        if (!p) continue;
+        if (p.propertyType === PropertyType.PROPERTY) { try { if (p.canSetExpression && p.expressionEnabled && p.expression !== "") out.push(p); } catch (e) {} }
+        else { try { AX._exprProps(p, out, depth + 1); } catch (e2) {} }
+    }
+    return out;
+};
+AX._maxScale = function (L) { // largest scale (%) the layer ever reaches, through its parents
+    var s = 100, tr = L.transform.scale, i, m = 0;
+    if (tr.numKeys) { for (i = 1; i <= tr.numKeys; i++) m = Math.max(m, Math.abs(tr.keyValue(i)[0]), Math.abs(tr.keyValue(i)[1])); }
+    else m = Math.max(Math.abs(tr.value[0]), Math.abs(tr.value[1]));
+    s = m;
+    if (L.parent) s = s * AX._maxScale(L.parent) / 100;
+    return s;
+};
+AX.perfCheck = function (comp, o) {
+    o = o || {};
+    var notes = [], fixed = [], nLayers = 0, fx = {}, exprLayers = [], mb = 0, three = 0, cam = null, big = [];
+    var seqW = o.seqW || 1920, seqH = o.seqH || 1080;
+    if (comp.width > seqW * 1.01 || comp.height > seqH * 1.01) notes.push("comp " + comp.width + "x" + comp.height + " is bigger than the sequence " + seqW + "x" + seqH + " - build at sequence size unless a camera push-in needs the extra pixels");
+    for (var l = 1; l <= comp.numLayers; l++) {
+        var L = comp.layer(l);
+        nLayers++;
+        if (L instanceof CameraLayer) { cam = L; continue; }
+        if (L.motionBlur) mb++;
+        if (L.threeDLayer) three++;
+        var parade = L.property("ADBE Effect Parade");
+        for (var e = 1; parade && e <= parade.numProperties; e++) {
+            var ef = parade.property(e);
+            if (ef.enabled && AX.HEAVY_FX[ef.matchName]) fx[AX.HEAVY_FX[ef.matchName]] = (fx[AX.HEAVY_FX[ef.matchName]] || 0) + 1;
+        }
+        var ex = AX._exprProps(L, [], 0), tex = 0;
+        for (var k = 0; k < ex.length; k++) if (AX._timeExpr.test(ex[k].expression)) tex++;
+        if (tex) exprLayers.push(L.name + " (" + tex + ")");
+        if (L.source && L.source instanceof FootageItem && L.source.width && L.source.height && L.source.mainSource && (L.source.mainSource.isStill || L.source.duration === 0)) {
+            var shown = Math.max(L.source.width, L.source.height) * AX._maxScale(L) / 100;   // largest on-screen size in comp px
+            var need = Math.ceil(Math.max(shown, 1));
+            if (Math.max(L.source.width, L.source.height) > need * 2.05) big.push(L.source.name + " " + L.source.width + "x" + L.source.height + " shown at max ~" + need + " px -> downscale to " + (need * 2) + " px (aa_imgfit.py)");
+        }
+        if (L.source && L.source instanceof CompItem) {
+            var sub = AX.perfCheck(L.source, { seqW: L.source.width, seqH: L.source.height, fix: o.fix, _child: true });
+            if (/HEAVY/.test(sub)) notes.push("precomp " + L.source.name + ": " + sub.split("\n")[0]);
+        }
+    }
+    var fxList = [];
+    for (var f in fx) if (fx.hasOwnProperty(f)) fxList.push(fx[f] + "x " + f);
+    if (fxList.length) notes.push("heavy effects: " + fxList.join(", ") + " (keep the look - never swap for a lighter effect; precompose static ones)");
+    if (exprLayers.length >= 4) notes.push("time-based expressions on " + exprLayers.length + " layers: " + exprLayers.slice(0, 8).join(", ") + " -> AX.bakeExpressions(comp) (pixel-identical keyframes)");
+    if (big.length) notes.push("oversized images: " + big.slice(0, 8).join("; "));
+    if (mb > 8) notes.push("motion blur on " + mb + " layers - keep it only on layers that move fast (never lower the samples)");
+    if (cam) { try { if (cam.cameraOption.depthOfField.value) notes.push("3D camera with depth of field (" + three + " 3D layers) - heavy by nature; keep the look"); } catch (e3) {} }
+    if (nLayers > 60) notes.push(nLayers + " layers - precompose groups that never change together");
+    if (o.fix !== false) {
+        var want = comp.width >= 3000 ? [4, 4] : [2, 2];
+        if (comp.resolutionFactor[0] < want[0]) { comp.resolutionFactor = want; fixed.push("preview resolution " + (want[0] === 4 ? "Quarter" : "Half") + " (preview only)"); }
+    }
+    if (o._child) return (notes.length ? "HEAVY " : "light ") + comp.name;
+    return (notes.length ? "PERF: HEAVY " : "PERF ok ") + comp.name + (fixed.length ? " | fixed (no quality change): " + fixed.join(", ") : "")
+        + (notes.length ? "\n  " + notes.join("\n  ") : "");
+};
+AX.bakeExpressions = function (comp, o) {
+    o = o || {};
+    var n = 0, skipped = [], fd = comp.frameDuration, names = o.layers ? "|" + o.layers.join("|") + "|" : null;
+    for (var l = 1; l <= comp.numLayers; l++) {
+        var L = comp.layer(l);
+        if (names && names.indexOf("|" + L.name + "|") < 0) continue;
+        if (L.motionBlur) { skipped.push(L.name); continue; }   // motion blur samples BETWEEN frames: baking would change the blur, so leave it
+        var ex = AX._exprProps(L, [], 0);
+        for (var k = 0; k < ex.length; k++) {
+            var p = ex[k];
+            if (!AX._timeExpr.test(p.expression) || p.propertyValueType === PropertyValueType.NO_VALUE || p.propertyValueType === PropertyValueType.CUSTOM_VALUE) continue;
+            var a = Math.max(0, L.inPoint), b = Math.min(comp.duration, L.outPoint), times = [], vals = [];
+            for (var t = a; t < b + fd / 2; t += fd) { times.push(t); vals.push(p.valueAtTime(t, false)); }
+            var expr = p.expression;
+            p.expressionEnabled = false;
+            while (p.numKeys) p.removeKey(1);
+            p.setValuesAtTimes(times, vals);
+            for (var q = 1; q <= p.numKeys; q++) { try { p.setInterpolationTypeAtKey(q, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR); } catch (e) {} }
+            p.expression = "// baked by AX.bakeExpressions (was: " + expr.replace(/\r?\n/g, " ").substring(0, 120) + ")";
+            p.expressionEnabled = false;
+            n++;
+        }
+    }
+    return n + " expressions baked to keyframes in " + comp.name + " (pixel-identical; original kept as a comment)" + (skipped.length ? " | left live (motion blur on, baking would change the blur): " + skipped.join(", ") : "");
+};
+
+// =====================================================================================================================
+// CLIENT SCENE LIBRARY - approved looks (roadmap, disclaimer, title card, lower third...) saved into the client's kit so the next
+// video starts from what the client already approved. Index + stills are handled by aa_library.py.
+//   AX.saveToLibrary(["RM_card", "DISCLAIMER_HOOK"], "<kit>/library/<name>.aep")  saves ONLY those comps (+ what they use) as a
+//       small library .aep, then reopens the project you were in. The working project itself is never changed (saved first).
+//   AX.importFromLibrary("<kit>/library/<name>.aep")  imports a library .aep into a folder "_LIBRARY <name>" of the open project.
+// Reuse = start from the approved comp and change the content; still vary the motion per scene (variety gate still applies).
+// =====================================================================================================================
+AX.saveToLibrary = function (names, libPath) {
+    return AX.run(function () {
+        if (!app.project.file) return "save the working project first (AX.saveAs) - it is reopened afterwards";
+        var lib = new File(libPath);
+        if (lib.exists) return "REFUSED: " + libPath + " exists - pick a new name (library entries are never overwritten)";
+        var work = app.project.file, keep = [];
+        for (var i = 0; i < names.length; i++) {
+            for (var j = 1; j <= app.project.numItems; j++) { var it = app.project.item(j); if (it instanceof CompItem && it.name === names[i]) { keep.push(it); break; } }
+        }
+        if (keep.length !== names.length) return "MISSING comps: found " + keep.length + " of " + names.length;
+        app.project.save();
+        app.project.reduceProject(keep);            // removes everything the kept comps do not use (in memory only)
+        app.project.save(lib);                       // = save as the library file
+        app.project.close(CloseOptions.DO_NOT_SAVE_CHANGES);
+        app.open(work);                              // back to the untouched working project
+        return "library saved: " + lib.fsName + " (" + keep.length + " comps); reopened " + work.fsName;
+    });
+};
+AX.importFromLibrary = function (libPath) {
+    return AX.run(function () {
+        var f = new File(libPath);
+        if (!f.exists) return "missing " + libPath;
+        var io = new ImportOptions(f);
+        var folder = app.project.importFile(io);
+        try { folder.name = "_LIBRARY " + f.name.replace(/\.aep$/i, ""); } catch (e) {}
+        return "imported " + f.name + " into folder " + folder.name;
+    });
 };

@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QC Review</title>
+<style>
+:root{--bg:#0f1012;--panel:#17181b;--panel2:#1f2125;--line:#2a2c31;--text:#e8e8ea;--dim:#8b8d94;--acc:#7c6cff;--red:#ff4d4f;--yel:#ffd23f;--grn:#3ddc84;--blu:#3fa9ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;max-width:100vw;background:var(--bg);color:var(--text);font:13px/1.4 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;font:inherit}
+button:hover{border-color:#44474f}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+input,textarea,select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;font:inherit;padding:6px 8px}
+textarea{resize:vertical}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:44px minmax(0,1fr);height:100%;width:100%;overflow:hidden}
+#top{grid-column:1/3;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+#top b{font-size:14px;letter-spacing:.3px}
+#vname{color:var(--dim);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}
+#saved{color:var(--dim);font-size:12px}
+#main{display:flex;flex-direction:column;min-width:0;min-height:0}
+#stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:#000;min-height:0;min-width:0;overflow:hidden}
+#top{min-width:0;overflow:hidden} #bar{min-width:0} #side{min-width:0;overflow:hidden}
+#wrap{position:relative}
+#wrap video{width:100%;height:100%;display:block;background:#000}
+#ov{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#ov.none{cursor:default}
+#empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:15px}
+#bar{background:var(--panel);border-top:1px solid var(--line);padding:8px 12px 10px}
+#tl{position:relative;height:34px;background:var(--panel2);border-radius:6px;cursor:pointer;margin-bottom:8px;user-select:none}
+#tl .fill{position:absolute;left:0;top:0;bottom:0;background:#2b2d44;border-radius:6px 0 0 6px;pointer-events:none}
+#tl .head{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;pointer-events:none}
+#tl .rng{position:absolute;top:0;bottom:0;background:rgba(124,108,255,.28);border-left:2px solid var(--acc);border-right:2px solid var(--acc);pointer-events:none}
+#tl .mk{position:absolute;top:4px;height:12px;min-width:4px;background:var(--yel);border-radius:3px;transform:translateX(-2px)}
+#tl .mk.done{background:var(--grn);opacity:.6}
+#tl .mk.sel{outline:2px solid #fff}
+#tl .hov{position:absolute;bottom:36px;background:#000;padding:2px 6px;border-radius:4px;font:12px Consolas,monospace;pointer-events:none;transform:translateX(-50%);display:none}
+#ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#tc{font:600 18px Consolas,monospace;min-width:120px}
+#fr{color:var(--dim);font:12px Consolas,monospace;min-width:90px}
+.sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.sw{width:18px;height:18px;border-radius:50%;border:2px solid transparent;cursor:pointer;display:inline-block}
+.sw.on{border-color:#fff}
+#rngtxt{color:var(--acc);font:12px Consolas,monospace}
+#side{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+#tabs{display:flex;border-bottom:1px solid var(--line)}
+#tabs button{flex:1;border:0;border-radius:0;background:transparent;padding:10px}
+#tabs button.on{background:var(--panel2);color:#fff;box-shadow:inset 0 -2px var(--acc)}
+#browse{flex:1;overflow:auto;min-height:0}
+#notesPane{flex:1;min-height:0;flex-direction:column;display:flex}
+#notesPane[style*="none"]{display:none}
+#list{flex:1;overflow:auto;min-height:0}
+.note .ed{width:100%;min-height:70px;margin-top:4px}
+.note .edb{display:flex;gap:6px;justify-content:flex-end;margin-top:6px;align-items:center}
+.note .edb span{color:var(--dim);font-size:11px;margin-right:auto}
+#browse .row{padding:6px 12px;cursor:pointer;border-bottom:1px solid #1d1e22;display:flex;gap:8px;align-items:center}
+#browse .row:hover{background:var(--panel2)}
+#browse .row .s{color:var(--dim);margin-left:auto;font-size:11px;white-space:nowrap}
+#browse .path{padding:8px 12px;color:var(--dim);font-size:12px;word-break:break-all;border-bottom:1px solid var(--line);display:flex;gap:6px}
+#browse .path input{flex:1}
+.badge{background:var(--yel);color:#000;border-radius:9px;padding:0 6px;font-size:11px;font-weight:600}
+#composer{padding:10px 12px;border-bottom:1px solid var(--line)}
+#composer textarea{width:100%;height:64px}
+#composer .meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;color:var(--dim);font-size:12px;gap:6px}
+#filters{display:flex;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line)}
+#filters button{padding:3px 8px;font-size:12px}
+.note{padding:10px 12px;border-bottom:1px solid #222429;cursor:pointer}
+.note:hover{background:#1b1c20}
+.note.sel{background:#22233a}
+.note.done .txt{color:var(--dim);text-decoration:line-through}
+.note .h{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.note .t{font:600 12px Consolas,monospace;color:var(--yel)}
+.note.done .t{color:var(--grn)}
+.note .n{color:var(--dim);font-size:11px}
+.note .acts{margin-left:auto;display:flex;gap:4px;opacity:.55}
+.note:hover .acts{opacity:1}
+.note .acts button{padding:1px 6px;font-size:11px}
+.note .txt{white-space:pre-wrap;word-break:break-word}
+.note img{width:100%;border-radius:4px;margin-top:6px;display:block}
+.note .rep{margin:4px 0 0 10px;padding-left:8px;border-left:2px solid var(--line);color:#cfd0d4;white-space:pre-wrap;word-break:break-word}
+.note .rep b{color:var(--dim);font-weight:600}
+#help{color:var(--dim);font-size:11px;padding:8px 12px;border-top:1px solid var(--line);line-height:1.6}
+#modes{display:flex;gap:0;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+#modes button{border:0;border-radius:0;padding:5px 11px;background:transparent}
+#modes button.on{background:var(--acc);color:#fff}
+#vname{min-width:0} #liveinfo{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#liveinfo .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#555;margin-right:5px}
+#liveinfo .dot.ok{background:var(--grn)} #liveinfo .dot.bad{background:var(--red)}
+#liveinfo button{padding:1px 7px;font-size:11px;margin-left:6px}
+#wrap img{width:100%;height:100%;display:block;background:#000}
+#lv{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;background:#000;display:none}
+#pmsg{position:absolute;inset:0;display:none;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;background:rgba(0,0,0,.55);color:#fff;font-size:16px;font-weight:600;padding:16px}
+#pmsg span{font-size:12px;font-weight:400;color:#cfd0d4}
+#busy{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.65);padding:3px 8px;border-radius:5px;font-size:12px;display:none}
+body.live .vonly{display:none!important} body:not(.live) .lonly{display:none!important}
+@media (max-width: 950px){
+  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:44px minmax(0,1fr) minmax(0,42%)}
+  #top{grid-column:1} #side{border-left:0;border-top:1px solid var(--line)} #help{display:none}
+}
+body.panel #top > b{display:none}
+#sharebar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 10px;background:#22233a;border-bottom:1px solid var(--line);font-size:12px}
+#sharebar input{flex:1;min-width:160px;font:12px Consolas,monospace;color:var(--yel);padding:4px 6px}
+#shInfo{color:var(--dim);width:100%}
+kbd{background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:0 4px;font:11px Consolas,monospace;color:var(--text)}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top"><b>QC Review</b>
+    <span id="modes"><button data-m="video" class="on">Video file</button><button data-m="premiere">Premiere</button><button data-m="ae">After Effects</button></span>
+    <span id="vname">no video open</span><span id="saved"></span></div>
+  <div id="main">
+    <div id="sharebar" style="display:none"><b>Live share</b><input id="shLink" readonly><button id="shCopy">Copy</button><button id="shStop" title="The link stops working">Stop sharing</button><button id="shHide" title="Hide this bar (sharing continues)">✕</button><span id="shInfo"></span></div>
+    <div id="stage">
+      <div id="wrap" style="display:none"><video id="v" class="vonly" preload="auto" playsinline></video><img id="limg" class="lonly" alt=""><video id="lv" class="lonly" muted playsinline></video><div id="pmsg" class="lonly">&#9654; Playing in Premiere&#39;s <b id="pmon">Program</b>&nbsp;Monitor<span>Click &#128279; Share to see it playing here too. When you stop, the sharp frame shows here.</span></div><canvas id="ov"></canvas><div id="busy">grabbing frame…</div></div>
+      <div id="empty">Open a video from the Files tab on the right</div>
+    </div>
+    <div id="bar">
+      <div id="tl"><div class="fill"></div><div class="head"></div><div class="hov"></div></div>
+      <div id="ctrl">
+        <button id="bPrev" title="Previous frame (←)">◀|</button>
+        <button id="bLivePlay" class="lonly" title="Play / stop in the app (Space)">▶</button>
+        <button id="bPlay" class="vonly" title="Play / pause (Space)">▶</button>
+        <button id="bNext" title="Next frame (→)">|▶</button>
+        <span id="tc">00:00:00:00</span><span id="fr">frame 0</span>
+        <select id="speed" class="vonly" title="Speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select>
+        <input id="vol" class="vonly" type="range" min="0" max="1" step="0.05" value="1" style="width:70px" title="Volume">
+        <button id="bGrab" class="lonly" title="Grab the frame under the playhead (G)">📷 Grab</button>
+        <button id="bShare" class="lonly" title="Share a live review link with your lead">🔗 Share</button>
+        <label class="lonly" title="Grab the frame by itself when you stop the playhead" style="color:var(--dim);font-size:12px"><input type="checkbox" id="auto" checked> auto</label>
+        <label class="lonly" id="srcWrap" title="Play in Premiere's Source Monitor, so the Program Monitor and your timeline playhead never move" style="color:var(--dim);font-size:12px"><input type="checkbox" id="useSrc"> QC in Source Monitor</label>
+        <span class="sep"></span>
+        <button id="tPin" title="Pin a spot (P)">📍 Pin</button>
+        <button id="tPen" title="Draw (D)">✏️ Draw</button>
+        <button id="tArrow" title="Arrow (A)">↗ Arrow</button>
+        <button id="tBox" title="Box (B)">▭ Box</button>
+        <span id="swatches"></span>
+        <button id="tClear" title="Clear drawing">Clear</button>
+        <span class="sep"></span>
+        <button id="bIn" title="Range in (I)">[ In</button><button id="bOut" title="Range out (O)">Out ]</button>
+        <span id="rngtxt"></span>
+      </div>
+    </div>
+  </div>
+  <div id="side">
+    <div id="tabs"><button id="tabFiles" class="on">Files</button><button id="tabNotes">Notes <span id="cnt"></span></button></div>
+    <div id="browse"></div>
+    <div id="notesPane" style="display:none">
+      <div id="composer">
+        <textarea id="txt" placeholder="Note at this frame… (C to focus, Ctrl+Enter to save)"></textarea>
+        <div class="meta"><span id="at"></span><span><button id="bCancel">Cancel</button> <button id="bSave" class="on">Add note</button></span></div>
+      </div>
+      <div id="filters"><button data-f="open" class="on">Open</button><button data-f="all">All</button><button data-f="done">Done</button>
+        <input id="author" maxlength="40" title="Your name on new notes and replies" style="width:90px;margin-left:auto;padding:3px 6px;font-size:12px">
+        <button id="bCopy" title="Copy these notes as text (Claude also reads them from the project's _axis/review folder by itself)">Copy</button></div>
+      <div id="list"></div>
+    </div>
+    <div id="help"><kbd>Space</kbd> play · <kbd>←</kbd><kbd>→</kbd> 1 frame · <kbd>Shift</kbd>+arrows 1 s · <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd> · <kbd>I</kbd>/<kbd>O</kbd> range · <kbd>X</kbd> clear range · <kbd>C</kbd> write note · <kbd>P</kbd> pin · <kbd>D</kbd> draw · <kbd>A</kbd> arrow · <kbd>B</kbd> box · <kbd>[</kbd> <kbd>]</kbd> prev/next note · <kbd>Esc</kbd> cancel</div>
+  </div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const v = $('#v'), ov = $('#ov'), ctx = ov.getContext('2d'), wrap = $('#wrap');
+let S = {video:null, fps:25, dur:0, notes:[], filter:'open', tool:null, color:'#ff4d4f',
+         strokes:[], pin:null, rin:null, rout:null, sel:null, editing:null, pendingImg:{}, rate:1, tb:null, deleted:new Set(), replying:null};
+const nowISO = () => new Date().toISOString();
+const touch = n => { n.updated = nowISO(); return n; };
+let AUTHOR = 'Reviewer'; try{ AUTHOR = localStorage.getItem('qc_author') || AUTHOR; }catch(e){}
+const COLORS = ['#ff4d4f','#ffd23f','#3ddc84','#3fa9ff','#ffffff'];
+
+// ---------- time ----------
+const isLive = () => S.mode && S.mode !== 'video';
+const fr = () => isLive() ? (L.st ? L.st.frame : 0) : Math.max(0, Math.floor(v.currentTime * S.fps + 1e-3));
+const totalFrames = () => isLive() ? Math.max(1, L.st ? L.st.total : 1) : Math.max(1, Math.floor(S.dur * S.fps));
+const media = () => isLive() ? $('#limg') : v;
+const mw = () => isLive() ? $('#limg').naturalWidth : v.videoWidth;
+const mh = () => isLive() ? $('#limg').naturalHeight : v.videoHeight;
+// @@TC-BEGIN (same maths as qc_timecode.py; tested by tests/test_timecode.js)
+// frame = 0-based frame from the first frame; tb = {fps, fps_exact, drop_frame, start_frame}
+function tcFromFrames(frame, tb){
+  tb = tb || {fps: 25};
+  const fps = tb.fps_exact || tb.fps || 25, n = Math.max(1, Math.round(fps));
+  let f = Math.max(0, Math.round(frame) + (tb.start_frame || 0));
+  const ntsc = Math.abs(fps - Math.round(fps)) > 0.005 && Math.abs(fps - Math.round(fps * 1.001) / 1.001) < 0.005;
+  const drop = !!tb.drop_frame && ntsc && n % 30 === 0;
+  if(drop){ const d = Math.round(n / 15), per10 = n * 600 - d * 9, per1 = n * 60 - d;
+    const tens = Math.floor(f / per10), rem = f % per10; f += d * 9 * tens; if(rem > d) f += d * Math.floor((rem - d) / per1); }
+  const ff = f % n, s = Math.floor(f / n), p = x => String(x).padStart(2, '0');
+  return p(Math.floor(s / 3600) % 24) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60) + (drop ? ';' : ':') + p(ff);
+}
+// @@TC-END
+function tcOf(f){ return tcFromFrames(f, S.tb || {fps: S.fps}); }
+function seekFrame(f){ f = Math.max(0, Math.min(totalFrames()-1, f)); if(isLive()) return liveSeek(f); v.currentTime = (f + 0.5) / S.fps; }
+function step(n){ v.pause(); seekFrame(fr() + n); }
+
+// ---------- layout ----------
+function fit(){
+  if(!mw()) return;
+  const st = $('#stage').getBoundingClientRect(), ar = mw() / mh();
+  let w = st.width - 16, h = w / ar; if(h > st.height - 16){ h = st.height - 16; w = h * ar; }
+  wrap.style.width = w + 'px'; wrap.style.height = h + 'px';
+  ov.width = Math.round(w * devicePixelRatio); ov.height = Math.round(h * devicePixelRatio);
+  draw();
+}
+addEventListener('resize', fit);
+
+// ---------- drawing ----------
+function drawShapes(c, W, H, strokes, pin, lw){
+  c.lineCap = c.lineJoin = 'round';
+  for(const s of strokes){
+    c.strokeStyle = c.fillStyle = s.c; c.lineWidth = lw;
+    const P = s.p.map(([x,y]) => [x*W, y*H]);
+    if(s.t === 'pen'){ c.beginPath(); P.forEach(([x,y],i) => i ? c.lineTo(x,y) : c.moveTo(x,y)); c.stroke(); }
+    else if(s.t === 'box' && P.length > 1){ const [a,b] = [P[0], P[P.length-1]]; c.strokeRect(a[0], a[1], b[0]-a[0], b[1]-a[1]); }
+    else if(s.t === 'arrow' && P.length > 1){ const [a,b] = [P[0], P[P.length-1]];
+      c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); c.stroke();
+      const ang = Math.atan2(b[1]-a[1], b[0]-a[0]), L = lw * 5;
+      c.beginPath(); c.moveTo(b[0],b[1]);
+      c.lineTo(b[0]-L*Math.cos(ang-0.45), b[1]-L*Math.sin(ang-0.45));
+      c.lineTo(b[0]-L*Math.cos(ang+0.45), b[1]-L*Math.sin(ang+0.45)); c.closePath(); c.fill(); }
+  }
+  if(pin){ const x = pin.x*W, y = pin.y*H, r = lw*3.2;
+    c.fillStyle = pin.c || '#ff4d4f'; c.strokeStyle = '#fff'; c.lineWidth = lw*0.8;
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill(); c.stroke();
+    c.beginPath(); c.arc(x, y, r*2.4, 0, Math.PI*2); c.strokeStyle = pin.c || '#ff4d4f'; c.lineWidth = lw*0.6; c.stroke(); }
+}
+function draw(){
+  ctx.clearRect(0,0,ov.width,ov.height);
+  let strokes = S.strokes, pin = S.pin;
+  if(!S.editing && !strokes.length && !pin && S.sel){ const n = S.notes.find(n => n.id === S.sel);
+    if(n && fr() >= n.frame && fr() <= (n.frame_out ?? n.frame)){ strokes = n.strokes || []; pin = n.pin; } }
+  drawShapes(ctx, ov.width, ov.height, strokes, pin, 3*devicePixelRatio);
+}
+let drag = null;
+const norm = e => { const r = ov.getBoundingClientRect(); return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)), Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]; };
+ov.addEventListener('pointerdown', e => {
+  if(!S.video) return;
+  if(!S.tool){ if(!isLive()) v.paused ? v.play() : v.pause(); return; }
+  v.pause(); openComposer();
+  const p = norm(e);
+  if(S.tool === 'pin'){ S.pin = {x:p[0], y:p[1], c:S.color}; draw(); return; }
+  drag = {t:S.tool, c:S.color, p:[p]}; S.strokes.push(drag); ov.setPointerCapture(e.pointerId);
+});
+ov.addEventListener('pointermove', e => { if(!drag) return; const p = norm(e);
+  if(drag.t === 'pen') drag.p.push(p); else drag.p[1] = p; draw(); });
+ov.addEventListener('pointerup', () => { drag = null; $('#txt').focus(); });
+function setTool(t){ S.tool = S.tool === t ? null : t;
+  ['Pin','Pen','Arrow','Box'].forEach(k => $('#t'+k).classList.toggle('on', S.tool === k.toLowerCase()));
+  ov.classList.toggle('none', !S.tool); }
+$('#tPin').onclick = () => setTool('pin'); $('#tPen').onclick = () => setTool('pen');
+$('#tArrow').onclick = () => setTool('arrow'); $('#tBox').onclick = () => setTool('box');
+$('#tClear').onclick = () => { S.strokes = []; S.pin = null; draw(); };
+COLORS.forEach(c => { const s = document.createElement('span'); s.className = 'sw' + (c === S.color ? ' on' : ''); s.style.background = c;
+  s.onclick = () => { S.color = c; document.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === s)); }; $('#swatches').append(s); });
+
+// ---------- snapshot ----------
+function snapshot(strokes, pin){
+  const W = Math.min(1280, mw()), H = Math.round(W * mh() / mw());
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.drawImage(media(), 0, 0, W, H); drawShapes(g, W, H, strokes, pin, Math.max(3, W/320));
+  g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(0, 0, 150, 30);
+  g.fillStyle = '#fff'; g.font = '600 18px Consolas, monospace'; g.fillText(tcOf(noteFrame()), 8, 21);
+  return c.toDataURL('image/png');
+}
+
+// ---------- timeline ----------
+const tl = $('#tl');
+function renderTL(){
+  tl.querySelectorAll('.mk,.rng').forEach(e => e.remove());
+  const T = totalFrames();
+  if(S.rin !== null){ const a = S.rin, b = S.rout ?? fr(); const r = document.createElement('div'); r.className = 'rng';
+    r.style.left = (Math.min(a,b)/T*100)+'%'; r.style.width = (Math.abs(b-a)/T*100)+'%'; tl.append(r); }
+  for(const n of S.notes){ const m = document.createElement('div');
+    m.className = 'mk' + (n.status === 'done' ? ' done' : '') + (n.id === S.sel ? ' sel' : '');
+    m.style.left = (n.frame/T*100)+'%'; if(n.frame_out != null) m.style.width = ((n.frame_out-n.frame)/T*100)+'%';
+    m.title = tcOf(n.frame) + '  ' + n.text;
+    m.onpointerdown = e => { e.stopPropagation(); selectNote(n.id); }; tl.append(m); }
+}
+function updHead(){ const T = totalFrames(), f = fr();
+  tl.querySelector('.head').style.left = (f/T*100)+'%'; tl.querySelector('.fill').style.width = (f/T*100)+'%';
+  $('#tc').textContent = tcOf(f); $('#fr').textContent = 'frame ' + f;
+  $('#at').textContent = S.editing ? 'editing note ' + S.editing : rangeLabel(); }
+let scrub = false;
+const tlFrame = e => { const r = tl.getBoundingClientRect(); return Math.round(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)) * (totalFrames()-1)); };
+tl.addEventListener('pointerdown', e => { if(!S.video) return; scrub = true; v.pause(); tl.setPointerCapture(e.pointerId); seekFrame(tlFrame(e)); });
+tl.addEventListener('pointermove', e => { const h = tl.querySelector('.hov'); if(!S.video) return;
+  const r = tl.getBoundingClientRect(); h.style.display = 'block'; h.style.left = (e.clientX - r.left)+'px'; h.textContent = tcOf(tlFrame(e));
+  if(scrub) seekFrame(tlFrame(e)); });
+tl.addEventListener('pointerleave', () => tl.querySelector('.hov').style.display = 'none');
+tl.addEventListener('pointerup', () => scrub = false);
+
+// ---------- range ----------
+function rangeLabel(){ if(S.rin === null) return 'at ' + tcOf(fr());
+  const a = S.rin, b = S.rout; return b == null ? `from ${tcOf(a)} (press O)` : `${tcOf(Math.min(a,b))} → ${tcOf(Math.max(a,b))}`; }
+function setIn(){ S.rin = fr(); S.rout = null; showRange(); }
+function setOut(){ if(S.rin === null) S.rin = fr(); S.rout = fr(); showRange(); }
+function clearRange(){ S.rin = S.rout = null; showRange(); }
+function showRange(){ $('#rngtxt').textContent = S.rin === null ? '' : rangeLabel(); renderTL(); updHead(); }
+$('#bIn').onclick = setIn; $('#bOut').onclick = setOut;
+
+// ---------- notes ----------
+function openComposer(){ showTab('notes'); }
+function resetComposer(){ S.strokes = []; S.pin = null; S.editing = null; $('#txt').value = '';
+  $('#bSave').textContent = 'Add note'; setTool(null); S.tool = null; draw(); updHead(); }
+$('#bCancel').onclick = () => { resetComposer(); $('#txt').blur(); };
+$('#bSave').onclick = saveNote;
+function nextId(){ return String(S.notes.reduce((m,n) => Math.max(m, +n.id || 0), 0) + 1).padStart(3,'0'); }
+function saveNote(){
+  const text = $('#txt').value.trim(); if(!text || !S.video) return;
+  if(S.editing){ const n = S.notes.find(n => n.id === S.editing); n.text = text;
+    if(S.strokes.length || S.pin){ n.strokes = S.strokes; n.pin = S.pin; S.pendingImg[n.id] = snapshot(n.strokes, n.pin); }
+    n.edited = nowISO(); touch(n); }
+  else {
+    let f = noteFrame(), fo = null;
+    if(S.rin !== null){ const b = S.rout ?? fr(); f = Math.min(S.rin, b); fo = Math.max(S.rin, b); if(fo === f) fo = null; }
+    if(f !== fr()){ /* range: snapshot at the current frame anyway */ }
+    const n = {id: nextId(), frame: f, tc: tcOf(f), seconds: +(f / S.fps).toFixed(3),
+      frame_out: fo, tc_out: fo != null ? tcOf(fo) : null, seconds_out: fo != null ? +(fo / S.fps).toFixed(3) : null,
+      snapshot_frame: noteFrame(), text, pin: S.pin, strokes: S.strokes, status: 'open', author: AUTHOR, replies: [],
+      created: nowISO(), updated: nowISO()};
+    S.pendingImg[n.id] = snapshot(n.strokes, n.pin); S.notes.push(n); (S.known = S.known || new Set()).add(n.id); S.sel = n.id; clearRange(); }
+  S.notes.sort((a,b) => a.frame - b.frame);
+  resetComposer(); $('#txt').blur(); persist(); renderList(); renderTL();
+}
+let saveT = null, saveRetry = null;
+function persist(){ clearTimeout(saveT); clearTimeout(saveRetry); $('#saved').textContent = 'saving…'; saveT = setTimeout(async () => {
+  saveT = null; const images = S.pendingImg; S.pendingImg = {}; const deleted = [...S.deleted]; const sentFor = S.video;
+  try { const r = await fetch('/api/save', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({video:S.video, fps:S.fps, timebase:S.tb, notes:S.notes, images, known:[...(S.known || [])], deleted,
+        live: isLive() && L.st ? {app:S.mode, project:L.st.project, name:L.st.name, id:L.st.id} : null})}).then(r => r.json());
+    if(r.error) throw r.error;
+    deleted.forEach(i => S.deleted.delete(i));
+    if(sentFor !== S.video) return;
+    if(!saveT && !annotating()){   // take the merged list (notes added in another window / by the lead)
+      S.notes = r.notes; S.known = new Set(r.notes.map(n => n.id)); }
+    else { const imgs = Object.fromEntries(r.notes.map(n => [n.id, n.image])); S.notes.forEach(n => { if(imgs[n.id]) n.image = imgs[n.id]; }); }
+    if(r.timebase) S.tb = r.timebase;
+    $('#saved').textContent = 'saved ' + new Date().toLocaleTimeString(); $('#saved').title = r.axis_json ? 'Claude reads: ' + r.axis_json : '';
+    renderList(); renderTL(); }
+  catch(e){ $('#saved').textContent = 'SAVE FAILED (retrying): ' + e; Object.assign(S.pendingImg, images);
+    saveRetry = setTimeout(persist, 5000); }
+}, 250); }
+function selectNote(id){ const n = S.notes.find(n => n.id === id); if(!n) return;
+  S.sel = id; v.pause(); seekFrame(n.snapshot_frame ?? n.frame); showTab('notes'); renderList(); renderTL();
+  setTimeout(() => document.querySelector(`.note[data-id="${id}"]`)?.scrollIntoView({block:'nearest'}), 0); }
+function renderList(){
+  const L = $('#list'); L.innerHTML = '';
+  const open = S.notes.filter(n => n.status !== 'done').length; $('#cnt').textContent = S.notes.length ? `(${open}/${S.notes.length})` : '';
+  const show = S.notes.filter(n => S.filter === 'all' || (S.filter === 'done') === (n.status === 'done'));
+  if(!show.length){ L.innerHTML = `<div style="padding:16px 12px;color:var(--dim)">${S.video ? 'No notes here. Pause on a frame and press C.' : ''}</div>`; }
+  show.forEach((n, i) => {
+    const d = document.createElement('div'); d.className = 'note' + (n.status === 'done' ? ' done' : '') + (n.id === S.sel ? ' sel' : ''); d.dataset.id = n.id;
+    d.innerHTML = `<div class="h"><span class="t">${esc(tcOf(n.frame))}${n.frame_out != null ? ' → ' + esc(tcOf(n.frame_out)) : ''}</span><span class="n">#${esc(n.id)}${n.author ? ' · ' + esc(n.author) : ''}${n.pin ? ' 📍' : ''}${n.strokes?.length ? ' ✏️' : ''}</span>
+      <span class="acts"><button data-a="done">${n.status === 'done' ? 'Reopen' : '✓ Done'}</button><button data-a="reply">Reply</button><button data-a="edit">Edit</button><button data-a="del">✕</button></span></div>
+      <div class="txt"></div><div class="reps"></div>${n.id === S.sel && n.image ? `<img src="/img?path=${encodeURIComponent(n.image)}&t=${Date.now()}">` : ''}`;
+    d.querySelector('.txt').textContent = n.text;
+    const reps = d.querySelector('.reps');
+    (n.replies || []).forEach(r => { const e = document.createElement('div'); e.className = 'rep';
+      const w = document.createElement('b'); w.textContent = (r.author || 'someone') + ': '; e.append(w, document.createTextNode(r.text || '')); reps.append(e); });
+    if(S.replying === n.id){
+      const ta = document.createElement('textarea'); ta.className = 'ed rta'; ta.placeholder = 'Reply… (Ctrl+Enter send, Esc cancel)'; reps.append(ta);
+      ta.onkeydown = e => { if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); addReply(n, ta.value); }
+        if(e.key === 'Escape'){ e.stopPropagation(); S.replying = null; renderList(); } };
+      setTimeout(() => ta.focus(), 0); }
+    if(S.editing === n.id){
+      d.querySelector('.txt').outerHTML = `<textarea class="ed"></textarea><div class="edb"><span>Ctrl+Enter save · Esc cancel · you can also redraw on the frame</span><button data-a="cancel">Cancel</button><button data-a="save" class="on">Save</button></div>`;
+      const ta = d.querySelector('.ed'); ta.value = S.editText ?? n.text; ta.oninput = () => S.editText = ta.value;
+      ta.onkeydown = e => { if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); saveEdit(n, ta.value); }
+        if(e.key === 'Escape'){ e.stopPropagation(); S.editText = null; resetComposer(); renderList(); } };
+      setTimeout(() => { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }, 0);
+    }
+    d.ondblclick = e => { if(S.editing !== n.id && !e.target.closest('button') && !e.target.classList.contains('ed')) startEdit(n); };
+    d.onclick = e => { const a = e.target.dataset.a;
+      if(e.target.classList.contains('ed')) return;
+      if(e.target.classList.contains('rta')) return;
+      if(a === 'done'){ if(S.editing === n.id){ S.editText = null; resetComposer(); } n.status = n.status === 'done' ? 'open' : 'done'; touch(n); persist(); renderList(); renderTL(); }
+      else if(a === 'reply'){ S.replying = S.replying === n.id ? null : n.id; renderList(); }
+      else if(a === 'edit') startEdit(n);
+      else if(a === 'save') saveEdit(n, d.querySelector('.ed').value);
+      else if(a === 'cancel'){ S.editText = null; resetComposer(); renderList(); }
+      else if(a === 'del'){ if(confirm('Delete note #' + n.id + '?')){ if(S.editing === n.id){ S.editText = null; resetComposer(); } S.notes = S.notes.filter(x => x !== n); S.deleted.add(n.id); persist(); renderList(); renderTL(); } }
+      else selectNote(n.id); };
+    L.append(d); });
+}
+function addReply(n, text){ text = (text || '').trim(); if(!text) return;
+  n.replies = n.replies || []; n.replies.push({id: String(n.replies.length + 1), author: AUTHOR, text, created: nowISO()});
+  touch(n); S.replying = null; persist(); renderList(); }
+function claudeText(){ const tb = S.tb || {fps: S.fps};
+  return S.notes.filter(n => S.filter === 'all' || (S.filter === 'done') === (n.status === 'done')).map(n =>
+    tcOf(n.frame) + (n.frame_out != null ? '-' + tcOf(n.frame_out) : '') + '  [' + (n.status === 'done' ? 'done' : 'open') + ']  ' +
+    n.text.replace(/\s+/g, ' ') + (n.author ? '  (' + n.author + ')' : '')).join('\n'); }
+function startEdit(n){ S.editText = null; selectNote(n.id); S.editing = n.id;
+  S.strokes = JSON.parse(JSON.stringify(n.strokes || [])); S.pin = n.pin ? {...n.pin} : null; draw(); updHead(); renderList(); }
+function saveEdit(n, text){ text = (text || '').trim(); if(!text) return;
+  const changedDraw = JSON.stringify(S.strokes) !== JSON.stringify(n.strokes || []) || JSON.stringify(S.pin) !== JSON.stringify(n.pin || null);
+  n.text = text; n.edited = nowISO(); touch(n);
+  if(changedDraw){ n.strokes = S.strokes; n.pin = S.pin; S.pendingImg[n.id] = snapshot(n.strokes, n.pin); }
+  S.editText = null; resetComposer(); persist(); renderList(); renderTL(); }
+$('#author').value = AUTHOR;
+$('#author').oninput = () => { AUTHOR = $('#author').value.trim() || 'Reviewer'; try{ localStorage.setItem('qc_author', AUTHOR); }catch(e){} };
+$('#bCopy').onclick = () => { const t = claudeText(); const ta = document.createElement('textarea'); ta.value = t; document.body.append(ta); ta.select();
+  let ok = false; try{ ok = document.execCommand('copy'); }catch(e){} ta.remove(); if(!ok && navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {});
+  $('#bCopy').textContent = 'Copied ✓'; setTimeout(() => $('#bCopy').textContent = 'Copy', 1500); };
+document.querySelectorAll('#filters button[data-f]').forEach(b => b.onclick = () => { S.filter = b.dataset.f;
+  document.querySelectorAll('#filters button[data-f]').forEach(x => x.classList.toggle('on', x === b)); renderList(); });
+
+// ---------- browser ----------
+function showTab(t){ $('#tabFiles').classList.toggle('on', t === 'files'); $('#tabNotes').classList.toggle('on', t === 'notes');
+  $('#browse').style.display = t === 'files' ? '' : 'none'; $('#notesPane').style.display = t === 'notes' ? '' : 'none'; }
+$('#tabFiles').onclick = () => showTab('files'); $('#tabNotes').onclick = () => showTab('notes');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const base = p => p.split(/[\\/]/).filter(Boolean).pop();
+async function browse(dir){
+  const j = await fetch('/api/list?dir=' + encodeURIComponent(dir || '')).then(r => r.json());
+  const B = $('#browse'); if(j.error){ alert(j.error); return; }
+  try{ localStorage.setItem('qc_dir', dir || ''); }catch(e){}
+  let h = `<div class="path"><input id="pathIn" value="${esc(j.dir)}" placeholder="Paste a folder or video path"><button id="go">Go</button></div>`;
+  if(j.dir) h += `<div class="row" data-d="${esc(j.parent)}">⬆ ..</div>`;
+  (j.recent || []).forEach(r => h += `<div class="row" data-v="${esc(r.video)}">🕘 ${esc(base(r.video))}<span class="s">${r.open} open</span></div>`);
+  j.dirs.forEach(d => h += `<div class="row" data-d="${esc(d)}">📁 ${esc(j.dir ? base(d) : d)}</div>`);
+  j.videos.sort((a,b) => b.mtime - a.mtime).forEach(f => h += `<div class="row" data-v="${esc(f.path)}">🎬 ${esc(base(f.path))}
+    ${f.open_notes ? `<span class="badge">${f.open_notes}</span>` : ''}<span class="s">${(f.size/1048576).toFixed(0)} MB · ${new Date(f.mtime*1000).toLocaleString([], {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div>`);
+  B.innerHTML = h;
+  B.querySelectorAll('.row').forEach(r => r.onclick = () => r.dataset.v ? openVideo(r.dataset.v) : browse(r.dataset.d));
+  const go = () => { const p = $('#pathIn').value.trim().replace(/^"|"$/g, ''); /\.(mp4|mov|m4v|webm|mkv)$/i.test(p) ? openVideo(p) : browse(p); };
+  $('#go').onclick = go; $('#pathIn').onkeydown = e => { if(e.key === 'Enter') go(); };
+}
+async function openVideo(p, quiet){
+  const j = await fetch('/api/open?path=' + encodeURIComponent(p)).then(r => r.json());
+  if(j.error){ if(!quiet) alert(j.error); return; }
+  if(isLive()) setMode('video', false);
+  S.lastVideo = p;
+  Object.assign(S,{video:p, fps:j.fps || 25, tb:j.timebase || null, dur:j.duration || 0, notes:j.notes || [], sel:null, rin:null, rout:null, deleted:new Set(), replying:null});
+  S.known = new Set(S.notes.map(n => n.id));
+  resetComposer(); $('#vname').textContent = p; $('#saved').textContent = j.updated ? 'saved ' + j.updated : '';
+  $('#empty').style.display = 'none'; wrap.style.display = '';
+  v.src = '/video?path=' + encodeURIComponent(p); v.playbackRate = S.rate;
+  try{ localStorage.setItem('qc_last', p); }catch(e){}
+  history.replaceState(null, '', '?v=' + encodeURIComponent(p));
+  showTab('notes'); renderList(); renderTL();
+}
+v.addEventListener('loadedmetadata', () => { if(!S.dur) S.dur = v.duration; fit(); renderTL(); updHead(); });
+v.addEventListener('play', () => { $('#bPlay').textContent = '❚❚'; S.sel = S.editing ? S.sel : S.sel; draw(); });
+v.addEventListener('pause', () => { $('#bPlay').textContent = '▶'; });
+v.addEventListener('seeked', () => { updHead(); draw(); });
+(function tick(){ if(S.video && !v.paused){ updHead(); if(S.rin !== null && S.rout === null) renderTL(); draw(); } requestAnimationFrame(tick); })();
+
+// ---------- live: Premiere / After Effects ----------
+const appKey = () => (S.mode === 'premiere' && S.useSrc) ? 'prsrc' : S.mode;
+const L = {playing:false, st:null, key:null, imgFrame:-1, busy:false, polling:false, lastFrame:-1, stable:0, timer:null, want:null, info:''};
+const appName = () => S.mode === 'ae' ? 'After Effects' : 'Premiere';
+let LINKS = {};  // sequence/comp id -> video whose notes it uses (kept on the server, shared by browser and panels)
+const links = () => LINKS;
+const loadLinks = async () => { try{ LINKS = await fetch('/api/links').then(r => r.json()); }catch(e){} };
+const setLinks = o => { LINKS = o; fetch('/api/links', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(o)}); };
+const noteKey = () => (L.st && links()[L.st.id]) || L.key;
+const noteFrame = () => isLive() && L.imgFrame >= 0 ? L.imgFrame : fr();
+const busy = on => $('#busy').style.display = on ? 'block' : 'none';
+function setMode(m, reopen = true){
+  if(m === S.mode) return;
+  S.mode = m; document.body.classList.toggle('live', isLive());
+  $('#srcWrap').style.display = m === 'premiere' ? '' : 'none';
+  document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  try{ localStorage.setItem('qc_mode', m); }catch(e){}
+  if(typeof LS !== 'undefined' && LS.on) lsStop(); $('#pmsg').style.display = 'none';
+  clearInterval(L.timer); Object.assign(L, {st:null, key:null, imgFrame:-1, lastFrame:-1, stable:0, want:null, info:''});
+  resetComposer(); S.rin = S.rout = null; $('#rngtxt').textContent = ''; S.sel = null; S.notes = []; S.video = null; S.tb = null; S.deleted = new Set();
+  wrap.style.display = 'none'; $('#empty').style.display = ''; $('#saved').textContent = ''; renderList(); renderTL();
+  if(isLive()){
+    v.pause(); $('#vname').innerHTML = '<span id="liveinfo"><span class="dot"></span>connecting…</span>';
+    $('#empty').textContent = 'Connecting to ' + appName() + '…';
+    L.timer = setInterval(livePoll, 400); livePoll(); showTab('notes');
+  } else {
+    $('#vname').textContent = 'no video open'; $('#empty').textContent = 'Open a video from the Files tab on the right';
+    if(reopen){ let last = S.lastVideo; try{ last = last || localStorage.getItem('qc_last'); }catch(e){} if(last) openVideo(last, true); }
+  }
+}
+document.querySelectorAll('#modes button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+function liveInfo(ok, err){
+  let h;
+  if(!ok){ h = `<span id="liveinfo"><span class="dot bad"></span>${esc(err)}</span>`;
+    if(L.imgFrame < 0){ $('#empty').textContent = err; } }
+  else { const st = L.st, linked = links()[st.id], what = S.mode === 'ae' ? 'comp' : 'sequence';
+    const appTc = (st.tc_app || '').replace(/[;.]/g, ':'), ourTc = tcOf(st.frame).replace(/;/g, ':');
+    const tcWarn = appTc && L.stable >= 2 && appTc !== ourTc ? ` <span title="Premiere shows ${esc(st.tc_app)}, QC Review computed ${esc(tcOf(st.frame))}. Notes keep the exact frame; tell Claude about this." style="color:var(--yel)">⚠ tc</span>` : '';
+    h = `<span id="liveinfo"><span class="dot ok"></span><b style="color:var(--text)">${esc(st.name)}</b>${tcWarn}${st.monitor === 'source' ? ' · <span style="color:var(--yel)">Source Monitor</span>' : ''} · notes: ` +
+      (linked ? `${esc(base(linked))}<button data-l="unlink">unlink</button>`
+              : `this ${what}` + (S.lastVideo ? `<button data-l="link" title="Use the notes of ${esc(base(S.lastVideo))} here (same timeline)">use video notes</button>` : '')) + '</span>'; }
+  if(h !== L.info){ L.info = h; $('#vname').innerHTML = h; }
+}
+$('#vname').addEventListener('click', async e => { const a = e.target.dataset.l; if(!a || !L.st) return;
+  const o = links(); if(a === 'link') o[L.st.id] = S.lastVideo; else delete o[L.st.id]; setLinks(o);
+  L.info = ''; liveInfo(true); await liveOpen(); });
+async function liveOpen(){
+  const key = noteKey(); let notes = [];
+  if(key === L.key){ const r = await fetch(`/api/live/open?app=${appKey()}`).then(r => r.json()); notes = r.notes || []; }
+  else { const j = await fetch('/api/open?path=' + encodeURIComponent(key)).then(r => r.json()); notes = j.notes || []; }
+  const keepSel = S.sel && notes.some(n => n.id === S.sel) ? S.sel : null;
+  S.video = key; S.notes = notes; S.sel = keepSel; S.known = new Set(notes.map(n => n.id)); S.deleted = new Set(); renderList(); renderTL();
+}
+const annotating = () => S.strokes.length || S.pin || S.editing || S.replying || $('#txt').value.trim() || document.activeElement?.classList.contains('ed');
+async function livePoll(){
+  if(L.polling || L.busy || !isLive()) return; L.polling = true; const mode = S.mode;
+  try{
+    const r = await fetch(`/api/live/state?app=${appKey()}`).then(r => r.json());
+    if(mode !== S.mode) return;
+    if(r.error) throw r.error;
+    const newSeq = !L.st || L.st.id !== r.state.id;
+    L.st = r.state; L.key = r.key; S.fps = r.state.fps; S.tb = r.state.timebase || null;
+    if(newSeq){ L.imgFrame = -1; await liveOpen(); }
+    if(L.st.frame !== L.lastFrame){ L.lastFrame = L.st.frame; L.stable = 0; } else L.stable++;
+    liveInfo(true); updHead(); if(S.rin !== null && S.rout === null) renderTL();
+    if(r.notes_rev !== undefined){ if(L.rev === undefined) L.rev = r.notes_rev;
+      else if(r.notes_rev !== L.rev && !annotating() && !S.editing && !saveT){ L.rev = r.notes_rev; await liveOpen(); } }
+    liveView(L.stable === 0);
+    if(L.playing && S.mode === 'premiere' && L.stable >= 2) setPlaying(false);
+    if((L.imgFrame < 0 || ($('#auto').checked && L.stable >= 1 && L.imgFrame !== L.st.frame)) && !annotating() && !L.playing) await liveGrab();
+  } catch(e){ if(mode === S.mode) liveInfo(false, String(e)); }
+  finally{ L.polling = false; }
+}
+function showImg(path, frame){ return new Promise(res => { const im = $('#limg');
+  im.onload = () => { L.imgFrame = frame; $('#empty').style.display = 'none'; wrap.style.display = ''; fit(); updHead(); draw(); res(); };
+  im.onerror = () => res(); im.src = '/img?path=' + encodeURIComponent(path); }); }
+async function liveGrab(){
+  if(L.busy || !isLive()) return; L.busy = true; busy(true); const mode = S.mode;
+  try{ const r = await fetch(`/api/live/grab?app=${appKey()}`).then(r => r.json()); if(r.error) throw r.error;
+    if(mode !== S.mode) return; L.st = r.state; L.lastFrame = r.state.frame; await showImg(r.image, r.state.frame); }
+  catch(e){ liveInfo(false, String(e)); } finally{ L.busy = false; busy(false); }
+}
+function liveSeek(f){ if(!L.st) return; L.st.frame = f; L.want = f; updHead(); if(!L.busy) runSeek(); }
+async function runSeek(){
+  L.busy = true; busy(true); const mode = S.mode;
+  try{ while(L.want !== null){ const f = L.want; L.want = null;
+      const r = await fetch(`/api/live/seek?app=${appKey()}&frame=${f}&grab=1`).then(r => r.json()); if(r.error) throw r.error;
+      if(mode !== S.mode) return; L.st = r.state; L.lastFrame = r.state.frame; L.stable = 1;
+      if(L.want === null) await showImg(r.image, r.state.frame); } }
+  catch(e){ liveInfo(false, String(e)); } finally{ L.busy = false; busy(false); updHead(); }
+}
+$('#bGrab').onclick = () => liveGrab();
+try{ S.useSrc = localStorage.getItem('qc_src') === '1'; }catch(e){}
+$('#useSrc').checked = !!S.useSrc;
+$('#useSrc').onchange = async e => {
+  S.useSrc = e.target.checked; try{ localStorage.setItem('qc_src', S.useSrc ? '1' : '0'); }catch(_){}
+  L.imgFrame = -1; L.lastFrame = -1; L.stable = 0; L.info = '';
+  const sh = await fetch('/api/share/status').then(r => r.json()).catch(() => ({}));
+  if(sh.active) fetch('/api/share/start', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({app: appKey(), open_sender: false})});
+};
+// ---------- moving picture in the panel while Premiere plays (uses the live-share stream) ----------
+const LS = {ms: null, sb: null, q: [], gen: -1, seq: 0, on: false};
+async function lsStart(){
+  if(LS.on) return; LS.on = true; LS.q = []; LS.sb = null;
+  try{ LS.gen = (await fetch('/share/join', {method: 'POST', body: '{}'}).then(r => r.json())).gen; }catch(e){ LS.on = false; return; }
+  LS.seq = 0; LS.ms = new MediaSource(); const lv = $('#lv'); lv.src = URL.createObjectURL(LS.ms);
+  await new Promise(r => LS.ms.addEventListener('sourceopen', r, {once: true})); lsLoop();
+}
+async function lsLoop(){
+  const my = LS.gen;
+  while(LS.on && my === LS.gen){
+    let r; try{ r = await fetch(`/share/stream?gen=${LS.gen}&seq=${LS.seq}`, {cache: 'no-store'}); }catch(e){ await new Promise(z => setTimeout(z, 1000)); continue; }
+    const nx = +r.headers.get('X-Next'), m = r.headers.get('X-Mime'), b = await r.arrayBuffer();
+    if(nx === -1){ LS.on = false; return lsStart(); }
+    if(!b.byteLength) continue;
+    if(!LS.sb){ try{ LS.sb = LS.ms.addSourceBuffer(m); LS.sb.addEventListener('updateend', lsPump); }catch(e){ LS.on = false; return; } }
+    LS.q.push(b); LS.seq = nx; lsPump();
+  }
+}
+function lsPump(){ if(!LS.sb || LS.sb.updating || !LS.q.length) return; try{ LS.sb.appendBuffer(LS.q.shift()); }catch(e){} }
+function lsStop(){ LS.on = false; LS.gen = -1; const lv = $('#lv'); try{ lv.pause(); }catch(e){} lv.removeAttribute('src'); lv.load(); lv.style.display = 'none'; }
+setInterval(() => { const lv = $('#lv'); if(!LS.on || !lv.buffered.length) return;
+  const end = lv.buffered.end(lv.buffered.length - 1);
+  if(end - lv.currentTime > 1.2 || lv.currentTime < lv.buffered.start(0)) lv.currentTime = Math.max(0, end - 0.25);
+  if(lv.paused) lv.play().catch(() => {});
+  try{ if(LS.sb && !LS.sb.updating && lv.currentTime - lv.buffered.start(0) > 40) LS.sb.remove(0, lv.currentTime - 20); }catch(e){} }, 700);
+function liveView(moved){
+  if(moved) L.lastMove = Date.now();
+  const playingNow = Date.now() - (L.lastMove || 0) < 1000;
+  if(window.SHARE_ON && isLive()){ if(!LS.on) lsStart(); } else if(LS.on) lsStop();
+  const lv = $('#lv'), showLive = playingNow && LS.on && lv.readyState >= 2;
+  lv.style.display = showLive ? 'block' : 'none';
+  $('#pmsg').style.display = (playingNow && !showLive) ? 'flex' : 'none';
+  $('#pmon').textContent = appKey() === 'prsrc' ? 'Source' : 'Program';
+}
+function setPlaying(on){ L.playing = on; $('#bLivePlay').textContent = on ? '❚❚' : '▶'; }
+async function livePlay(){ if(!L.st) return; const on = !L.playing; setPlaying(on); if(on){ L.stable = 0; }
+  try{ const r = await fetch(`/api/live/play?app=${appKey()}&on=${on ? 1 : 0}`).then(r => r.json()); if(r.error) throw r.error; }
+  catch(e){ setPlaying(!on); liveInfo(false, String(e)); } }
+$('#bLivePlay').onclick = livePlay;
+
+// ---------- live share (lead review link) ----------
+let shareTimer = null;
+async function shareStatus(){
+  try{ const s = await fetch('/api/share/status').then(r => r.json());
+    const b = $('#bShare');
+    if(!s.active){ window.SHARE_ON = false; b.textContent = '🔗 Share'; b.classList.remove('on'); clearInterval(shareTimer); shareTimer = null; $('#sharebar').style.display = 'none'; return s; }
+    b.classList.add('on'); window.SHARE_ON = !!s.sender;
+    $('#shLink').value = s.url || (s.error ? '' : 'making the link… (up to 20 s)');
+    $('#shInfo').textContent = s.error ? '⚠ ' + s.error : (s.sender ? (s.viewers.length ? 'watching: ' + s.viewers.join(', ') : 'live · nobody watching yet') : 'open the "QC Live Share" tab in Chrome and click Start capture');
+    b.textContent = s.viewers.length ? `🔗 Sharing · ${s.viewers.length} watching` : (s.sender ? '🔗 Sharing' : '🔗 Sharing (open the sender tab)');
+    return s;
+  }catch(e){ return {}; }
+}
+$('#bShare').onclick = async () => {
+  const cur = await shareStatus();
+  if(cur.active){ $('#sharebar').style.display = 'flex'; return; }
+  $('#bShare').textContent = '🔗 starting…';
+  const s = await fetch('/api/share/start', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({app: appKey()})}).then(r => r.json());
+  if(!shareTimer) shareTimer = setInterval(shareStatus, 2000);
+  $('#sharebar').style.display = 'flex'; shareStatus();
+};
+$('#shCopy').onclick = () => { const i = $('#shLink'); i.focus(); i.select();
+  let ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+  if(!ok && navigator.clipboard) navigator.clipboard.writeText(i.value).catch(() => {});
+  $('#shCopy').textContent = 'Copied ✓'; setTimeout(() => $('#shCopy').textContent = 'Copy', 1500); };
+$('#shStop').onclick = async () => { await fetch('/api/share/stop', {method:'POST', body:'{}'}); $('#sharebar').style.display = 'none'; shareStatus(); };
+$('#shHide').onclick = () => $('#sharebar').style.display = 'none';
+shareStatus().then(s => { if(s.active && !shareTimer) shareTimer = setInterval(shareStatus, 2000); });
+
+// ---------- controls ----------
+$('#bPlay').onclick = () => v.paused ? v.play() : v.pause();
+$('#bPrev').onclick = () => step(-1); $('#bNext').onclick = () => step(1);
+$('#speed').onchange = e => { S.rate = +e.target.value; v.playbackRate = S.rate; };
+$('#vol').oninput = e => v.volume = +e.target.value;
+let jkl = 0;
+addEventListener('keydown', e => {
+  if(e.target.matches('textarea,input')){
+    if(e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.id === 'txt'){ e.preventDefault(); saveNote(); }
+    if(e.key === 'Escape'){ e.target.blur(); if(e.target.id === 'txt') resetComposer(); }
+    return; }
+  if(!S.video) return;
+  const k = e.key.toLowerCase();
+  if(isLive() && e.key === ' '){ e.preventDefault(); livePlay(); return; }
+  if(isLive() && (k === 'j' || k === 'k' || k === 'l')){ e.preventDefault(); return; }
+  if(k === 'g' && isLive()){ liveGrab(); return; }
+  if(e.key === ' '){ e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); step(e.shiftKey ? -Math.round(S.fps) : -1); }
+  else if(e.key === 'ArrowRight'){ e.preventDefault(); step(e.shiftKey ? Math.round(S.fps) : 1); }
+  else if(k === 'k'){ v.pause(); jkl = 0; v.playbackRate = S.rate; }
+  else if(k === 'l'){ jkl = Math.max(1, jkl + 1); v.playbackRate = S.rate * jkl; v.play(); }
+  else if(k === 'j'){ v.pause(); seekFrame(fr() - Math.round(S.fps * 2)); }
+  else if(k === 'i') setIn(); else if(k === 'o') setOut(); else if(k === 'x') clearRange();
+  else if(k === 'c' || e.key === 'Enter'){ e.preventDefault(); v.pause(); openComposer(); $('#txt').focus(); }
+  else if(k === 'p') setTool('pin'); else if(k === 'd') setTool('pen'); else if(k === 'a') setTool('arrow'); else if(k === 'b') setTool('box');
+  else if(e.key === 'Escape'){ resetComposer(); clearRange(); }
+  else if(e.key === '[' || e.key === ']'){ const list = S.notes.filter(n => S.filter === 'all' || (S.filter === 'done') === (n.status === 'done'));
+    const f = fr(); const n = e.key === ']' ? list.find(n => n.frame > f) : [...list].reverse().find(n => n.frame < f); if(n) selectNote(n.id); }
+  else if(e.key === 'Home') seekFrame(0); else if(e.key === 'End') seekFrame(totalFrames() - 1);
+});
+
+// ---------- start ----------
+(async () => { let dir = '', last = new URLSearchParams(location.search).get('v');
+  try{ dir = localStorage.getItem('qc_dir') || ''; last = last || localStorage.getItem('qc_last'); }catch(e){}
+  const qp = new URLSearchParams(location.search);
+  let mode = 'video'; try{ mode = localStorage.getItem('qc_mode') || 'video'; }catch(e){}
+  if(qp.get('mode')) mode = qp.get('mode');
+  if(qp.get('panel')) document.body.classList.add('panel');
+  await loadLinks();
+  browse(dir);   // in the background: listing drives can be slow, the mode must not wait for it
+  if(new URLSearchParams(location.search).get('v') || mode === 'video'){ S.mode = 'video'; if(last) openVideo(last, true); }
+  else { S.lastVideo = last; setMode(mode); } })();
+</script>
+</body>
+</html>

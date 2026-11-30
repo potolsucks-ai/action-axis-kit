@@ -60,8 +60,8 @@ a_cam1 = max(media[idx[p]]["a"] for p in P["roles"]["cam1"])
 a_voice = max([media[idx[p]]["a"] for p in P["roles"]["voice"]] or [0])
 a_cam2 = max([media[idx[p]]["a"] for p in P["roles"]["cam2"]] or [0])
 tracks = {"cam1": [0, 0], "voice": [-1, a_cam1], "cam2": [2, a_cam1 + a_voice]}  # [video track, first audio track]
-scratch_a = a_cam1 + a_voice + a_cam2  # V2 switch clips drop their linked audio here; AA.finish() empties it
-# a voice file that also has video (OBS / screen recording): its picture lands on a scratch track, never on V1; AA.finish() empties it
+scratch_a = a_cam1 + a_voice + a_cam2  # V2 switch clips drop their linked audio here; AA.finish() MUTES it (all audio is kept)
+# a voice file that also has video (OBS / screen recording): its picture lands on a scratch track, never on V1; AA.finish() disables it (kept)
 scratch_v = 3 if P["roles"]["cam2"] else 1
 voice_video = any(media[idx[p]]["video"] for p in P["roles"]["voice"])
 
@@ -156,12 +156,12 @@ for n, c in enumerate(clips):
                       "v": scratch_v if role == "voice" and media[mj]["video"] else tracks[role][0], "a": tracks[role][1]})
         if role == "cam2":
             v3 = [seq0, seq1, t, t + c["frames"] / fps]
-            if n in switch:  # the switched angle on V2 (enabled); its linked audio lands on a scratch track and is removed
+            if n in switch:  # the switched angle on V2 (enabled); its linked audio lands on a scratch track, kept MUTED
                 items.append({"m": mj, "role": "cam2sw", "in": ticks(t, media[mj]["fps"]), "dur": dur, "at": at,
                               "v": 1, "a": scratch_a})
     csv_rows.append([seq0, seq1] + v3)
 
-plan = {"seq": {"name": seq.get("name") or "Main", "inner": "A-ROLL", "nested": bool(seq["nested"]), "w": int(seq["width"]),
+plan = {"seq": {"name": seq.get("name") or os.path.basename(os.path.abspath(project)), "inner": "A-ROLL", "nested": bool(seq["nested"]), "w": int(seq["width"]),
                 "h": int(seq["height"]), "fps": fps, "tpf": str(tpf)},
         "bin": "_AXIS footage", "media": media, "items": items,
         "tracks": {"video": scratch_v + (1 if voice_video else 0), "scratch_video": [scratch_v] if voice_video else [],

@@ -5,10 +5,19 @@ fps, resolution, rotation (vertical clips are excluded), timecode (drop-frame fl
 Angles are only a PROPOSAL here - aa_sync.py confirms them by audio.
 """
 import os
+import re
 import sys
 from fractions import Fraction
 
 from aa_common import AUDIO_EXT, SKIP_DIRS, VIDEO_EXT, ffprobe, load, save, work
+
+def seq_name(project):
+    """Premiere sequence name = the project / video folder name, tidied (no _V numbers, no illegal characters)."""
+    n = os.path.basename(os.path.abspath(project).rstrip("/\\"))
+    n = re.sub(r"[_ ]?[Vv]\d+$", "", n)
+    n = re.sub(r"[\/:*?\"<>|]+", " ", n).strip()
+    return n or "Edit"
+
 
 project = os.path.abspath(sys.argv[1])
 files = []
@@ -71,7 +80,8 @@ out = {
         "voice": [voice[0]["path"]] if voice else [],  # external mic / enhanced voice: becomes the live audio, camera audio muted
     },
     "extra_angles": [[r["path"] for r in g] for g in groups[2:]],
-    "seq": old.get("seq") or {"name": "Main", "width": None, "height": None, "fps": cam1[0]["fps"] if cam1 else None, "nested": None},
+    # the sequence is named after the video / project (editor rule 2026-11-30), never "Main"
+    "seq": old.get("seq") or {"name": seq_name(project), "width": None, "height": None, "fps": cam1[0]["fps"] if cam1 else None, "nested": None},
     "language": old.get("language") or "en",
     "reference": old.get("reference"),
     "client_kit": old.get("client_kit"),

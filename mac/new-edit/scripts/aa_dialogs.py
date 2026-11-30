@@ -14,6 +14,7 @@ On Windows use aa_dialogs.ps1.
 """
 import datetime
 import json
+import os
 import re
 import subprocess
 import sys
@@ -82,7 +83,11 @@ def esc(s):
     return s.replace("\\", "\\\\").replace('"', '\\"')
 
 
-answer = "--answer" in sys.argv
+# --auto (= --answer) answers only the known-safe dialogs; --escape presses Escape (Cancel) on the rest;
+# --shot <dir> saves a screenshot of the whole screen per run (macOS has no per-window capture without a window id)
+answer = "--answer" in sys.argv or "--auto" in sys.argv
+escape = "--escape" in sys.argv
+shot = sys.argv[sys.argv.index("--shot") + 1] if "--shot" in sys.argv else ""
 log = sys.argv[sys.argv.index("--log") + 1] if "--log" in sys.argv else ""
 found = []
 for line in osa(LIST).splitlines():
@@ -105,7 +110,9 @@ for f in found:
     if answer:
         txt = f["title"] + " " + f["texts"]
         safe = None
-        if re.search(r"has been modified|been changed|modified outside|changed outside|newer version|modified by another", txt, re.I):
+        if re.search(r"Crash Repair|detected a crash", txt, re.I):
+            safe = ("Continue",)   # start normally - never Safe Mode / Reset Preferences / Manage Plugins
+        elif re.search(r"has been modified|been changed|modified outside|changed outside|newer version|modified by another", txt, re.I):
             safe = ("Cancel", "No", "Don't Save", "Don’t Save")
         elif re.search(r"Save changes|save the changes|Do you want to save", txt, re.I):
             safe = ("Cancel",)
@@ -116,13 +123,23 @@ for f in found:
                 if f["sheet"]:
                     tgt = f'sheet {f["sheet"]} of ' + tgt
                 osa(f'tell application "System Events" to click button "{esc(btn)}" of {tgt}')
-                action = f"clicked '{btn}' -> now run AA.save() (new _V file)"
+                action = f"clicked '{btn}'" + ("" if btn == "Continue" else " -> now run AA.save() (new _V file)")
             else:
                 action = f"no safe button found ({'/'.join(safe)}) - tell the editor"
         else:
             action = "unknown dialog - not clicked, tell the editor"
+    if escape and not action.startswith("clicked"):
+        tgt = f'process "{esc(f["app"])}"'
+        osa(f'tell application "System Events"\n set frontmost of {tgt} to true\n key code 53\nend tell')
+        action = "pressed Escape (Cancel)"
     out.append({k: v for k, v in f.items() if not k.startswith("_")} | {"action": action})
 
+if shot and out:
+    os.makedirs(shot, exist_ok=True)
+    png = os.path.join(shot, "dialogs_screen.png")
+    subprocess.run(["screencapture", "-x", png], capture_output=True)
+    for o in out:
+        o["screenshot"] = png
 js = json.dumps(out, ensure_ascii=False, indent=1)
 if log:
     with open(log, "a", encoding="utf-8") as fh:

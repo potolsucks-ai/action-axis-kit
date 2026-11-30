@@ -18,6 +18,45 @@ AUDIO_EXT = {".wav", ".mp3", ".m4a", ".aif", ".aiff", ".flac"}
 SKIP_DIRS = {"_axis", "backups", "backup", "exports", "export", "renders", "render", "ae", "adobe premiere pro auto-save",
              "adobe premiere pro audio previews", "adobe premiere pro video previews", "sfx", "music", "assets", "_cache"}
 CONFIG = os.path.join(os.path.expanduser("~"), ".claude", "action-axis.json")
+IS_MAC = sys.platform == "darwin"
+# how each app shows up in the process list: Windows exe name / macOS executable path inside the .app
+APP_PROC = {"premiere": ("adobe premiere pro.exe", ".app/contents/macos/adobe premiere pro"),
+            "ae": ("afterfx.exe", ".app/contents/macos/after effects"), "aerender": ("aerender.exe", "/aerender"),
+            "ame": ("adobe media encoder.exe", ".app/contents/macos/adobe media encoder")}
+APP_NAME = {"premiere": "Premiere Pro", "ae": "After Effects", "aerender": "aerender", "ame": "Media Encoder"}
+
+
+def process_list():
+    """All running processes, lower case (Windows: tasklist image names, macOS: full executable paths)."""
+    cmd = ["tasklist", "/fo", "csv", "/nh"] if os.name == "nt" else ["ps", "-axo", "comm="]
+    return subprocess.run(cmd, capture_output=True, text=True, errors="replace").stdout.lower()
+
+
+def app_running(app, procs=None):
+    win, mac = APP_PROC[app]
+    procs = process_list() if procs is None else procs
+    if os.name == "nt":
+        return win in procs
+    return any(mac in line and "helper" not in line and "crashreporter" not in line for line in procs.splitlines())
+
+
+def adobe_running(apps=("premiere", "ae", "aerender")):
+    procs = process_list()
+    return [APP_NAME[a] for a in apps if app_running(a, procs)]
+
+
+def torch_device(allow_mps=False):
+    """cuda (NVIDIA) > mps (Apple GPU, only where the maths is known to work there) > cpu."""
+    try:
+        import torch
+    except ImportError:
+        return "cpu"
+    if torch.cuda.is_available():
+        return "cuda"
+    if allow_mps and getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
+        os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
+        return "mps"
+    return "cpu"
 
 
 def work(project, *sub):
@@ -50,7 +89,7 @@ def save_config(cfg):
 
 
 def set_cache_env():
-    """Keep model caches off C: - uses cache_dir from the config (set by install.ps1) or AA_CACHE."""
+    """Keep model caches off the system drive - uses cache_dir from the config (set by install.ps1 / install.sh) or AA_CACHE."""
     cache = os.environ.get("AA_CACHE") or config().get("cache_dir")
     if cache:
         os.environ.setdefault("HF_HOME", os.path.join(cache, "huggingface"))
@@ -59,6 +98,8 @@ def set_cache_env():
 
 def cuda_dlls():
     """ctranslate2 (faster-whisper) needs cublas/cudnn DLLs from the nvidia pip wheels on Windows."""
+    if os.name != "nt":
+        return
     try:
         import nvidia.cublas
         import nvidia.cudnn
@@ -74,7 +115,8 @@ def cuda_dlls():
 def need(tool):
     p = shutil.which(tool)
     if not p:
-        sys.exit(f"{tool} not found on PATH - install ffmpeg (winget install Gyan.FFmpeg) and reopen the terminal")
+        how = "brew install ffmpeg" if IS_MAC else "winget install Gyan.FFmpeg"
+        sys.exit(f"{tool} not found on PATH - install ffmpeg ({how}) and reopen the terminal")
     return p
 
 

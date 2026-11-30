@@ -22,10 +22,16 @@ HOUSE = {
     "aroll": ["aa_qa.py exit 0 (or every remaining item explained as a false positive)", "AA.check(): 0 issues, V1 starts at 0, no gaps",
               "2-cam: V2 switches ON (whole sentences, ~30 %), V3 full copy DISABLED, cam-2 audio disabled",
               "live audio = voice file if any (camera audio muted), crossfades on every butt cut", "no vertical clips, originals untouched",
-              "drop-frame timecode kept on any re-encoded copy"],
+              "drop-frame timecode kept on any re-encoded copy",
+              "aa_preflight.py run at the intake; every HIGH item told to the editor with its fix",
+              "sequence named after the video title (aa_title.py), not Main",
+              "ALL audio kept: no audio clip / track / channel deleted; unused audio muted",
+              "2+ cameras: synced sequence built; aa_multicam.py type A/B stated; --qc clean (speaker vs camera, no shot < 3 s, no flashes)",
+              "no silent waits: every stall told to the editor as STUCK / NEED YOU within 60 s"],
     "hook": ["hook is the most creative, highest-impact section; every visual lands on its word",
              "frame 1 of every comp shows content (no empty fade-in); something moves within the first 0.5 s",
-             "ae-smooth-animation easing on every key (no linear/default); reveals varied", "no shadows, no pops, no stamps/tilts/gimmicks",
+             "ae-smooth-animation easing on every key (no linear/default); reveals varied",
+             "AX.perfCheck = PERF ok (or HEAVY lines fixed with zero quality change) on every comp", "no shadows, no pops, no stamps/tilts/gimmicks",
              "graphics off the host's face (faces.json zone); no text overlaps another element", "fonts: aa_fonts.py passed",
              "built as approved in the HTML mockups; aa_still_check.py clean", "AA.snapCuts + AA.gfxCheck: opens on the host, no NEAR-MISS CUT (nothing a few frames off a cut), no host flash",
              "AX.designCheck = DESIGN OK on every comp: exact centring, text centred in its box, anchors centred, aligned edges, safe area, no overlaps (references/design-rules.md)",
@@ -38,8 +44,12 @@ HOUSE = {
              "aa_variety.py plan + --built = 0 issues: no repeated device / entrance / layout / motion recipe",
              "never the same words twice (title + caption)", "full-screen scenes cut back ~3 s after the last reveal",
              "built as approved in the HTML mockups; aa_still_check.py clean", "AA.snapCuts + AA.gfxCheck clean",
-             "assets real, origin logged in _axis/assets/sources.json", "editor's timeline changes kept (aa_diff.py)", "AA.offline() = 0"],
+             "assets real, origin logged in _axis/assets/sources.json",
+             "AX.perfCheck = PERF ok on every comp; client scene library checked first (aa_library.py list)", "editor's timeline changes kept (aa_diff.py)", "AA.offline() = 0"],
     "final": ["AA.qc(): 0 issues (flash clips, gaps, offline, stray disabled clips)", "AA.gfxCheck() clean; voice levelled (aa_level.py + AA.level)", "SFX: whoosh/hit/metal click only, NO pops, sparse and low",
+              "SFX picked by aa_sfx.py under the CLIENT's SFX rules; AA.sfxCheck reviewed",
+              "music: only where the kit says (Viewz: through the video, new track per section via aa_music.py, under the voice)",
+              "ALL audio still on the timeline (muted, never deleted)",
               "music only where the kit says; no captions unless asked", "stills checked: each graphic's first + last frame + 2 frames after",
               "nothing rendered/exported unless the editor asked", "HANDOVER.md current; newest _V saved via saveAs"],
     "export": ["aa_video_qc.py run on the EDITOR's export (Claude never rendered it), Premiere + AE closed",
@@ -92,6 +102,38 @@ ins = P.get("instructions") or []
 if ins and phase != "aroll" or ins and any(re.search(r"cut|pace|pacing|silence|pause|a-roll|aroll|word", i, re.I) for i in ins):
     lines += ["", "## Client instructions for this video (project.json, intake question 4) - override kit + house rules"]
     lines += ["- [ ] " + i + "  — proof: " for i in ins]
+if P.get("viewz"):
+    VZ = load(os.path.join(work(project), "viewz.json"), {}) or {}
+    need = VZ.get("disclaimer_required")
+    line = VZ.get("line") or "(run aa_viewz.py scan)"
+    viewz = {
+        "aroll": ["aa_viewz.py scan run on the final cut (claims: " + ("YES - hook disclaimer REQUIRED" if need else "none / not scanned yet") + "; hook end known)",
+                  "script followed, transcript where the client's words differ; no script line dropped unchecked; the hook keeps its setup line",
+                  "cut length reported against 15-18 min; framing (eye line) reported for the editor",
+                  "aa_viewz.py zooms block pasted into chat as printed (big heading, bold timecodes) - Claude added NO zooms",
+                  "no glitch / flash between A-roll cuts (AA.qc: 0 flash clips)"],
+        "hook": [("ONE disclaimer as the LAST line of the hook (not at the open, < 5 s, while it is said): \"" + line + "\" - AX.disclaimerCheck ok, Viewz style") if need else "no claims: no hook disclaimer (re-scan if the cut changed)",
+                 "opening visual grabs attention; TextEvo text animation on the hook", "intro roadmap: proper title, points MOSAIC-blurred",
+                 "client colors + typography from viewz-client-styles.md on every graphic", "light music from the intro; SFX on every graphic (AA.sfxCheck)",
+                 "aa_viewz.py check = OK"],
+        "body": ["roadmap at each section: proper title, covered points sharp, the rest MOSAIC-blurred",
+                 "NO repeated disclaimer on numbers (said once); CTA disclaimer at the start of the CTA if a platform / service is pushed",
+                 "client-provided B-roll / assets used; other B-roll accurate + copyright-free, sources logged",
+                 "music through the video, new track at almost every talking point; voice always clear", "every graphic has its SFX (AA.sfxCheck)",
+                 "client colors + typography on every graphic", "aa_viewz.py check = OK"],
+        "final": ["AA.viewzCheck({hookEnd, cta}) = VIEWZ TIMELINE OK (one hook disclaimer at the end of the hook, CTA one if needed, SFX on every graphic, qc + gfx clean)",
+                  "zoom-cut list repeated in the final report for the editor (aa_viewz.py zooms)", "music changes per section, never over the voice",
+                  "no glitches between cuts"],
+        "export": ["1080p, 25-30 Mbps (Render at Maximum Depth + Maximum Render Quality) - else tell the editor",
+                   "no flash / glitch / black frame at any cut (aa_video_qc)", "hook disclaimer readable at the end of the hook, said once",
+                   "every A-roll cut on the zoom list has the editor's zoom (report the ones without)"],
+    }
+    lines += ["", "## ✅ Viewz rules (references/viewz.md)"] + ["- [ ] " + c + "  — proof: " for c in viewz.get(phase, viewz["final"])]
+if P.get("proxies") and phase in ("aroll", "hook"):
+    lines += ["", "## Proxies (intake tick box)",
+              "- [ ] aa_proxies.py encode started in the background only AFTER the GPU work, when Premiere opened  — proof: ",
+              "- [ ] aa_proxies.py status = ALL DONE and AA.attachProxies(): 0 FAILED (else name the clips)  — proof: ",
+              "- [ ] editor told: press Toggle Proxies for playback; exports use full quality  — proof: "]
 lines += ["", f"## Action Axis checks ({phase})"] + ["- [ ] " + c + "  — proof: " for c in HOUSE.get(phase, HOUSE["final"])]
 dst = os.path.join(work(project, "qc"), f"checklist_{phase}.md")
 open(dst, "w", encoding="utf-8").write("\n".join(lines) + "\n")

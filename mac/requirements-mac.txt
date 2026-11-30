@@ -9,3 +9,4 @@ pillow
 certifi
 scipy
 fonttools
+keyring

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QC Live Share</title>
+<style>
+:root{--bg:#0f1012;--panel:#17181b;--panel2:#1f2125;--line:#2a2c31;--text:#e8e8ea;--dim:#8b8d94;--acc:#7c6cff;--red:#ff4d4f;--grn:#3ddc84;--yel:#ffd23f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px}
+h1{font-size:20px;margin:0 0 4px} .dim{color:var(--dim)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 14px;cursor:pointer;font:inherit}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff} button.bad{background:#3a1d20;border-color:#6b2a2f}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#link{flex:1;min-width:260px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:13px Consolas,monospace;color:var(--yel);word-break:break-all}
+#pick{position:relative;margin-top:10px;display:none;user-select:none}
+#pick video{width:100%;display:block;border-radius:6px;background:#000}
+#snap{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:6px;display:none;pointer-events:none}
+#box{position:absolute;border:2px solid var(--yel);background:rgba(255,210,63,.12);display:none;pointer-events:none}
+#prev{width:360px;max-width:100%;border-radius:6px;background:#000;display:block}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#555;margin-right:6px}
+.dot.on{background:var(--grn);box-shadow:0 0 8px var(--grn)} .dot.off{background:var(--red)}
+ol{margin:6px 0 0;padding-left:20px} li{margin:3px 0}
+</style>
+</head>
+<body>
+<main>
+  <div id="markbar" style="display:none;position:sticky;top:0;z-index:5;background:#ffd23f;color:#111;font-weight:600;padding:12px 16px;border-radius:8px;margin-bottom:10px">&#10003; Your whole screen is being shared. Keep Premiere in front. <span style="font-weight:400">Optional: drag a box around the Source / Program Monitor picture below to send only that (sharper for your lead).</span><div style="font-weight:400;margin-top:6px">Premiere not in the picture (only one screen)? Click <b>&#128248; Snapshot in 5 s</b>, switch to Premiere, wait 5 seconds, come back here and drag the box on the still picture.</div><div style="margin-top:8px"><button id="snapbtn2" style="background:#111;color:#ffd23f;border:0">&#128248; Snapshot in 5 s</button></div></div>
+  <h1>QC Live Share</h1>
+  <div class="dim">Your lead sees only the part of the screen you mark (the Program Monitor), with sound. Keep this tab open while they review.</div>
+
+  <div class="card">
+    <div class="row"><b>Share link</b><span id="state" class="dim">starting…</span></div>
+    <div class="row" style="margin-top:8px"><div id="link">making the link… (up to 20 s)</div><button id="copy" disabled>Copy</button><button id="retry" style="display:none">Try again</button></div>
+    <div class="row dim" style="margin-top:8px"><span><span id="sdot" class="dot"></span><span id="stxt">not streaming</span></span><span>· viewers: <b id="viewers">0</b></span></div>
+  </div>
+
+  <div class="card">
+    <b>1. Share your screen</b>
+    <ol class="dim">
+      <li>Click <b>Start capture</b>, pick the <b>Entire screen</b> tab and the screen where Premiere is.</li>
+      <li>Turn on <b>"Also share system audio"</b> so your lead hears the edit.</li>
+      <li>Keep the Program Monitor visible on that screen (not covered by other windows).</li>
+    </ol>
+    <div class="row" style="margin-top:10px"><button id="cap" class="pri">Start capture</button><span id="captxt" class="dim"></span>
+      <span class="dim" style="margin-left:auto">Quality <select id="q" style="background:#1f2125;color:#e8e8ea;border:1px solid #2a2c31;border-radius:6px;padding:4px">
+        <option value="700000">Low (slow internet)</option><option value="1200000" selected>Normal - 1.2 Mbit/s</option><option value="2500000">High - 2.5 Mbit/s</option><option value="4500000">Best - 4.5 Mbit/s</option></select></span></div>
+    <div class="dim" style="margin-top:6px">Pick a quality lower than your internet's <b>upload</b> speed.</div>
+    <div id="pick"><video id="full" muted playsinline autoplay></video><img id="snap" alt=""><div id="box"></div></div>
+  </div>
+
+  <div class="card">
+    <b>Sound</b> <span id="sndtxt" class="dim">- starts with the capture</span>
+    <div class="row" style="margin-top:8px">
+      <span class="dim">Sound from</span>
+      <select id="snd" style="background:#1f2125;color:#e8e8ea;border:1px solid #2a2c31;border-radius:6px;padding:4px;min-width:240px">
+        <option value="screen">Screen sound (Chrome's "Also share system audio")</option>
+      </select>
+      <button id="sndlist">Show sound devices</button>
+    </div>
+    <div class="dim" style="margin-top:8px;line-height:1.6">
+      No "Also share system audio" switch? It only shows on the <b>Entire screen</b> tab, in <b>Chrome or Edge</b>.<br>
+      Or pick <b>Stereo Mix</b> above. Not in the list? Windows: <b>Settings &gt; System &gt; Sound &gt; More sound settings &gt;
+      Recording</b> tab &gt; right-click &gt; <b>Show Disabled Devices</b> &gt; right-click <b>Stereo Mix</b> &gt; <b>Enable</b>, then click "Show sound devices" again.
+    </div>
+  </div>
+
+  <div class="card">
+    <b>2. Optional: share only part of the screen</b>
+    <div class="dim">Drag a box around the video picture in Premiere's Program Monitor (only the picture). It is remembered for next time.</div>
+    <div class="row" style="margin-top:10px"><button id="redo" disabled>Mark again</button><button id="wholebtn" disabled>Whole screen</button><button id="snapbtn" disabled>&#128248; Snapshot in 5 s</button><span id="croptxt" class="dim"></span></div>
+    <div style="margin-top:10px"><video id="prev" muted playsinline autoplay></video></div>
+  </div>
+
+  <div class="card row">
+    <button id="stop" class="bad">Stop sharing (link stops working)</button>
+    <span class="dim">Closing this tab also stops the stream.</span>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+let screen = null, cropped = null, crop = null, rec = null, gen = 0, worker = null, pushing = Promise.resolve(), stopped = false;
+let audioCtx = null, mixTrack = null, sentBytes = 0;
+try{ crop = JSON.parse(localStorage.getItem('qc_crop') || 'null'); const q = localStorage.getItem('qc_q'); if(q) document.querySelector('#q').value = q; }catch(e){}
+document.querySelector('#q').onchange = e => { try{ localStorage.setItem('qc_q', e.target.value); }catch(_){} if(rec && rec.state === 'recording') restart(); };
+
+// ---------- link + status ----------
+async function status(){
+  try{
+    const s = await fetch('/api/share/status').then(r => r.json());
+    if(!s.active){ $('#state').textContent = 'not sharing'; $('#link').textContent = 'Sharing is off.'; $('#copy').disabled = true; return; }
+    $('#state').textContent = s.error ? '⚠ ' + s.error : 'link is live';
+    $('#retry').style.display = (s.error && !s.url) ? '' : 'none';
+    if(s.url){ $('#link').textContent = s.url; $('#copy').disabled = false; }
+    $('#viewers').textContent = s.viewers.length ? s.viewers.length + ' (' + s.viewers.join(', ') + ')' : '0';
+  }catch(e){ $('#state').textContent = 'QC server not reachable'; }
+}
+$('#copy').onclick = async () => { await navigator.clipboard.writeText($('#link').textContent); $('#copy').textContent = 'Copied ✓'; setTimeout(() => $('#copy').textContent = 'Copy', 1500); };
+$('#retry').onclick = async () => { $('#retry').disabled = true; $('#link').textContent = 'making the link… (up to 20 s)';
+  await fetch('/api/share/start', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({app: 'premiere', open_sender: false, keep_app: true})}).catch(() => {});
+  $('#retry').disabled = false; status(); };
+setInterval(status, 2000); status();
+
+// ---------- capture ----------
+$('#cap').onclick = async () => {
+  try{
+    screen = await navigator.mediaDevices.getDisplayMedia({video: {frameRate: 25, cursor: 'never'}, audio: {suppressLocalAudioPlayback: false}, systemAudio: 'include', selfBrowserSurface: 'exclude', surfaceSwitching: 'include'});
+  }catch(e){ $('#captxt').textContent = 'Capture cancelled.'; return; }
+  makeAudio();   // inside the click, so the browser lets the audio mixer run
+  const vt = screen.getVideoTracks()[0];
+  vt.onended = () => { $('#captxt').textContent = 'Capture stopped.'; stopRec(); };
+  $('#captxt').textContent = screen.getAudioTracks().length ? 'Screen + sound ✓' : 'Screen ✓ (no sound - start again and turn on "share system audio")';
+  $('#full').srcObject = screen; $('#pick').style.display = 'block'; $('#redo').disabled = false;
+  $('#snapbtn').disabled = false; $('#snap').style.display = 'none'; $('#wholebtn').disabled = false;
+  const st = vt.getSettings(); window.SW = st.width; window.SH = st.height;
+  // reuse the saved box: same screen shape at another size (Chrome may scale the capture) -> scale the box
+  if(crop && crop.sw && Math.abs(crop.sw / crop.sh - st.width / st.height) < 0.02){
+    const k = st.width / crop.sw;
+    crop = {x: Math.round(crop.x * k), y: Math.round(crop.y * k), w: Math.round(crop.w * k), h: Math.round(crop.h * k), sw: st.width, sh: st.height};
+    try{ localStorage.setItem('qc_crop', JSON.stringify(crop)); }catch(e){}
+    startPipeline();
+  } else {
+    crop = {x: 0, y: 0, w: st.width, h: st.height, sw: st.width, sh: st.height, full: true};
+    startPipeline();
+  }
+  markBanner();
+};
+// drag a box on the full-screen preview
+let d0 = null;
+const fullRect = () => $('#full').getBoundingClientRect();
+$('#pick').addEventListener('pointerdown', e => { if(!screen) return; const r = fullRect(); d0 = [e.clientX - r.left, e.clientY - r.top]; $('#pick').setPointerCapture(e.pointerId); });
+$('#pick').addEventListener('pointermove', e => { if(!d0) return; const r = fullRect(), x = e.clientX - r.left, y = e.clientY - r.top, b = $('#box');
+  b.style.display = 'block'; b.style.left = Math.min(x, d0[0]) + 'px'; b.style.top = Math.min(y, d0[1]) + 'px'; b.style.width = Math.abs(x - d0[0]) + 'px'; b.style.height = Math.abs(y - d0[1]) + 'px'; });
+$('#pick').addEventListener('pointerup', e => { if(!d0) return; const r = fullRect(), k = window.SW / r.width;
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  const c = {x: Math.round(Math.min(x, d0[0]) * k), y: Math.round(Math.min(y, d0[1]) * k), w: Math.round(Math.abs(x - d0[0]) * k), h: Math.round(Math.abs(y - d0[1]) * k), sw: window.SW, sh: window.SH};
+  d0 = null; if(c.w < 80 || c.h < 45) return;
+  crop = c; try{ localStorage.setItem('qc_crop', JSON.stringify(crop)); }catch(e){}
+  markBanner();
+  setTimeout(() => { $('#snap').style.display = 'none'; document.title = 'QC Live Share'; }, 1500);
+  if(worker){ worker.postMessage({crop}); restart(); } else startPipeline();
+  showCrop(); });
+$('#snapbtn').onclick = () => snapshot($('#snapbtn'));
+$('#snapbtn2').onclick = () => snapshot($('#snapbtn2'));
+$('#wholebtn').onclick = () => {
+  if(!screen) return; const st = screen.getVideoTracks()[0].getSettings();
+  crop = {x: 0, y: 0, w: st.width, h: st.height, sw: st.width, sh: st.height, full: true};
+  try{ localStorage.removeItem('qc_crop'); }catch(e){}
+  $('#box').style.display = 'none';
+  if(worker){ worker.postMessage({crop}); restart(); } else startPipeline();
+  showCrop(); markBanner(); };
+$('#redo').onclick = () => { $('#pick').style.display = 'block'; $('#croptxt').textContent = 'Drag a new box on the screen picture above.'; };
+function showCrop(){ const b = $('#box'), r = fullRect(), k = r.width / window.SW;
+  b.style.display = 'block'; b.style.left = crop.x * k + 'px'; b.style.top = crop.y * k + 'px'; b.style.width = crop.w * k + 'px'; b.style.height = crop.h * k + 'px';
+  $('#croptxt').textContent = crop.full ? `Whole screen (${crop.w}×${crop.h}) ✓ - drag a box above to share only part` : `Area ${crop.w}×${crop.h} px ✓`; }
+
+// crop in a worker (keeps running when this tab is in the background)
+const WORKER_SRC = `
+// Crops each screen frame. When the screen does not change, Chrome sends NO frames, and the recorder
+// then has nothing to send (the lead sees a frozen picture and the stream restarts). So the last frame
+// is repeated about 6 times a second while the screen is still. All frames get one steady clock.
+let crop = null, last = null, lastWrite = 0, writer = null, chain = Promise.resolve();
+const now = () => Math.round(performance.now() * 1000);
+function put(frame) { chain = chain.then(() => writer.write(frame)).catch(() => {}); lastWrite = performance.now(); }
+setInterval(() => {
+  if (!writer || !last || performance.now() - lastWrite < 160) return;
+  try { put(new VideoFrame(last, { timestamp: now() })); } catch (e) {}
+}, 80);
+onmessage = async e => {
+  if (e.data.crop) { crop = e.data.crop; return; }
+  const reader = e.data.readable.getReader(); writer = e.data.writable.getWriter();
+  for (;;) {
+    const { value: f, done } = await reader.read();
+    if (done) break;
+    if (!crop) { f.close(); continue; }
+    try {
+      const W = f.codedWidth, H = f.codedHeight;
+      let x = Math.max(0, crop.x) & ~1, y = Math.max(0, crop.y) & ~1;
+      let w = Math.min(crop.w, W - x) & ~1, h = Math.min(crop.h, H - y) & ~1;
+      const nf = new VideoFrame(f, { visibleRect: { x, y, width: w, height: h }, displayWidth: w, displayHeight: h, timestamp: now() });
+      f.close();
+      if (last) last.close();
+      last = nf.clone();
+      put(nf);
+    } catch (err) { try { f.close(); } catch (e2) {} }
+  }
+};`;
+function startPipeline(){
+  if(cropped) return;
+  showCrop();
+  const vt = screen.getVideoTracks()[0];
+  const proc = new MediaStreamTrackProcessor({track: vt});
+  const gener = new MediaStreamTrackGenerator({kind: 'video'});
+  worker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], {type: 'text/javascript'})));
+  worker.postMessage({crop});
+  worker.postMessage({readable: proc.readable, writable: gener.writable}, [proc.readable, gener.writable]);
+  cropped = new MediaStream([gener, mixTrack]);
+  $('#prev').srcObject = new MediaStream([gener]);
+  startRec();
+}
+
+// ---------- sound: one continuous track ----------
+// Windows only delivers "system audio" while something is playing. A stream that starts in silence then has no
+// audio data, and the lead's browser waits for it (black picture, no sound). So the system sound is mixed with
+// digital silence: the audio track always runs, whether Premiere plays or not.
+function makeAudio(){
+  if(!audioCtx){
+    audioCtx = new AudioContext({sampleRate: 48000});
+    const dest = audioCtx.createMediaStreamDestination();
+    const silence = audioCtx.createConstantSource(); silence.offset.value = 0; silence.connect(dest); silence.start();
+    audioCtx.__dest = dest; mixTrack = dest.stream.getAudioTracks()[0];
+  }
+  audioCtx.resume();
+  if(screen && screen.getAudioTracks().length){
+    if(screenSrcNode){ try{ screenSrcNode.disconnect(); }catch(e){} }
+    screenSrcNode = audioCtx.createMediaStreamSource(new MediaStream(screen.getAudioTracks()));
+    if($('#snd').value === 'screen') screenSrcNode.connect(audioCtx.__dest);   // not connected to the speakers, so no echo
+  }
+  sndStatus();
+}
+
+// ---------- sound device instead of screen sound (e.g. Stereo Mix) ----------
+let devSrc = null, devStream = null, screenSrcNode = null;
+function sndStatus(){
+  const dev = $('#snd').value !== 'screen';
+  const scr = screen && screen.getAudioTracks().length;
+  $('#sndtxt').textContent = dev ? '- from ' + $('#snd').selectedOptions[0].textContent + ' ✓'
+    : scr ? '- screen sound ✓' : (screen ? '- ⚠ no sound: turn on "Also share system audio", or pick a sound device' : '- starts with the capture');
+  $('#sndtxt').style.color = (dev || scr) ? '' : (screen ? '#ffd23f' : '');
+}
+$('#sndlist').onclick = async () => {
+  try{ const t = await navigator.mediaDevices.getUserMedia({audio: true}); t.getTracks().forEach(x => x.stop()); }catch(e){ $('#sndtxt').textContent = '- sound devices blocked: allow the microphone permission for this page'; return; }
+  const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput');
+  const sel = $('#snd'), cur = sel.value;
+  sel.innerHTML = '<option value="screen">Screen sound (Chrome&#39;s "Also share system audio")</option>' +
+    devs.map(d => `<option value="${d.deviceId}">${(d.label || 'sound device').replace(/</g, '&lt;')}</option>`).join('');
+  const mix = devs.find(d => /stereo mix|what u hear|wave out|loopback|cable output/i.test(d.label));
+  sel.value = devs.some(d => d.deviceId === cur) ? cur : (mix && !(screen && screen.getAudioTracks().length) ? mix.deviceId : 'screen');
+  sel.onchange(); };
+$('#snd').onchange = async () => {
+  if(!audioCtx) makeAudio();
+  audioCtx.resume();
+  if(devSrc){ try{ devSrc.disconnect(); }catch(e){} devSrc = null; }
+  if(devStream){ devStream.getTracks().forEach(t => t.stop()); devStream = null; }
+  const id = $('#snd').value;
+  if(screenSrcNode){ try{ screenSrcNode.disconnect(); }catch(e){} if(id === 'screen') screenSrcNode.connect(audioCtx.__dest); }
+  if(id !== 'screen'){
+    try{
+      devStream = await navigator.mediaDevices.getUserMedia({audio: {deviceId: {exact: id}, echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
+      devSrc = audioCtx.createMediaStreamSource(devStream); devSrc.connect(audioCtx.__dest);
+    }catch(e){ $('#sndtxt').textContent = '- could not open that sound device'; return; }
+  }
+  sndStatus();
+};
+if(!window.MediaStreamTrackProcessor){ document.querySelector('main').insertAdjacentHTML('afterbegin', '<div class="card" style="border-color:#ff4d4f"><b>Open this page in Chrome or Edge.</b> This browser cannot share the Program Monitor. Copy this address into Chrome: <b>' + location.href + '</b></div>'); }
+
+// ---------- recording + upload ----------
+function mime(){ for(const m of ['video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9,opus']) if(MediaRecorder.isTypeSupported(m)) return m; return 'video/webm'; }
+const mseMime = m => m.replace(';codecs=', '; codecs="') + (m.includes('codecs') ? '"' : '');
+// one screen: take a still of the screen 5 s after the click, so the user can switch to Premiere meanwhile
+async function snapshot(btn){
+  if(!screen) return;
+  const label = btn.textContent;
+  for(let n = 5; n > 0; n--){ btn.textContent = 'Switch to Premiere now... ' + n; document.title = 'Snapshot in ' + n + ' s'; await new Promise(r => setTimeout(r, 1000)); }
+  try{
+    const bmp = await new ImageCapture(screen.getVideoTracks()[0]).grabFrame();
+    const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height; c.getContext('2d').drawImage(bmp, 0, 0);
+    $('#snap').src = c.toDataURL('image/jpeg', 0.85); $('#snap').style.display = 'block';
+    document.title = 'Snapshot taken - come back and drag the box';
+    $('#croptxt').textContent = 'Snapshot taken. Drag the box around the Program Monitor picture on it.';
+  }catch(e){ $('#croptxt').textContent = 'Snapshot failed: ' + e.name; }
+  btn.textContent = label; $('#pick').style.display = 'block'; $('#pick').scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+function markBanner(){
+  const need = !!screen && (!crop || crop.full);
+  $('#markbar').style.display = need ? 'block' : 'none';
+  $('#markbar').style.background = '#3ddc84';
+}
+// fetch that gives up after ms (one stuck upload must never block the stream)
+function fetchT(url, opts, ms){ const c = new AbortController(); const t = setTimeout(() => c.abort(), ms);
+  return fetch(url, Object.assign({}, opts, {signal: c.signal})).finally(() => clearTimeout(t)); }
+let lastData = 0, restarting = false, lastErr = '', chunks = 0, restarts = 0, superseded = false;
+const SID = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+async function startRec(){
+  if(stopped || !cropped) { restarting = false; return; }
+  try{
+    const mt = mime();
+    const g = (await fetchT('/share/newgen', {method: 'POST', body: JSON.stringify({mime: mseMime(mt), sid: SID})}, 8000).then(r => r.json())).gen;
+    gen = g; const myGen = g;
+    const r = new MediaRecorder(cropped, {mimeType: mt, videoBitsPerSecond: +$('#q').value, audioBitsPerSecond: 64000});
+    r.onerror = ev => { lastErr = 'recorder error: ' + ((ev.error && ev.error.name) || 'unknown'); };
+    r.ondataavailable = e => { if(!e.data.size) return; const blob = e.data; lastData = Date.now(); chunks++;
+      pushing = pushing.then(async () => {
+        try{
+          const res = await fetchT('/share/push?gen=' + myGen + '&sid=' + SID, {method: 'POST', body: blob}, 10000).then(x => x.json());
+          sentBytes += blob.size; setLive(true);
+          if(res.superseded){ beSuperseded(); return; }
+          if(res.restart && myGen === gen && rec === r) restart();
+          if(!res.active){ $('#stxt').textContent = 'sharing is off'; }
+        }catch(err){ lastErr = 'upload: ' + err.name; setLive(false); }
+      }); };
+    r.start(500);
+    rec = r; lastData = Date.now();
+  }catch(e){ lastErr = 'start: ' + e; rec = null; }
+  finally{ restarting = false; }
+}
+function beSuperseded(){
+  if(superseded) return; superseded = true; stopRec();
+  if(screen) screen.getTracks().forEach(t => t.stop());
+  document.querySelector('main').insertAdjacentHTML('afterbegin', '<div class="card" style="border-color:#ff4d4f;background:#3a1d20"><b>This share tab was replaced by a newer QC Live Share tab.</b> It stopped sharing. You can close this tab.</div>');
+  document.title = 'QC Live Share (replaced - close me)'; }
+function restart(){ if(restarting || superseded) return; restarting = true; restarts++; const old = rec; rec = null; try{ old && old.stop(); }catch(e){} startRec(); }
+function stopRec(){ try{ rec && rec.stop(); }catch(e){} rec = null; setLive(false); }
+// watchdog: no video out for 4 s (or no recorder) -> start a fresh recorder
+setInterval(() => {
+  if(stopped || superseded || !cropped || restarting) return;
+  const vt0 = screen && screen.getVideoTracks()[0];
+  if(!vt0 || vt0.readyState === 'ended') return;          // capture is over: wait for Start capture
+  if(!rec || Date.now() - lastData > 8000){ lastErr = 'no video for 8 s - restarted'; restart(); }
+}, 2000);
+// health report for the server (so problems can be seen without opening this tab)
+setInterval(() => {
+  if(!screen) return;
+  const vt = screen.getVideoTracks()[0];
+  const d = {sid: SID, superseded, rec: rec ? rec.state : 'none', chunks, restarts, last_data_s: lastData ? ((Date.now() - lastData) / 1000).toFixed(1) : null,
+    capture: vt ? vt.readyState : 'none', screen_audio: screen.getAudioTracks().length, crop: !!crop, mixer: audioCtx ? audioCtx.state : 'none',
+    sound_from: $('#snd').value === 'screen' ? 'screen' : 'device', hidden: document.hidden, sent_mb: +(sentBytes / 1048576).toFixed(1), error: lastErr};
+  fetchT('/share/diag', {method: 'POST', body: JSON.stringify(d)}, 4000).catch(() => {});
+  if(vt && vt.readyState === 'ended'){ $('#captxt').innerHTML = '<b style="color:#ff4d4f">Capture stopped (Chrome\u2019s "Stop sharing" bar?). Click Start capture again.</b>'; }
+}, 2000);
+function setLive(on){ $('#sdot').className = 'dot ' + (on ? 'on' : 'off');
+  $('#stxt').textContent = on ? `streaming your screen · sent ${(sentBytes / 1048576).toFixed(1)} MB` : 'not streaming'; }
+
+$('#stop').onclick = async () => {
+  stopped = true; stopRec();
+  if(screen) screen.getTracks().forEach(t => t.stop());
+  await fetch('/api/share/stop', {method: 'POST', body: '{}'});
+  status();
+};
+</script>
+</body>
+</html>

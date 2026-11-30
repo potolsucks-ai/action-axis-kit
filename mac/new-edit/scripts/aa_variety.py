@@ -20,15 +20,29 @@ import json
 import os
 import sys
 
-from aa_common import tc, work
+from aa_common import load, tc, work
 
 project = os.path.abspath(sys.argv[1])
 issues = []
+# recurring elements that are SUPPOSED to repeat (Viewz roadmap revisits, disclaimer card) are left out of every variety rule:
+# project.json "recurring_devices" (Viewz sets ["roadmap"]); disclaimer cues / DISCLAIMER* comps are always exempt
+P = load(os.path.join(work(project), "project.json"), {}) or {}
+RECUR = [str(x).lower() for x in (P.get("recurring_devices") or (["roadmap"] if P.get("viewz") else []))] + ["disclaimer"]
+
+
+def recurring(name_or_cue):
+    if isinstance(name_or_cue, dict):
+        if name_or_cue.get("disclaimer"):
+            return True
+        name_or_cue = " ".join(str(name_or_cue.get(k, "")) for k in ("device", "id"))
+    s = str(name_or_cue).lower()
+    return any(r in s for r in RECUR)
+
 
 if "--built" in sys.argv:
     path = sys.argv[sys.argv.index("--built") + 1]
     rows = json.load(open(path, encoding="utf-8"))
-    sets = [(r["name"], set(r["tokens"])) for r in rows]
+    sets = [(r["name"], set(r["tokens"])) for r in rows if not recurring(r["name"])]
 
     def jac(a, b):
         return len(a & b) / max(1, len(a | b))
@@ -58,7 +72,7 @@ else:
     path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(work(project), "cues.json")
     data = json.load(open(path, encoding="utf-8"))
     cues = data.get("cues", data) if isinstance(data, dict) else data
-    cues = sorted([c for c in cues if isinstance(c, dict)], key=lambda c: float(c.get("start", 0)))
+    cues = sorted([c for c in cues if isinstance(c, dict) and not recurring(c)], key=lambda c: float(c.get("start", 0)))
 
     def dev(c):
         return str(c.get("device") or c.get("tpl") or "?").lower()

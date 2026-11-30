@@ -1,6 +1,6 @@
 ---
 name: new-edit
-description: Action Axis start-to-finish edit pipeline for a new video project in Premiere Pro + After Effects. The editor gives a project folder and Claude runs everything - intake (3 questions + optional client instructions), client editor-kit pickup, Phase 1 A-roll cut on the GPU (2-cam sync with cam 2 as a disabled copy on V3, silences / fumbles / retakes out, fastest pacing), Phase 2 A-roll QC by re-transcribing the cut, Premiere build (optionally nested for footage swaps), Phase 3 hook (one approval stop), Phase 4 body animations, Phase 5 SFX + final QC for bad frames, Phase 6 GPU QC of the editor's rendered export (cut / silence / pause / audio issues are reported to the editor, never fixed by Claude). Use it whenever someone says /new-edit, "new project", "start this edit", "here is the project folder", "Action Axis", or hands over raw footage to be cut and animated - even without naming the skill.
+description: Action Axis start-to-finish edit pipeline for a new video project in Premiere Pro + After Effects. The editor gives a project folder and Claude runs everything - intake (3 questions + optional client instructions + Viewz project and proxies tick boxes), client editor-kit pickup, Phase 1 A-roll cut on the GPU (2-cam sync with cam 2 as a disabled copy on V3, silences / fumbles / retakes out, fastest pacing), Phase 2 A-roll QC by re-transcribing the cut, Premiere build (optionally nested for footage swaps), Phase 3 hook (one approval stop), Phase 4 body animations, Phase 5 SFX + final QC for bad frames, Phase 6 GPU QC of the editor's rendered export (cut / silence / pause / audio issues are reported to the editor, never fixed by Claude). Use it whenever someone says /new-edit, "new project", "start this edit", "here is the project folder", "Action Axis", or hands over raw footage to be cut and animated - even without naming the skill.
 ---
 
 # Action Axis: new edit
@@ -19,11 +19,11 @@ The editor gives a project folder, and you take it from raw footage to a finishe
    - Never use one identical reveal on every text: vary the style and values per element.
    - Nothing pops in without motion (exception: a kit that wants hard-cut captions).
    - If the skill isn't installed, run the kit's `install.ps1` again (it ships with the kit).
-3. **2-cam = three video tracks:**
-   - V1 = cam 1 with every cut.
-   - V2 = cam 2 **switched in on cuts**, enabled, whole sentences only, `aa_plan.py` picks them.
-   - V3 = cam 2 **un-switched full copy**, every cut, **disabled**, for the editor to pull other angles from.
-   - Never just disable the second camera, and never put cam 2 only on V3.
+3. **Multicam (2+ cameras) - two types, detected by `aa_multicam.py` (voices + faces), stated in the Phase 2 report:**
+   - **Type A - ONE person, several angles:** just angle changes, ON the A-roll cuts, so cuts feel smooth. Each angle holds >= 3.5 s, no A-B-A flashes. A cut too soon to change angle goes on the editor's zoom list.
+   - **Type B - several people, one camera per person:** the camera follows the speaker (`aa_speakers.py` labels every word): host talking -> host cam (even across cuts), a guest -> that guest's cam, back to host after; fast back-and-forth -> the wide/two-shot. Never timed or variety switches, never listening shots, never cutaways to hide jump cuts.
+   - **Layout:** every camera on its own video track with identical cuts; only the chosen angle is enabled (the editor switches with one click). First a full-length **synced sequence** (`<Title> SYNC`: every camera + every mic aligned by `aa_sync.py`, drift corrected) - the cut is built from it.
+   - **Keep all audio (rule 23).** QC before hand-off: camera vs speaker per word, shot lengths, flashes (`aa_multicam.py --qc`).
 4. **Zero dialogs, full automation.** A modal box ("save changes?", "project has been modified", locate file) stops everything, so prevent it:
    - **Premiere:** version with `AA.saveAs(path)` (Premiere writes the new `_V` file itself) and open with `AA.open(path)`; both save first. Call `AA.save()` after every step that changes the timeline.
    - **AE:** open, save and close with `aa_ae.jsx`: `AX.open`, `AX.saveAs`, `AX.close`, and wrap build code in `AX.run` (suppresses dialogs).
@@ -35,11 +35,16 @@ The editor gives a project folder, and you take it from raw footage to a finishe
      - (b) Every save is a saveAs to a NEW `_V` file. Never save the file the editor has open: if the editor is working in Premiere, write the next `_V` and tell them its name.
      - (c) Nothing else may write a `.prproj` (no Python, copies, restores or syncing). Keep projects out of OneDrive/Dropbox/Creative Cloud synced folders.
      - (d) One Premiere instance, one copy of each project open.
+   - **Dialogs are read, not guessed:** `aa_apps.py dialogs` screenshots every Adobe dialog and reads it with OCR (JSON: text, screenshot path). `aa_apps.py dialogs --auto` answers ONLY the known-safe ones: Crash Repair Options -> Continue; "save changes / has been modified" -> Cancel (then save a new _V). Unknown dialogs are never clicked: report their text + screenshot. Every launch and every script wait runs `--auto` by itself.
+   - **Never force-close Premiere or AE** (it makes the Crash Repair dialog appear next launch). Close with AA.quit / AX.quit / ae-quit (save to a new _V first); if the app is still open after 30 s, `aa_apps.py close premiere|ae` (= clicking the window X - tested, it works when a scripted quit is ignored); if it still will not close, tell the editor instead of killing it.
    - **When a step stalls or the bridge times out**, run `powershell -ExecutionPolicy Bypass -File "S\aa_dialogs.ps1" -Log "PROJ\_axis\dialogs.md"`. It lists every open Premiere/AE dialog with its exact text and buttons.
      - With `-Answer` it clicks only known-safe answers ("modified / changed outside" → Cancel, then `AA.save()` writes a new `_V`). Nothing is overwritten or lost.
      - Unknown dialogs are never clicked: tell the editor the exact text from the log.
 5. **No unasked extras.** No captions, music, zooms or crops unless the kit or the editor asks, even when the reference has them.
-6. **Stalls:** if an app gives no answer within ~60 s, tell the editor straight away (what is stuck, and which dialog to look for) instead of waiting or retrying in the background. On an unattended run, note it in HANDOVER and move to the next item.
+6. **STUCK = say it within 60 s, never wait 10-20 minutes** (editor rule). Every app wait is capped: `aa_apps.py` exits with code 2 and a `STUCK:` report (dialog text + screenshot) after 60 s; `AA.ae` returns `STUCK:` after 60 s.
+   - The moment you are stuck or need something (an app not answering, a dialog you may not answer, a missing font / file / permission, an approval), write one line in chat starting **`STUCK:`** or **`NEED YOU:`** with what, why and exactly what the editor should do - then carry on with any other work that does not depend on it. Also put it in HANDOVER (the Slack status line picks it up).
+   - Never sleep-and-retry in silence. Never poll for more than 60 s without telling the editor.
+   - The Premiere MCP tool can report "MCP Bridge is not running" on a LONG script call while the script is still running. Before calling it stuck: `aa_apps.py wait-bridge 60` (heartbeat + scriptOkAt) and check the script's result file.
 7. **Unattended by default.** `project.json` → `"unattended": true` unless the editor says they are watching.
    - Unattended: nothing waits on a person except the mockup approval. Errors and stalls go into HANDOVER, the item is skipped, and the work continues.
    - Watching: stop and report instead.
@@ -80,6 +85,9 @@ The editor gives a project folder, and you take it from raw footage to a finishe
     - Check every mockup against them before the approval stop, and every built scene before the phase report.
     - `aa_checklist.py` lists each one as a check: a `[!]` fail is fixed, never just reported.
 18. **Known traps from real runs:**
+    - ExtendScript is ES3: never name a variable `native`, `class`, `int`, `char`, `enum`, `final`... (reserved words break the whole file); no function declarations inside if/for blocks (use `var f = function`).
+    - On Windows, `attachProxy` and `changeMediaPath` need BACKSLASH paths (forward slashes silently return false) - use the kit's AA.attachProxies / AA.relink.
+    - Write test / helper .jsx files with the Write tool, not shell heredocs or printf (they turn `\n` into real line breaks -> "Unterminated string constant").
     - Never call `app.project.save()` from a script: it hangs Premiere. `AA.save()` does a saveAs to the next `_V`.
     - Run AE scripts with `AA.ae(...)` (BridgeTalk from Premiere). `AfterFX -r` only runs a script when that same call starts AE; an AE that is already open ignores it, so `aa_apps.py ae-*` is only the fallback when Premiere is closed and AE is too.
     - Never use the MCP `add_to_timeline_batch` with `linkAudio:false`: it deletes the overwritten audio clip and floors in-points a frame. Use `aa_build.jsx`.
@@ -93,6 +101,21 @@ The editor gives a project folder, and you take it from raw footage to a finishe
     - Use `AX.centerIn(layer, comp, "x"|"y"|"xy")` and `AX.centerAnchor(layer)` instead of placing by eye.
     - **Gate:** `AX.designCheck(comp)` on every comp must say **DESIGN OK** before the comp is saved, imported or shown. It runs `AX.startCheck` (content on frame 0), `AX.layoutCheck` (centring, box padding, near-miss alignment, safe area, overlaps, spacing, anchors) and `AX.textKeyCheck`. Fix every line and re-run; elements it cannot measure (3D / rotated) are checked on the still by eye.
 
+21. **Viewz project (tick box ticked): Viewz's own rules are hard rules.** Read `references/viewz.md` (from Viewz's general editing rules, Disclaimer doc and Client Style Guidelines) at the intake, and open its example images in `references/viewz/`.
+    - **Client style FIRST (at the intake):** `aa_viewz.py client "PROJ"` (add `"Name"` if it can't match) loads the client's section of the Viewz Client Style Guidelines into `_axis/viewz_client.md` and `project.json` (brand colors + fonts, disclaimer line, music, SFX, pace, captions rule, zoom / whoosh bans, edit reference). **Read that file in full. The client's section beats the general Viewz rules** (e.g. Kieran / Luke / Phil: captions only in the intro, static text after it, no zoom punches or whooshes; Luke and Markets XYZ: no whooshes / hits, only their own SFX; Markets XYZ: their Risk Disclosure; Ant: "Results vary and are not guaranteed."). Missing colors / fonts in the guide → use the client kit. Run `aa_fonts.py` on the fonts.
+    - **Cuts:** script first, but follow the transcript when the client's words differ; never drop script lines without checking; the hook keeps its setup line; target 15-18 min (report, never pad).
+    - **Disclaimer (Viewz Disclaimer doc):** `aa_viewz.py scan "PROJ"` after Phase 2. With income / results / trading claims, ONE disclaimer as the **last line of the hook** (after the setup line, before talking point #1), **never at the open**, under 5 s, shown while the client says it if he does - plus one at the **start of the CTA** when a platform / service is pushed. Never repeated on every number. Lines by topic (income / trading / tax / sponsor wording). Build with `AX.disclaimer(comp, {kind: "hook"|"cta", text})` (Viewz style: smoked box, red DISCLAIMER label, white line with drop shadow, fades); `AX.disclaimerCheck` ok. Name the comps `DISCLAIMER_HOOK` / `DISCLAIMER_CTA`.
+    - **Roadmap:** every video has one, with a **proper title** (not "7 reasons") and numbered points **MOSAIC-blurred** (ADBE Mosaic, never a normal blur) until each is revealed; it returns at each section. Exempt from the variety gate.
+    - **Hook:** the opening visual grabs attention like a short; TextEvo text animation on the hook (`references/viewz/hook_text_example.png`).
+    - **B-roll:** accurate; client-provided B-roll / assets MUST be used; otherwise copyright-free (YouTube search by the specific name), sources logged.
+    - **Music + SFX:** light music in the intro and through the whole video, **new track at almost every talking point / section** (overrides "music only where the kit says"); light SFX throughout (`AA.sfxCheck()` = 0 graphics without SFX); the voice always clear on top.
+    - **Smooth A-roll cuts = zooms, done by the EDITOR, never by you.** `aa_viewz.py zooms "PROJ"` → paste its block into chat exactly as printed (big heading, bold timecodes) at the end of Phase 2 and again in the final report. Framing (eye line on the upper third) is reported by `aa_viewz.py check` for the editor; never crop.
+    - **Render (editor):** 1080p, Render at Maximum Depth + Maximum Render Quality, 25-30 Mbps - checked in export QC.
+    - Gates: `aa_viewz.py check "PROJ"` = OK before the mockups; `AA.viewzCheck({hookEnd: <viewz.json hook_end>, cta: <true if a CTA disclaimer is needed>})` = VIEWZ TIMELINE OK in Phase 5. The checklists include every rule.
+
+22. **Playback performance with ZERO effect on the final picture** (editor: "the project gets heavier, we can't play it back"). Every comp: `AX.perfCheck(comp, {seqW, seqH})` - it sets preview resolution Half/Quarter (preview only) and reports the rest: build at sequence size, right-size images with `aa_imgfit.py --max <px>` (2x their largest on-screen size, animated scale included), bake time-based expressions on many layers with `AX.bakeExpressions(comp)` (pixel-identical; layers with motion blur are left live), precompose static parts, one small .aep per group. NEVER lower motion-blur samples, never swap Gaussian for Fast Box, never turn off DOF / 3D - those change the look.
+23. **Keep ALL audio, always** (editor rule). Never delete an audio clip, track or channel - not in the synced sequence, the cut or the multicam build. Every camera's audio and every mic stays on the timeline; the unused ones are MUTED (track mute / clip disabled); multi-channel files keep every channel; every cut is applied to all audio tracks identically.
+
 ## Step 0: Start
 1. If a `caveman` skill is available (`caveman:caveman` or `caveman`), invoke it first. Otherwise keep every reply short and direct anyway.
 2. Resume check: if `PROJ\_axis\HANDOVER.md` exists, read it and continue from the phase it names. Do not start over.
@@ -105,10 +128,12 @@ The editor gives a project folder, and you take it from raw footage to a finishe
 ## Step 1: Intake (one message, then no more questions until the mockups)
 Ask these together, with the AskUserQuestion tool if you have it:
 1. **4K or 1080p sequence?** 4K = 3840×2160, 1080p = 1920×1080. For a 9:16 job, use 2160×3840 or 1080×1920.
-2. **Will the footage be swapped later** (re-graded, enhanced, or replaced by the editor)? If yes, the A-roll is **nested**: cuts live in `A-ROLL` and `Main` holds it, so a swap inside `A-ROLL` updates everything.
+2. **Will the footage be swapped later** (re-graded, enhanced, or replaced by the editor)? If yes, the A-roll is **nested**: cuts live in `A-ROLL` and `<Title>` (the video-title sequence) holds it, so a swap inside `A-ROLL` updates everything.
 3. **Reference video?** A file or link to match for style and pacing, or "none".
 4. **Extra client instructions? (optional)** Anything the client asked for on THIS video: notes, a brief, a message, a doc or a link. "None" is a fine answer.
 5. *(Only if no kit matched)* **Which client / brand?**
+6. **☐ Viewz project?** A tick box (AskUserQuestion, multiSelect, one option "Viewz project"; unticked = no). Ticked → `project.json` → `"viewz": true`, `"recurring_devices": ["roadmap"]`, and every rule in `references/viewz.md` applies (ground rule 21). Right after the intake run `aa_viewz.py client "PROJ"`.
+7. **☑ Make proxies?** Yes by default (option "Yes, make proxies (Recommended)" / "No - rush job"). Yes → `project.json` → `"proxies": true`; "No" → `false` and the proxy step is skipped completely. (Questions 6 and 7 can be one AskUserQuestion call with two questions.)
 
 **Client instructions (question 4) are hard rules for this video.**
 - Save them word for word in `_axis/instructions.md` and as a list in `project.json` → `"instructions": ["...", "..."]` (one rule per item, in the client's words). A file or link: read it and copy the rules out of it.
@@ -116,10 +141,13 @@ Ask these together, with the AskUserQuestion tool if you have it:
 - `aa_checklist.py` turns every instruction into a check in every phase checklist. Mockups, hook and body are checked against them.
 - If an instruction is unclear or impossible, ask the editor in the same intake message, never mid-run.
 
-If the editor skips one, use the default and write it in HANDOVER: the default is 1080p, not nested, no reference, no extra instructions, unattended. Everything else you detect yourself: fps, number of angles, drop-frame timecode, vertical clips, language. Do not ask about those.
+If the editor skips one, use the default and write it in HANDOVER: the default is 1080p, not nested, no reference, no extra instructions, not a Viewz project, proxies ON, unattended. Everything else you detect yourself: fps, number of angles, drop-frame timecode, vertical clips, language. Do not ask about those.
 
 Right after the intake:
 - `aa_backup.py "PROJ" start`.
+- **Footage pre-flight:** `aa_preflight.py "PROJ"` (VFR phone clips, corrupt / truncated files, no / low / clipped audio, frame-rate and resolution mismatches). Tell the editor every HIGH item NOW in one short list (with the exact fix it prints), not hours later.
+- **Status for the editor's Slack (if they set it up):** `aa_status.py watch "PROJ"` (silent, posts from their own account, one message per project that updates). Skip if `aa_status.py status` says it is not set up or project.json has `"slack": false`.
+- **Offline media:** if the folder has a .prproj with offline clips, in Premiere `AA.offlineList("PROJ/_axis/offline.tsv")`, then `aa_relink.py "PROJ"`, then `$.evalFile("PROJ/_axis/relink.jsx"); AA.relink()`; report what is still missing.
 - `aa_fonts.py "PROJ"`. If a font needs fixing, tell the editor now, while the GPU phases run, so it is fixed before Phase 3.
 - `aa_sop.py extract "PROJ"`. Read `_axis/sop.txt` and write `_axis/banned.json`: `{"banned": [{"pattern": "pounds?", "why": "USD only"}], "checks": ["..."]}`. An SOP overrides the reference and the house rules. Its checks join every QC checklist.
 - Project names: `<Name>` = the project folder name (no spaces).
@@ -131,7 +159,7 @@ Right after the intake:
    - `python "S\aa_apps.py" status`.
    - AE running: from Premiere, run `AA.ae('$.evalFile("S/aa_ae.jsx"); AX.quit();')`. If Premiere is closed, use `aa_apps.py ae-quit`.
    - Premiere running: via the bridge, `AA.quit()`, then `aa_apps.py wait-exit premiere`.
-   - If an app won't exit within 90 s, a dialog is open: say so in one line and wait for that app only.
+   - If an app won't exit within 30 s: `aa_apps.py close <app>` (the window X). Still open = a dialog or a long save: `aa_apps.py dialogs`, then STUCK line to the editor (never force-close).
    - Then `python "S\aa_env.py" --gpu-phase` must print READY. FIX lines tell you what is missing; install Python packages yourself.
 2. `aa_probe.py`: read the summary and `_axis/project.json`.
    - **2 angles:** `roles.cam2` holds the second camera. **1 angle:** `cam2` is empty and the build is the regular single-camera one.
@@ -153,19 +181,29 @@ Right after the intake:
    - `aa_autofix.py`: CPU, seconds, no review. It loops check → fix until clean: cuts through speech (HOT IN/OUT), clipped or missing kept words, and pauses ≥ 0.25 s inside a clip or across a join. Whatever cannot be fixed stays on the safe side (a word is never removed to win a pause) and is listed in `_axis/autofix_report.txt`. Exit 1 with items left is normal; note them in HANDOVER and move on.
    - The editor does not review the cut. Never stop to ask about cut points.
 
+**Sequence name = the video's title, never "Main"** (editor rule). After transcription: `aa_title.py find "PROJ"` - use the script's title if there is one, else write one from the transcript (<= 70 characters, the client's own words, no emojis), then `aa_title.py set "PROJ" "<Title>"`. Every sequence the kit makes is named from it (`<Title>`, `<Title> SYNC`, `<Title> Hook`).
+
 ## Phase 2: A-roll QC (GPU), then build in Premiere
 1. `aa_qa.py` rebuilds the cut's audio exactly as the timeline will play it, re-transcribes it, and reports REPEAT / RESTART / FILLER / MISSING / CLIPPED / MUSH?. Each issue comes with a ready `edits.json` line. CLIPPED is checked on the aligned source word edges, so it is real. MUSH? is a hint only.
    - Fix real issues: edits.json → `aa_cut.py` → `aa_tighten.py` → `aa_autofix.py` → `aa_qa.py` (never skip tighten + autofix after a re-cut, or the cut loses its audio timing). Loop until it exits 0, or until only false positives remain; list those in HANDOVER. Stop after about 6 loops and report whatever is still left.
    - It also writes `_axis/cut_words.txt`: the final words on the **sequence clock**. Phases 3–5 time everything from it.
 2. `aa_plan.py` writes `_axis/plan.jsx`.
-3. While the GPU is still free: `aa_faces.py "PROJ"` writes the face-safe zones per camera.
+3. While the GPU is still free: `aa_faces.py "PROJ"` writes the face-safe zones per camera. 2+ cameras: `aa_speakers.py "PROJ"` (who speaks each word), `aa_multicam.py "PROJ"` (type A / B, camera = person, angle plan, live vs muted audio, synced layout) and `aa_colormatch.py "PROJ"` (camera colour differences + suggested Lumetri values - REPORT ONLY, the editor grades).
 4. Open the apps and make the projects yourself:
    - `aa_apps.py premiere "<newest .prproj>"`, or `aa_apps.py premiere` with no argument when there is none.
    - Then call `verify_premiere_connection`.
    - No project yet: `AA.newProject("PROJ/<Name>_V1.prproj")`. It creates the bins `_AXIS footage`, `_AE_GFX`, `_SFX`, `_MUSIC` and `_TRASH`.
    - Existing project: `AA.open(path)`, then `AA.saveAs(<next _V>)`.
+   - **Proxies (`"proxies": true`), started HERE - the moment Premiere is open, never earlier** (the GPU phases above run with Premiere closed and must finish first):
+     - `aa_proxies.py plan "PROJ"`, then start `aa_proxies.py encode "PROJ"` **in the background** (Bash `run_in_background`) and carry on with the build and the mockups - it runs on the CPU at low priority, so Premiere stays smooth.
+     - Quarter of the displayed resolution (4K → 960×540, 1080p → 480×270, vertical → 270×480), each proxy matched to its clip (frame rate, audio channels, rotation, timecode) into `PROJ/Proxies/`.
+     - As soon as the build's media is in the project, and again when the encode finishes: `aa_proxies.py status "PROJ"`, then in Premiere `$.evalFile("PROJ/_axis/proxies_attach.jsx"); $.evalFile("S/aa_build.jsx"); AA.attachProxies()` → `AA.save()`. Safe to repeat; it attaches only what is finished and new.
+     - Tell the editor in the phase report: "Proxies are attached - press **Toggle Proxies** in the Program Monitor for smooth playback; exports always use the full-quality footage." Report any FAILED / cannot-take-a-proxy clips by name.
+     - Never start proxies before Phase 2's GPU work is done, and never run a GPU script (aa_qa, aa_video_qc...) while an encode is still running.
    - AE: `AA.ae('$.evalFile("S/aa_ae.jsx"); AX.newProject("PROJ/AE/<Name>_V1.aep");')` from Premiere. The fallback is `aa_apps.py ae-new ...`.
    - Run the build through the Premiere MCP script tool (use `search_tools` to find the ExtendScript/eval tool). Each call starts with `$.evalFile("PROJ/_axis/plan.jsx"); $.evalFile("S/aa_build.jsx");`, followed by:
+     - **2+ cameras (multicam):** instead of the V1/V2/V3 plan, after `aa_speakers.py` + `aa_multicam.py`: `$.evalFile("PROJ/_axis/multicam.jsx"); $.evalFile("S/aa_build.jsx"); AA.buildSynced("<Title> SYNC")`, then `AA.applyAngles("<Title>", 0, 80)` and the next ranges it prints until "all placed" (it then enables only the planned angle and live audio, keeps everything else off / muted). Then `AA.snapshot(...)` and `aa_multicam.py "PROJ" --qc <snapshot>` must show camera-on-speaker >= 95 % (type B), 0 shots under 3 s, 0 A-B-A, audio miss 0 / wrong 0. Look at `_axis/mc_stills/*.jpg` when the report says ASSUMED and fix roles in `project.json` "multicam" before building. Tested 2026-11-30 in real Premiere (3 cams + 2 lavs).
+     - Single camera: the regular plan below.
      - `AA.setup()`
      - `AA.place(0, 60)`, `AA.place(60, 120)`, … until it says "all placed"
      - `AA.finish()`, which disables cam 2, mutes the camera audio when a voice file exists, scales to frame, and nests if asked
@@ -188,12 +226,16 @@ Right after the intake:
    - If crossfades report FAILED on the first project, check one cut by hand and fix the QE call before the next project.
    - Per-project angle rules (lines that must stay on cam 1, lines that should cut to cam 2) go in `project.json` → `"angles": {"share": 0.3, "front_only": [...], "side_cues": [...]}`. Then re-run `aa_plan.py`.
 
+- **Viewz project:** now run `aa_viewz.py scan "PROJ"` (say its disclaimer WARNING, line and hook end in chat; if the hook end is unknown, find the end of the setup line and set `project.json` → `"hook_end"`) and `aa_viewz.py zooms "PROJ"`, and paste the zoom block into the Phase 2 report exactly as printed, with the cut length and framing lines from `aa_viewz.py check`.
+
 ## Scene mockups (the one stop: before any hook or animation is built)
 Nothing goes into After Effects until the editor has approved these.
+0. **Client scene library first:** `aa_library.py list "PROJ"` - looks this client already APPROVED (roadmap, disclaimer, title card...). Start those scenes from the approved comp (`AX.importFromLibrary(<aep>)`), new content, motion still varied.
 1. Plan every scene, hook and body, in `_axis/cues.json` from `cut_words.txt`: `{id, start (sequence s), end, line, idea, visual, device, entrance, camera, layout, text, kind: "full"|"overlay"}`. A cue may start anywhere on its word, but a start or end within ~15 frames of an A-roll cut goes EXACTLY on that cut. Scenes open after the host's first shot: never at frame 1.
    - Only important lines and eyes-down moments. Front-load the first 3 minutes, and follow the kit's density rule.
    - Each visual is practical and literal. Pitch 2–3 hook concepts to yourself and keep the strongest.
    - `aa_variety.py "PROJ"` must report 0 issues.
+   - Viewz project: plan the hook disclaimer (and CTA disclaimer if needed), the roadmaps (proper title, `"blur": "mosaic"`) and music changes per section (ground rule 21); `aa_viewz.py check "PROJ"` must say OK.
 2. Get the real assets the scenes need:
    - Official brand kit first (WebSearch), then `aa_assets.py logo "PROJ" "HubSpot"`.
    - Photos and screenshots: `aa_assets.py fetch "PROJ" <url> --name x --source "why it is legitimate"`. It rejects web pages and Cloudflare screens and logs every origin.
@@ -209,7 +251,7 @@ Nothing goes into After Effects until the editor has approved these.
    - The kit's brand still wins on colour and fonts.
 2. Read the first ~60 s of `cut_words.txt`.
    - If the opening is weak, pick the strongest line(s) for a cold open. Put them in `cut.json` → `"hook"` (source in/out), then re-run `aa_autofix.py`, `aa_qa.py` and `aa_plan.py`.
-   - Rebuild into a new sequence name (`seq.name` → `Main_V2`) while the timeline is still bare.
+   - Rebuild into a new sequence name (`seq.name` → `<Title> V2`) while the timeline is still bare.
 3. Build the hook scenes exactly as approved in the mockups. This is the most creative, highest-impact animation in the video: fast, tight, practical, and on the words.
 4. Build it in After Effects:
    - Invoke **`ae-smooth-animation`** first (ground rule 2), plus any other installed `ae-*` motion skills that fit the concept.
@@ -229,6 +271,7 @@ Nothing goes into After Effects until the editor has approved these.
    - Place from V4 up, run the hard timeline checks, then `AA.saveAs` a new `_V` after each batch.
 
 ## Hard graphics checks (every batch; a fail is fixed before moving on)
+- **Performance gate, in AE, every comp:** `AX.perfCheck(comp, {seqW, seqH})` = `PERF ok` or every HEAVY line fixed the zero-quality-change way (ground rule 22).
 - **Design gate, in AE, every comp:** `AX.designCheck(comp)` = DESIGN OK (ground rule 20), then after the batch `AX.fingerprints(...)` + `aa_variety.py "PROJ" --built ...` = 0 issues (ground rule 16).
 - **Stills, before importing:** in AE, `AX.qcFrames(comp, "PROJ/_axis/qc/stills")` for each comp (keep the project open until the PNGs exist), then `aa_still_check.py "PROJ" "PROJ/_axis/qc/stills"`. It fails an empty first frame and overlays over the host's face (needs `faces.json`).
 - **Timeline, after placing:** `AA.snapCuts({frames: 15})`, then `AA.gfxCheck()`. Graphics do NOT have to start on a cut, but one that starts or ends a few frames off a cut (editor's example: an adjustment layer starting 3 frames after the cut into the next clip) reads as a cut error, so it goes exactly onto the cut. `AA.gfxCheck` fails every such NEAR-MISS CUT within 15 frames, on every track above V1 (graphics, adjustment layers, B-roll). `AA.gfxCheck` fails a video that opens on a graphic and any host flash under 10 frames between graphics. Read anything marked NEEDS A LOOK. Also run `AA.snapCuts` after `AA.follow`.
@@ -236,9 +279,10 @@ Nothing goes into After Effects until the editor has approved these.
 ## Phase 5: SFX and final QC
 1. SFX:
    - The library is the kit's SFX folder. If there is none, ask the editor once for a folder and save it as `sfx_dir` in `%USERPROFILE%\.claude\action-axis.json`.
-   - One cue per visual move: whoosh on the move, hit on the landing, metal click on cards. **No pops.** Use the audio tracks after the A-roll's.
-   - Add music only where the kit says.
-2. Timeline QC: `AA.qc()` (same evalFile prefix) checks for flash clips, V1 gaps, offline media and stray disabled clips, and `AA.gfxCheck()` repeats the hard checks now that editing is done. `aa_sop.py scan "PROJ"` must still be clean. Fix everything they find.
+   - **SFX picked by ear, by the client's rules:** `aa_sfx.py "PROJ" "<sfx folder>"` (earshot ranks the library per sound type; the client's SFX line wins - e.g. Luke = UI ticks only, Markets XYZ = soft clicks, Kieran / Mark = pen / marker on paper, Ant = Shopify ding on revenue; never pops, never Deep_Mini_Whoosh_2), then in Premiere `$.evalFile("PROJ/_axis/sfx.jsx"); AA.placeAudio()` and `AA.sfxCheck()`.
+   - **Music:** only where the kit says - except Viewz projects (music through the whole video, a new track at almost every talking point). `aa_music.py "PROJ" "<music folder>"` picks tracks by ear for the client's mood (viewz_rules.music / kit.json "music"), one per section, -26 dB under the voice with 1.5 s fades, then `$.evalFile("PROJ/_axis/music.jsx"); AA.placeAudio()`. Export QC checks music vs voice.
+2. Viewz project: `AA.viewzCheck({hookEnd, cta})` must say VIEWZ TIMELINE OK, then paste `aa_viewz.py zooms "PROJ"` into the final report.
+   Timeline QC: `AA.qc()` (same evalFile prefix) checks for flash clips, V1 gaps, offline media and stray disabled clips, and `AA.gfxCheck()` repeats the hard checks now that editing is done. `aa_sop.py scan "PROJ"` must still be clean. Fix everything they find.
 3. Frame QC without rendering (ground rule 1):
    - `AA.offline()` must report 0.
    - Grab stills from the Premiere timeline at every graphic's first frame, its last frame, and 2 frames after it ends. Look for an empty first frame, a host flash between graphics, overlaps, and anything over the face.
@@ -253,7 +297,7 @@ Nothing goes into After Effects until the editor has approved these.
 
 ## Phase 6: Export QC of the rendered file (last step; cuts and audio are REPORT ONLY)
 Runs once, after every phase is done and the Phase 5 report is out. Ground rule 1 still stands: Claude never renders.
-1. Ask the editor to export the final `Main` with their usual settings and send the file path. Unattended: set HANDOVER phase = "waiting for the export for QC" and stop here. Do not render it yourself.
+1. Ask the editor to export the final sequence (named after the video title) with their usual settings (Viewz projects: the installed preset "Viewz H.264 1080p 25-30 Mbps" + tick Use Maximum Render Quality) and send the file path. Unattended: set HANDOVER phase = "waiting for the export for QC" and stop here. Do not render it yourself.
 2. Close Premiere and AE yourself, the same way as Phase 1 step 1 (the QC refuses to run while they are open).
 3. `python "S\aa_video_qc.py" "<export>" --out "PROJ\_axis\qc\export"` (about 45 s per 9 min on the GPU). It writes `report.txt`, `report.html` and `stills\`, with every issue tagged `editor` or `graphics`.
 4. Open every HIGH and MED still or waveform yourself. It is a detector, not a verdict: drop false positives, and say why for each one.
@@ -268,10 +312,10 @@ Runs once, after every phase is done and the Phase 5 report is out. Ground rule 
 
 ## Opening Premiere and the MCP bridge (always yourself)
 Never ask the editor to open Premiere, a project or the MCP panel.
-- `aa_apps.py premiere "<newest .prproj>"`, or with no file for a new project. It turns on the panel's auto-start and launches Premiere; the panel loads and its bridge starts with no clicks.
-- Premiere takes about 30 s to come up, so wait until `%TEMP%\premiere-mcp-bridge\bridge-heartbeat.json` is fresh, then call `verify_premiere_connection`. Call it too early and it times out.
-- If Premiere is already open, use `AA.open(path)`, or `AA.newProject(path)` for a new one.
-- Only if the heartbeat never appears within 2 minutes, tell the editor what failed.
+- `aa_apps.py premiere ["<newest .prproj>"]`: ALWAYS starts Premiere EMPTY (a project on the command line can open behind a dialog before the bridge loads), clears known-safe startup dialogs (Crash Repair -> Continue), waits until the bridge heartbeat says started AND Premiere's scripting answered, then prints `MCP bridge is UP` and the `AA.open(path)` to run. Exit code 2 = STUCK: tell the editor at once (it prints the dialog text / screenshot and the fix: Window > Extensions > MCP Bridge once).
+- Then `verify_premiere_connection`, then `AA.open(path)` or `AA.newProject(path)`.
+- If Premiere is already open: `aa_apps.py wait-bridge`, then `AA.open(path)`.
+- **Proxies:** when `"proxies": true`, start `aa_proxies.py encode` in the background right after the build's media is imported (see Phase 2), then `AA.attachProxies()`.
 
 ## When the A-roll changes after graphics exist (insert, removal, trim)
 1. Have a snapshot from before the change, take one after (`AA.snapshot`), and run `aa_follow.py "PROJ" <before.tsv> <after.tsv>`. Read `_axis/follow_review.txt`.
@@ -287,7 +331,10 @@ Never ask the editor to open Premiere, a project or the MCP panel.
 ## Revisions (client notes)
 1. `aa_backup.py "PROJ" rev<N>_before`.
 2. `aa_notes.py "PROJ" "<notes.pdf>"`. Read `notes.txt` **and look at every page image** (Frame.io drawings live only there).
+   - Notes left in Premiere with the **QC Review** panel need no copy-paste: `aa_review_notes.py "PROJ" --open-only` lists them with timecodes.
 3. Snapshot and diff, then apply **exactly** what each note asks and nothing more. Tick each note off in `notes.txt`.
+   - Then `AA.snapshot` the result and `aa_changes.py "PROJ" <before.tsv> <after.tsv> --notes notes.txt` writes the **what-changed sheet** (before / after stills of every changed spot, matched to the notes) - give the editor its path.
+   - Scenes the client approved without notes: `AX.saveToLibrary([...], "<library>/<entry>.aep")` + `aa_library.py add` so the next video starts from them.
 4. Every note that is a lasting preference becomes a kit rule: `aa_kit_note.py "<kit>" --rule "..." --quote "<client words>" --video "<title>" --zip`.
 5. Then send the new kit zip to the other editors.
 

@@ -25,6 +25,12 @@ cp -R "$HERE/new-edit/." "$DST/"
 cp -R "$HERE/ae-smooth-animation/." "$HOME/.claude/skills/ae-smooth-animation/"
 xattr -dr com.apple.quarantine "$DST" 2>/dev/null || true
 
+# Viewz export preset -> every Media Encoder / Premiere preset folder (Export window > Preset list)
+for v in "$HOME/Documents/Adobe/Adobe Media Encoder"/[0-9]*.[0-9]*; do
+  [ -d "$v" ] || continue
+  mkdir -p "$v/Presets" && cp -f "$DST/assets/Viewz H.264 1080p 25-30 Mbps.epr" "$v/Presets/" && echo "    export preset -> $v/Presets"
+done
+
 echo "2/5 client kits -> $KITS"
 mkdir -p "$KITS"
 for k in "$HERE"/kits/*" - Editor Kit"; do

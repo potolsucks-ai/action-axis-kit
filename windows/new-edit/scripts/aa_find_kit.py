@@ -40,7 +40,10 @@ for i, a in enumerate(args):
 home = os.path.expanduser("~")
 roots = [os.path.dirname(k) for k in cfg["kits"]] + [os.getcwd(), os.path.dirname(os.getcwd()), project, os.path.dirname(project)]
 roots += [os.path.join(home, d) for d in ("Downloads", "Desktop", "Documents", "OneDrive", os.path.join("OneDrive", "Desktop"))]
-roots += [f"{d}:\\" for d in string.ascii_uppercase if os.path.exists(f"{d}:\\")]
+if os.name == "nt":
+    roots += [f"{d}:\\" for d in string.ascii_uppercase if os.path.exists(f"{d}:\\")]
+else:
+    roots += glob.glob("/Volumes/*")
 kits = {os.path.abspath(k) for k in cfg["kits"] if os.path.isdir(k)}
 for r in roots:
     for depth in ("", "*", os.path.join("*", "*")):

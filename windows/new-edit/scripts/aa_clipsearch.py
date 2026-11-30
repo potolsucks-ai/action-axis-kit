@@ -1,19 +1,19 @@
 """aa_clipsearch.py index <folder|file> ... [--every 2]      embed frames (CLIP) into <index>.npz   (GPU, Premiere/AE closed)
    aa_clipsearch.py find "hands typing on a laptop" [-n 8]  top matching moments across everything indexed
 
-Search footage by description for B-roll on story cues. Index lives in F:\\Adobe PR X Claude\\_cache\\clipindex.
+Search footage by description for B-roll on story cues. Index lives in <cache_dir>/clipindex.
 Model: openai/clip-vit-base-patch32 via transformers (~0.6 GB, cached in _cache). Frames grabbed with ffmpeg every
 --every seconds (default 2), 224 px - cheap. Results are 'file  mm:ss' to drop into Premiere."""
 import glob, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from aa_common import need, set_cache_env
+from aa_common import config, need, set_cache_env
 set_cache_env()
 import numpy as np
 import torch
 from PIL import Image
 from transformers import CLIPModel, CLIPProcessor
 
-IDX = r"F:\Adobe PR X Claude\_cache\clipindex"
+IDX = os.path.join(os.environ.get("AA_CACHE") or config().get("cache_dir") or os.path.expanduser("~/AA_cache"), "clipindex")
 os.makedirs(IDX, exist_ok=True)
 MODEL = "openai/clip-vit-base-patch32"
 dev = "cuda" if torch.cuda.is_available() else "cpu"

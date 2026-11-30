@@ -18,6 +18,16 @@ $smooth = Join-Path $env:USERPROFILE ".claude\skills\ae-smooth-animation"
 New-Item -ItemType Directory -Force $smooth | Out-Null
 Copy-Item -Recurse -Force (Join-Path $here "ae-smooth-animation\*") $smooth
 
+# Viewz export preset -> every Media Encoder / Premiere preset folder (Export window > Preset list)
+$ame = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Adobe\Adobe Media Encoder"
+if (Test-Path $ame) {
+    Get-ChildItem $ame -Directory | Where-Object { $_.Name -match '^\d+\.\d+$' } | ForEach-Object {
+        $pd = Join-Path $_.FullName "Presets"; New-Item -ItemType Directory -Force $pd | Out-Null
+        Copy-Item -Force (Join-Path $dst "assets\Viewz H.264 1080p 25-30 Mbps.epr") $pd
+        Write-Host "    export preset -> $pd"
+    }
+} else { Write-Host "    (Media Encoder presets folder not found - import assets\Viewz H.264 1080p 25-30 Mbps.epr once in the Export window)" }
+
 Write-Host "2/4 cache -> $CacheDir"
 New-Item -ItemType Directory -Force $CacheDir | Out-Null
 $cfgPath = Join-Path $env:USERPROFILE ".claude\action-axis.json"

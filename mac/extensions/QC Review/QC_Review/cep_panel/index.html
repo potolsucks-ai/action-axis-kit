@@ -1,0 +1,134 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>QC Review</title>
+<style>
+html,body{margin:0;height:100%;background:#0f1012;color:#8b8d94;font:13px "Segoe UI",sans-serif;overflow:hidden}
+iframe{border:0;width:100%;height:100%;display:none}
+#msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;line-height:1.6}
+button{background:#7c6cff;color:#fff;border:0;border-radius:6px;padding:6px 12px;margin-top:10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="msg">Starting QC Review…</div>
+<iframe id="f"></iframe>
+<script>
+// QC Review panel for Premiere Pro and After Effects.
+// 1. Starts the local QC server (python server.py) if it is not running.
+// 2. Is the live link itself: the server drops cmd-<id>.jsx files in %TEMP%\qc-pr-bridge (Premiere) or
+//    %TEMP%\qc-ae-bridge (AE); this panel runs them with evalScript and writes res-<id>.txt.
+//    So no other bridge panel and no AE scheduled script are needed. It only reads the playhead,
+//    grabs a PNG of the current frame, moves the playhead and plays/stops - never edits the project.
+// 3. Shows http://localhost:8765 in this app's live mode.
+var fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
+var URL_ = 'http://localhost:8765/';
+var msg = document.getElementById('msg'), frame = document.getElementById('f');
+var host = 'PPRO';
+try { host = JSON.parse(window.__adobe_cep__.getHostEnvironment()).appName; } catch (e) {}
+var mode = host === 'AEFT' ? 'ae' : 'premiere';
+
+// where the QC Review tool lives: config.json next to this panel (written by the installer), else ~/QC_Review
+var CFG = {tool: path.join(os.homedir(), 'QC_Review'), python: ''};
+try {
+  // Windows: /C:/Users/... -> C:/Users/...   macOS: /Users/... stays absolute
+  var extDir = decodeURIComponent(window.location.pathname).replace(/^\/([A-Za-z]:)/, '$1').replace(/\/index\.html$/, '');
+  var c = JSON.parse(fs.readFileSync(path.join(extDir, 'config.json'), 'utf8'));
+  for (var k in c) CFG[k] = c[k];
+} catch (e) {}
+var TOOL = CFG.tool.replace(/\\/g, '/').replace(/\/?$/, '/');
+
+function evalHost(script) {
+  return new Promise(function (res) { try { window.__adobe_cep__.evalScript(script, res); } catch (e) { res('ERR ' + e); } });
+}
+// true only when QC Review itself answers (not some other program that happens to use port 8765)
+function ping() {
+  return fetch(URL_ + 'api/ping', {cache: 'no-store'}).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { return !!(j && j.app === 'qc-review'); }).catch(function () { return false; });
+}
+function portTaken() {
+  return fetch(URL_ + 'api/ping', {cache: 'no-store'}).then(function () { return true; }).catch(function () { return false; });
+}
+function showError(lines) {   // text only, never HTML built from error strings
+  msg.textContent = '';
+  lines.forEach(function (l, i) { if (i) msg.appendChild(document.createElement('br')); msg.appendChild(document.createTextNode(l)); });
+  var b = document.createElement('button'); b.textContent = 'Try again'; b.onclick = boot;
+  msg.appendChild(document.createElement('br')); msg.appendChild(b);
+}
+// spawn errors (python not found) arrive as an 'error' event, not as an exception: try the next name
+var PY = [CFG.python, process.platform === 'win32' ? 'python' : 'python3', process.platform === 'win32' ? 'py' : 'python',
+          '/usr/local/bin/python3', '/opt/homebrew/bin/python3', '/usr/bin/python3'].filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+function startServer(i) {
+  i = i || 0;
+  if (i >= PY.length) { showError(['Could not start the QC server (Python 3.8+ not found).', 'Install Python, or double-click "QC Review.bat" in', TOOL]); return; }
+  try {
+    var p = cp.spawn(PY[i], ['-I', TOOL + 'server.py'], {detached: true, stdio: 'ignore', windowsHide: true, cwd: TOOL});
+    p.on('error', function () { startServer(i + 1); });
+    p.unref();
+  } catch (e) { startServer(i + 1); }
+}
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+// ---------- live link (file bridge) ----------
+var BR = path.join(os.tmpdir(), host === 'AEFT' ? 'qc-ae-bridge' : 'qc-pr-bridge');
+var busy = 0, lastAlive = 0, lastClean = 0;
+function bridgeTick() {
+  var now = Date.now();
+  if (now - lastAlive > 1000) {
+    lastAlive = now;
+    try { fs.writeFileSync(path.join(BR, 'alive.txt'), new Date().toString() + ' panel ' + host); } catch (e) {}
+  }
+  if (now - lastClean > 60000) {     // answers nobody collected (the server gave up waiting) - don't let them pile up
+    lastClean = now;
+    try { fs.readdirSync(BR).forEach(function (f) { var p = path.join(BR, f);
+      if (/^res-/.test(f) && now - fs.statSync(p).mtimeMs > 120000) fs.unlinkSync(p); }); } catch (e) {}
+  }
+  // watchdog: if the app never calls back (modal dialog, crash in the script) the link must not stay dead
+  if (busy && now - busy > 60000) busy = 0;
+  if (busy) return;
+  var files;
+  try { files = fs.readdirSync(BR).filter(function (f) { return /^cmd-.*\.jsx$/.test(f); }); } catch (e) { return; }
+  if (!files.length) return;
+  var f = files[0], src;
+  try { src = fs.readFileSync(path.join(BR, f), 'utf8'); fs.unlinkSync(path.join(BR, f)); } catch (e) { return; }
+  var id = f.replace(/^cmd-/, '').replace(/\.jsx$/, '');
+  busy = Date.now();
+  // JSON.stringify leaves U+2028/2029 raw, which is a syntax error in an ES3 string literal: escape them
+  var lit = JSON.stringify(src).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  var wrapped = '(function(){try{return String(eval(' + lit + '));}catch(e){return "ERR "+e.toString();}})()';
+  window.__adobe_cep__.evalScript(wrapped, function (res) {
+    if (res === 'EvalScript error.') res = 'ERR EvalScript error';
+    try {
+      fs.writeFileSync(path.join(BR, 'res-' + id + '.txt.tmp'), String(res));
+      fs.renameSync(path.join(BR, 'res-' + id + '.txt.tmp'), path.join(BR, 'res-' + id + '.txt'));
+    } catch (e) {}
+    busy = 0;
+    bridgeTick();
+  });
+}
+async function startBridge() {
+  try { fs.mkdirSync(BR, {recursive: true}); } catch (e) {}
+  // an older AE scheduled-script link would read the same folder - switch it off
+  if (host === 'AEFT') await evalHost('if ($.global.__qcAeTask) { try { app.cancelTask($.global.__qcAeTask); } catch (e) {} $.global.__qcAeTask = null; } "ok"');
+  if (host === 'PPRO') await evalHost('app.enableQE(); "ok"');
+  setInterval(bridgeTick, 120);
+  bridgeTick();
+}
+
+async function boot() {
+  msg.style.display = ''; frame.style.display = 'none';
+  if (!(await ping())) {
+    if (await portTaken()) { showError(['Another program is using port 8765, so QC Review cannot start.', 'Close it, then click Try again.']); return; }
+    msg.textContent = 'Starting the QC server…';
+    startServer();
+    for (var i = 0; i < 60 && !(await ping()); i++) await sleep(250);
+    if (!(await ping())) { showError(['QC server did not start.', 'Double-click "QC Review.bat" in', TOOL]); return; }
+  }
+  frame.src = URL_ + '?mode=' + mode + '&panel=1';
+  frame.style.display = 'block'; msg.style.display = 'none';
+}
+startBridge();
+boot();
+</script>
+</body>
+</html>

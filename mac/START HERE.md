@@ -4,7 +4,7 @@ You give Claude a project folder and it takes the video from raw footage to a QC
 
 | Phase | What Claude does | Apps |
 |---|---|---|
-| Intake | Asks 3 questions: **4K or 1080p**, **will footage be swapped later** (nested A-roll), **reference video**, plus an optional 4th: **any extra client instructions** for this video (treated as hard rules). Finds your client kit automatically. | – |
+| Intake | Asks 3 questions: **4K or 1080p**, **will footage be swapped later** (nested A-roll), **reference video**, plus an optional 4th: **any extra client instructions** for this video (treated as hard rules). Tick **Viewz project** if it is one: Claude loads that client's Viewz style guide (colours, fonts, music, SFX, editing rules), adds the disclaimer as the last line of the hook, builds a roadmap with mosaic blur, follows the Viewz editing rules, and gives YOU a bold list of A-roll cuts to add zooms on (Claude never adds zooms). And **Make proxies** (on by default, untick for a rush): once Premiere opens, Claude makes quarter-resolution proxies of all the footage in the background and attaches them - press **Toggle Proxies** in the Program Monitor for smooth playback (exports still use full quality). Finds your client kit automatically. | – |
 | 1 · A-roll cut | Detects 1 or 2 cameras, syncs cam 2 by audio, transcribes (CPU on a Mac), and cuts every silence, fumble, false start and retake (last take wins). Fastest pacing. | **closed** |
 | 2 · A-roll QC | Rebuilds the cut's audio, re-transcribes it and loops until there are no double takes, fillers or clipped words. Then builds the timeline in Premiere. | CPU first, then Premiere |
 | Mockups | Designs every scene as a still HTML page. **The only stop: you approve or note each scene.** | – |
@@ -101,3 +101,9 @@ Premiere projects are saved with **Save As** as new `_V` numbers. Nothing is ove
 - If a client hates something ("too much animation", "no shadows"), tell Claude. Then add it to that client's kit so every editor gets the rule.
 - Exports are yours. Claude never renders; at the end it asks you for the exported file and QCs that.
 - If Premiere freezes while Claude is importing, don't click around. Tell Claude, and it will stop and check.
+
+## QC Review panel (optional, once)
+Leave timecoded review notes inside Premiere instead of copying timestamps into Claude. Install once from `extensions/QC Review/` with `bash install_mac.sh`, fully restart Premiere, then Window > Extensions > QC Review. Claude reads the notes itself (`aa_review_notes.py`). Details: `extensions/QC Review/README - QC Review.md`.
+
+## Slack status (optional, once)
+A silent status message per project in your own Slack channel, posted from your account: follow `SLACK STATUS SETUP.md`.

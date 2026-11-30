@@ -89,4 +89,8 @@ out = os.path.join(root, "index.html")
 open(out, "w", encoding="utf-8").write(page)
 print(f"{len(cues)} scenes, {len(missing)} without a mockup{': ' + ', '.join(missing[:20]) if missing else ''} -> {out}")
 if "--open" in sys.argv:
-    os.startfile(out)  # noqa: S606
+    if os.name == "nt":
+        os.startfile(out)  # noqa: S606
+    else:
+        import subprocess
+        subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", out])

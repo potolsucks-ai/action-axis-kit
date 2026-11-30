@@ -43,10 +43,8 @@ A = ap.parse_args()
 
 
 def adobe_running():
-    if os.name != "nt":
-        return []
-    out = subprocess.run(["tasklist", "/fo", "csv", "/nh"], capture_output=True, text=True, errors="replace").stdout.lower()
-    return [n for n, exe in (("Premiere Pro", "adobe premiere pro.exe"), ("After Effects", "afterfx.exe")) if exe in out]
+    import aa_common
+    return aa_common.adobe_running(("premiere", "ae"))
 
 
 if not A.cpu and not A.force:
