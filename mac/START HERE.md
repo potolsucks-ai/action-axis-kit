@@ -105,5 +105,3 @@ Premiere projects are saved with **Save As** as new `_V` numbers. Nothing is ove
 ## QC Review panel (optional, once)
 Leave timecoded review notes inside Premiere instead of copying timestamps into Claude. Install once from `extensions/QC Review/` with `bash install_mac.sh`, fully restart Premiere, then Window > Extensions > QC Review. Claude reads the notes itself (`aa_review_notes.py`). Details: `extensions/QC Review/README - QC Review.md`.
 
-## Slack status (optional, once)
-A silent status message per project in your own Slack channel, posted from your account: follow `SLACK STATUS SETUP.md`.

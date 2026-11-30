@@ -8,7 +8,7 @@
 - After Effects playback: performance check with zero quality change (preview resolution, image right-sizing, pixel-identical expression baking).
 - Proxies (tick box, default on): quarter resolution, made in the background after the GPU phases, attached in Premiere (Toggle Proxies).
 - Viewz projects: official Viewz rules + every client's style guide section (disclaimer at the end of the hook, mosaic-blurred roadmap with a proper title, music per section, client SFX), Viewz export preset.
-- New tools: footage pre-flight, camera colour report, media relinker, revision "what changed" sheet, client scene library, SFX + music picked by ear, silent Slack status watcher, QC Review panel (improved: security + timecode fixes) with a notes reader for Claude.
+- New tools: footage pre-flight, camera colour report, media relinker, revision "what changed" sheet, client scene library, SFX + music picked by ear, QC Review panel (improved: security + timecode fixes) with a notes reader for Claude.
 
 ## 2026-11-22
 - Mac build (`mac/`): installs with `install.sh`, starts Premiere/AE the Mac way, Mac fonts, Mac dialog helper.

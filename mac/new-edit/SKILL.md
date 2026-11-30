@@ -21,7 +21,7 @@ The steps below are written with Windows paths. On macOS translate them like thi
 - Reinstall / update = `bash install.sh "<cache folder>"` from the kit folder (not `install.ps1`).
 - Old `.ps1` helpers inside a client kit's `tools/` folder are Windows-only history; ignore them.
 - Known-safe dialogs on a Mac: `aa_dialogs.py --auto` clicks **Continue** on Crash Repair Options and **Cancel** on save / modified prompts (by button name); `aa_apps.py dialogs --auto` calls it. Closing an app gracefully: `aa_apps.py close premiere|ae` (= Quit from the menu, never a force-quit).
-- Proxies, title, preflight, colour match, relink, music / SFX pickers and the Slack watcher all run the same on a Mac (CPU; earshot path from `~/.claude/action-axis.json` "earshot_dir").
+- Proxies, title, preflight, colour match, relink and the music / SFX pickers all run the same on a Mac (CPU; earshot path from `~/.claude/action-axis.json` "earshot_dir").
 
 ## Ground rules (never break these, whatever the phase)
 1. **Graphics = After Effects comps + Dynamic Link. Never rendered.**
@@ -56,7 +56,7 @@ The steps below are written with Windows paths. On macOS translate them like thi
      - Unknown dialogs are never clicked: tell the editor the exact text from the log.
 5. **No unasked extras.** No captions, music, zooms or crops unless the kit or the editor asks, even when the reference has them.
 6. **STUCK = say it within 60 s, never wait 10-20 minutes** (editor rule). Every app wait is capped: `aa_apps.py` exits with code 2 and a `STUCK:` report (dialog text + screenshot) after 60 s; `AA.ae` returns `STUCK:` after 60 s.
-   - The moment you are stuck or need something (an app not answering, a dialog you may not answer, a missing font / file / permission, an approval), write one line in chat starting **`STUCK:`** or **`NEED YOU:`** with what, why and exactly what the editor should do - then carry on with any other work that does not depend on it. Also put it in HANDOVER (the Slack status line picks it up).
+   - The moment you are stuck or need something (an app not answering, a dialog you may not answer, a missing font / file / permission, an approval), write one line in chat starting **`STUCK:`** or **`NEED YOU:`** with what, why and exactly what the editor should do - then carry on with any other work that does not depend on it. Also put it in HANDOVER.
    - Never sleep-and-retry in silence. Never poll for more than 60 s without telling the editor.
    - The Premiere MCP tool can report "MCP Bridge is not running" on a LONG script call while the script is still running. Before calling it stuck: `aa_apps.py wait-bridge 60` (heartbeat + scriptOkAt) and check the script's result file.
 7. **Unattended by default.** `project.json` → `"unattended": true` unless the editor says they are watching.
@@ -160,7 +160,6 @@ If the editor skips one, use the default and write it in HANDOVER: the default i
 Right after the intake:
 - `aa_backup.py "PROJ" start`.
 - **Footage pre-flight:** `aa_preflight.py "PROJ"` (VFR phone clips, corrupt / truncated files, no / low / clipped audio, frame-rate and resolution mismatches). Tell the editor every HIGH item NOW in one short list (with the exact fix it prints), not hours later.
-- **Status for the editor's Slack (if they set it up):** `aa_status.py watch "PROJ"` (silent, posts from their own account, one message per project that updates). Skip if `aa_status.py status` says it is not set up or project.json has `"slack": false`.
 - **Offline media:** if the folder has a .prproj with offline clips, in Premiere `AA.offlineList("PROJ/_axis/offline.tsv")`, then `aa_relink.py "PROJ"`, then `$.evalFile("PROJ/_axis/relink.jsx"); AA.relink()`; report what is still missing.
 - `aa_fonts.py "PROJ"`. If a font needs fixing, tell the editor now, while the GPU phases run, so it is fixed before Phase 3.
 - `aa_sop.py extract "PROJ"`. Read `_axis/sop.txt` and write `_axis/banned.json`: `{"banned": [{"pattern": "pounds?", "why": "USD only"}], "checks": ["..."]}`. An SOP overrides the reference and the house rules. Its checks join every QC checklist.
