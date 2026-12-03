@@ -97,13 +97,26 @@ def scan(project):
         txt = "".join(w[2] for w in win)
         mm = SPOKEN.search(txt)
         if mm:
-            # sentence around the match
+            # the word where the match starts (not the window start), then the sentence around it
+            pos, m0 = 0, k
+            for j, w in enumerate(win):
+                if pos + len(w[2]) > mm.start():
+                    m0 = k + j
+                    break
+                pos += len(w[2])
+            k = m0
             a = k
             while a > 0 and a > k - 14 and not ws[a - 1][2].strip().endswith((".", "?", "!")):
                 a -= 1
             b = k
             while b < len(ws) - 1 and b < k + 24 and not ws[b][2].strip().endswith((".", "?", "!")):
                 b += 1
+            # a second disclaimer sentence straight after (SOP lines: "This is not financial advice. Trading is risky...")
+            c = b + 1
+            while c < len(ws) - 1 and c < b + 24 and not ws[c][2].strip().endswith((".", "?", "!")):
+                c += 1
+            if c < len(ws) and c > b and SPOKEN.search("".join(w[2] for w in ws[b + 1:c + 1])):
+                b = c
             spoken = {"t": round(ws[a][0], 2), "end": round(ws[b][1], 2), "text": "".join(w[2] for w in ws[a:b + 1]).strip()}
             break
     # CTA candidates (where a platform / service may be pushed)
@@ -132,6 +145,20 @@ def scan(project):
         print(f"   ONE disclaimer as the LAST line of the hook (after the setup line, before talking point #1), never at the open:")
         print(f"   \"{out['line']}\"" + ("   (the client says it on camera at " + tc(spoken["t"]) + " - show it while he says it)" if spoken
                                          else "   (the client's own line from the Viewz style guide)" if client_line else f"   ({topic} line - the client did not say one)"))
+        if spoken and spoken["end"] - spoken["t"] > 5.5:
+            print(f"   !! TOO LONG: the client's disclaimer runs {spoken['end'] - spoken['t']:.1f} s - the SOP is ONE sentence under 5 s. "
+                  "Keep only one short sentence in the cut (no rambling, no second take) and show exactly that sentence.")
+        if not P.get("viewz"):
+            print("   !! NOT TICKED AS A VIEWZ PROJECT but it has claims -> NEED YOU: ask the editor whether this video needs the Viewz disclaimer.")
+        # description lines for Avery (Disclaimer SOP part 3 - not the editor's job, handed over)
+        desc = os.path.join(work(project), "description_disclaimer.txt")
+        with open(desc, "w", encoding="utf-8") as f:
+            f.write("For Avery (Disclaimer SOP part 3) - the editor does NOT post this.\n"
+                    "Line 1: <the first link - the CTA link always takes priority>\n"
+                    f"Line 2: {out['line']}\n"
+                    "Both lines above the 'show more' cut. Clips: the disclaimer in every caption. "
+                    "Sponsored video: tick the paid promotion box in YouTube Studio.\n")
+        print(f"   description lines for Avery -> {desc}")
     else:
         print("no income / results / trading claims - no hook disclaimer needed")
     print(f"hook end: {tc(he) if he is not None else '?'} ({src})")

@@ -1,6 +1,6 @@
 # ✅ Viewz Project rules
 
-Applies when the intake tick box **"Viewz project"** is ticked (`project.json` → `"viewz": true`). Source: Viewz's own docs — "Viewz general editing rules" (copy in `references/viewz/`), the **Disclaimer** doc and the **Viewz Client Style Guidelines** (text copy in `references/viewz-client-styles.md`). These are hard rules on top of the client kit and house rules; only the editor's own instructions for this video (intake question 4) rank above them. Where they differ from the house rules, **Viewz wins** (music, drop shadow on the disclaimer).
+Applies when the intake tick box **"Viewz project"** is ticked (`project.json` → `"viewz": true`). **Newest source: the Viewz Editing SOP (`references/viewz-editing-sop.md`, Notion, 2026-11-30) - it wins over the older general rules below where they differ** (e.g. the intro music is driving, never mellow; subtitles on the hook; montage B-roll in a framed background; real photo of every person; facecam same size + spot; -14 LUFS). Its 35-box checklist is the gate after Phase 5: `aa_viewz_sop.py make` + `verify`. Older sources: Viewz's own docs — "Viewz general editing rules" (copy in `references/viewz/`), the **Disclaimer** doc and the **Viewz Client Style Guidelines** (text copy in `references/viewz-client-styles.md`). These are hard rules on top of the client kit and house rules; only the editor's own instructions for this video (intake question 4) rank above them. Where they differ from the house rules, **Viewz wins** (music, drop shadow on the disclaimer).
 
 Example images (open them, don't guess): `references/viewz/framing_eye_level_good.jpg`, `hook_text_example.png`, `disclaimer_style.png`, `roadmap_BAD_title.png`, `roadmap_GOOD_title_mosaic_blur.png`.
 
@@ -37,7 +37,15 @@ Example images (open them, don't guess): `references/viewz/framing_eye_level_goo
 - A platform or sponsor with its own required wording: **their wording exactly.**
 
 **Style** (`disclaimer_style.png` + the doc): lower third, a dark smoked rounded box, a small red monospace **DISCLAIMER** label above, the line in solid white, **drop shadow**, fade in, fade out. Big enough to read (>= 3 % of frame height for the line). Build with `AX.disclaimer(comp, {kind: "hook"|"cta", text: "..."})`; `AX.disclaimerCheck` must be ok.
-(Description lines, the YouTube paid-promotion box and clip captions are Avery's job, not the editor's.)
+**C. Description** (Avery's job, not the editor's): line 1 = the first link (the CTA link always wins), line 2 = the disclaimer, both above "show more"; clips get the disclaimer in every caption; sponsored videos get the paid promotion box ticked. `aa_viewz.py scan` writes `_axis/description_disclaimer.txt` for Avery - name it in the handover.
+
+**Videos that already exist:** already posted → description disclaimer only (Avery). Filmed but not edited → the on-screen disclaimer at the end of the hook in the edit (even if he never said it). Not filmed yet → the spoken line goes in the script.
+
+**Who does what:** scripts write the hook + CTA disclaimers and the description; the client says it word for word; **editors put the on-screen text at the end of the hook and the start of the CTA**; Avery does the description, paid promotion box and clip captions.
+
+**Keep it short:** one sentence, under 5 s. If the client rambles or says a long version, keep one short sentence in the cut (Ant: "nothing is guaranteed" only). A client's own note (e.g. "fade in with the last bullet") overrides the default timing for that client.
+
+Source: Viewz **Disclaimer SOP** (Notion, Viewz → Task List, approved 2026-11-19).
 
 ## 5. Roadmaps
 - **Every video has a roadmap** so viewers understand the process and can follow along.

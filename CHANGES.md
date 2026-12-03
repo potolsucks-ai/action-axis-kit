@@ -1,5 +1,18 @@
 # Changes
 
+## 2026-12-03
+- **HARD RULES (owner):** Claude never makes proxies - it checks the footage and tells you which clips need them and how (Create Proxies in Premiere). After Claude's A-roll trim YOU check and fix the cuts; Claude compares its cut with yours (lessons saved to the client kit) and does not go on until you have done it. Claude never fixes cut errors after that - they are listed for you.
+- Animation = 40 % of the runtime: 10 % on the A-roll (cards / overlays) + 30 % full-screen (checked on the plan and on the built timeline).
+- The whole video is mocked up, but only the hook is built first; you tweak the hook's graphics / animation, Claude reads your changes (sizes, timing, easing, fonts, colours) and builds the body the same way.
+- Missing assets: right after transcription Claude lists what the client must send (photos of people named, dashboards / messages talked about, proof of claims, logos, B-roll); mockups wait until you confirm you sent it.
+- Music is measured per track and sits 18 dB under the voice (no more loud masters at a fixed gain).
+- Twin graphics tracks at the end: every animation pre-rendered (full screen ProRes 422 LT, overlays ProRes 4444 with alpha) on its own tracks, the Dynamic Link copies kept underneath, disabled - smooth playback. Project weight check with Claude fixes + tips for you.
+- Auto-update: once a day (10:00) and at log-on the kit updates itself from GitHub; /new-edit also checks at its start.
+- Viewz Editing SOP (Notion, newest): saved in the kit (`references/viewz-editing-sop.md`, wins over the older general rules). After Phase 5 a gate checks ALL 35 boxes of its "Checklist before review": `aa_viewz_sop.py make` fills what it can measure (disclaimer, roadmap, spoken CTAs on screen, editor notes left in the cut, length, live-format n/a) and Claude proves every other box; `verify` must PASS before the Phase 5 report. In Phase 6 the export is measured too (1080p + bitrate, -14 LUFS / -1 dB peaks, body as loud as the intro). Cut / audio / grade / render problems are reported to the editor, never fixed by Claude.
+- Intake for Viewz: shoot notes from the video card + guest list (live formats) become checks; hook checklist now says subtitles on the hook and driving intro music from the first second.
+- Disclaimer SOP (Viewz, Notion): the claim scan runs on EVERY video - claims in a video not ticked as Viewz -> Claude asks you; a spoken disclaimer over 5 s is flagged TOO LONG (keep one short sentence); description lines for Avery written to `_axis/description_disclaimer.txt`; SOP parts for existing videos and who does what added to the Viewz rules.
+- Fix: the spoken disclaimer is now found at the exact words (before, the sentence in front of it - often the claim itself - could be picked as the on-screen line); two-sentence SOP lines are kept whole.
+
 ## 2026-11-30
 - Multicam: type A (one person, several angles: angle changes on cuts, >= 3.5 s holds) and type B (one camera per person: camera follows the speaker), auto-detected; a synced sequence of all cameras + mics first; QC camera-on-speaker, shot lengths, flashes.
 - Keep ALL audio: nothing is ever deleted - unused camera / mic audio is kept muted.

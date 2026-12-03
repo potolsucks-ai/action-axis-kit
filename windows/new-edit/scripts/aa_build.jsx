@@ -640,7 +640,7 @@ AA.placeAudio = function () {
             }
             if (free) tr = k;
         }
-        if (tr < 0) { app.enableQE(); qe.project.getActiveSequence().addTracks(0, 0, 1); tr = s.audioTracks.numTracks - 1; }
+        if (tr < 0) { AA.ensureTracks(s, s.videoTracks.numTracks, s.audioTracks.numTracks + 1); tr = s.audioTracks.numTracks - 1; }   // new track at the END (addTracks(0,0,1) inserted at the top and shifted every track - Phil 2026-12-01)
     }
     var paths = [];
     for (var i = 0; i < D.items.length; i++) if (!items[D.items[i].file]) { items[D.items[i].file] = 1; paths.push(/windows/i.test($.os) ? D.items[i].file.split("/").join("\\") : D.items[i].file); }
@@ -655,7 +655,7 @@ AA.placeAudio = function () {
         var before = A2.clips.numItems;
         A2.overwriteClip(pi, T(it.at));
         var cl = null;
-        for (var m = 0; m < A2.clips.numItems; m++) if (Math.abs(Number(A2.clips[m].start.ticks) - ticks(it.at)) < tps / 100) cl = A2.clips[m];
+        for (var m = 0; m < A2.clips.numItems; m++) if (Math.abs(Number(A2.clips[m].start.ticks) - ticks(it.at)) < tps / 40) cl = A2.clips[m];
         if (!cl) { bad.push("not placed: " + it.file + " @" + it.at); continue; }
         if (it.len > 0 && Number(cl.end.ticks) > ticks(it.at + it.len)) { cl.end = T(it.at + it.len); }
         var lv = null;
@@ -767,4 +767,88 @@ AA.mcEnable = function (name) { // planned angle ON, other angles OFF (kept); li
         if (D.audio[a].mute) at.setMute(1);
     }
     return "angles: " + on + " pieces ON, " + off + " kept OFF; audio: live sources on, others kept disabled, never-live tracks muted";
+};
+
+// =====================================================================================================================
+// TWIN GRAPHICS TRACKS (rule 24.8): $.evalFile("PROJ/_axis/prerender.jsx"); $.evalFile("S/aa_build.jsx"); AA.prerenderTracks()
+// Every graphics track (V4 up) that holds Dynamic Link clips gets a twin track ABOVE all graphics with the pre-rendered .mov
+// (same start / in / out, ENABLED); the Dynamic Link clips stay where they are, DISABLED. Safe to run again (re-places renders).
+// Then AA.prerenderCheck() must say TWIN TRACKS OK.
+// =====================================================================================================================
+AA._isPre = function (cl) { try { return /[\\\/]prerender[\\\/]/i.test(cl.projectItem.getMediaPath()); } catch (e) { return false; } };
+AA._isDL = function (cl) { try { var m = cl.projectItem.getMediaPath(); return /\.aep$/i.test(m) || (!m && !AA._isPre(cl) && AA._preFile(cl.name)); } catch (e) { return false; } };
+AA._preFile = function (name) {
+    var D = $.global.AA_PRE;
+    if (!D) return null;
+    for (var i = 0; i < D.items.length; i++) if (D.items[i].comp === name) return D.items[i].file;
+    return null;
+};
+AA.prerenderTracks = function () {
+    var D = $.global.AA_PRE;
+    if (!D || !D.items.length) return "no _axis/prerender.jsx loaded (aa_prerender.py jsx PROJ)";
+    var s = AA.seq(D.seq) || app.project.activeSequence, bin = AA.findBin(D.bin) || app.project.rootItem.createBin(D.bin);
+    if (!bin || !bin.children) bin = AA.findBin(D.bin);
+    var src = [], pre = [], t, c;
+    for (t = 3; t < s.videoTracks.numTracks; t++) {
+        var tr = s.videoTracks[t], dl = 0, pr = 0, other = 0;
+        for (c = 0; c < tr.clips.numItems; c++) { var cl = tr.clips[c]; if (AA._isPre(cl)) pr++; else if (AA._isDL(cl)) dl++; else other++; }
+        if (pr && !dl && !other) pre.push(t); else if (dl) src.push(t);
+    }
+    if (!src.length) return "no Dynamic Link clips on V4+";
+    var need = src.length - pre.length;
+    if (need > 0) {
+        AA.ensureTracks(s, s.videoTracks.numTracks + need, s.audioTracks.numTracks);   // new video tracks go on TOP
+        for (var a = 0; a < need; a++) pre.push(s.videoTracks.numTracks - need + a);
+    }
+    var paths = [], seenP = {};
+    for (var i = 0; i < D.items.length; i++) { var p = /windows/i.test($.os) ? D.items[i].file.split("/").join("\\") : D.items[i].file; if (!seenP[p]) { seenP[p] = 1; paths.push(p); } }
+    var all = AA.walk(app.project.rootItem, {}), imp = [];
+    for (var q = 0; q < paths.length; q++) if (!all[AA.norm(paths[q])]) imp.push(paths[q]);
+    if (imp.length) app.project.importFiles(imp, true, bin, false);
+    all = AA.walk(app.project.rootItem, {});
+    var placed = 0, off = 0, miss = [], tps = AA.TPS;
+    for (var k = 0; k < src.length; k++) {
+        var S = s.videoTracks[src[k]], T = s.videoTracks[pre[k]];
+        for (c = 0; c < S.clips.numItems; c++) {
+            var d = S.clips[c];
+            if (!AA._isDL(d)) continue;
+            var f = AA._preFile(d.name), pi = f ? all[AA.norm(f)] : null;
+            if (!pi) { miss.push(d.name); continue; }
+            var tin = new Time(); tin.ticks = d.inPoint.ticks; pi.setInPoint(tin.ticks, 4);
+            var tout = new Time(); tout.ticks = d.outPoint.ticks; pi.setOutPoint(tout.ticks, 4);
+            var at = new Time(); at.ticks = d.start.ticks;
+            T.overwriteClip(pi, at);
+            try { pi.clearInPoint(4); pi.clearOutPoint(4); } catch (e) {}
+            var got = null;
+            for (var m = 0; m < T.clips.numItems; m++) if (Math.abs(Number(T.clips[m].start.ticks) - Number(d.start.ticks)) < tps / 50) got = T.clips[m];
+            if (!got) { miss.push(d.name + " (not placed)"); continue; }
+            if (Math.abs(Number(got.end.ticks) - Number(d.end.ticks)) > tps / 50) { var e2 = new Time(); e2.ticks = d.end.ticks; got.end = e2; }
+            got.disabled = false;
+            d.disabled = true; off++;
+            placed++;
+        }
+    }
+    var map = [];
+    for (var z = 0; z < src.length; z++) map.push("V" + (src[z] + 1) + " -> V" + (pre[z] + 1));
+    return "twin tracks: " + placed + " renders placed (" + map.join(", ") + "), " + off + " Dynamic Link clips DISABLED (kept)" +
+        (miss.length ? " | NO RENDER: " + miss.slice(0, 12).join(", ") : "");
+};
+AA.prerenderCheck = function () {
+    var D = $.global.AA_PRE, s = AA.seq(D ? D.seq : "") || app.project.activeSequence, tps = AA.TPS, bad = [], dlOn = 0, pairs = 0, preClips = [];
+    var t, c;
+    for (t = 3; t < s.videoTracks.numTracks; t++) for (c = 0; c < s.videoTracks[t].clips.numItems; c++) { var x = s.videoTracks[t].clips[c]; if (AA._isPre(x)) preClips.push(x); }
+    for (t = 3; t < s.videoTracks.numTracks; t++) for (c = 0; c < s.videoTracks[t].clips.numItems; c++) {
+        var d = s.videoTracks[t].clips[c];
+        if (!AA._isDL(d)) continue;
+        if (!d.disabled) { dlOn++; bad.push("DL ON: " + d.name + " V" + (t + 1)); }
+        var twin = null;
+        for (var p = 0; p < preClips.length && !twin; p++) {
+            var r = preClips[p];
+            if (Math.abs(Number(r.start.ticks) - Number(d.start.ticks)) < tps / 50 && Math.abs(Number(r.end.ticks) - Number(d.end.ticks)) < tps / 50) twin = r;
+        }
+        if (!twin) bad.push("NO TWIN: " + d.name + " @" + (Number(d.start.ticks) / tps).toFixed(2) + " s");
+        else if (twin.disabled) bad.push("TWIN OFF: " + d.name);
+        else pairs++;
+    }
+    return (bad.length ? "TWIN TRACKS FAIL (" + bad.length + "): " + bad.slice(0, 15).join("; ") : "TWIN TRACKS OK") + " | " + pairs + " pairs, " + dlOn + " Dynamic Link clips still on";
 };

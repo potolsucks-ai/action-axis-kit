@@ -768,3 +768,121 @@ AX.importFromLibrary = function (libPath) {
         return "imported " + f.name + " into folder " + folder.name;
     });
 };
+
+// ---- rule 24.5: hook style dump. Before the editor tweaks the hook and again after -> aa_gates.py hookstyle PROJ a.json b.json ----
+// AX.styleDump(["HOOK_01", "HOOK_02"], "PROJ/_axis/hook_style/claude.json")   (precomps inside are dumped too)
+AX._j = function (v) {
+    if (v === null || v === undefined) return "null";
+    if (typeof v === "number") return isFinite(v) ? String(Math.round(v * 1000) / 1000) : "null";
+    if (typeof v === "boolean") return v ? "true" : "false";
+    if (typeof v === "string") return AX._q(v);
+    if (v instanceof Array) { var a = []; for (var i = 0; i < v.length; i++) a.push(AX._j(v[i])); return "[" + a.join(",") + "]"; }
+    var o = [];
+    for (var k in v) if (v.hasOwnProperty(k)) o.push(AX._q(k) + ":" + AX._j(v[k]));
+    return "{" + o.join(",") + "}";
+};
+AX._ppath = function (p) { var n = [], x = p; while (x && x.parentProperty) { n.unshift(x.matchName); x = x.parentProperty; } return n.join("/"); };
+AX._numVal = function (v) { return (typeof v === "number" || v instanceof Array) ? v : null; };
+AX._styleProps = function (group, out, depth) {
+    if (depth > 12) return out;
+    for (var i = 1; i <= group.numProperties; i++) {
+        var p = group.property(i);
+        if (!p) continue;
+        if (p.propertyType === PropertyType.PROPERTY) {
+            try {
+                var vt = p.propertyValueType;
+                if (vt === PropertyValueType.NO_VALUE || vt === PropertyValueType.CUSTOM_VALUE || vt === PropertyValueType.MARKER ||
+                    vt === PropertyValueType.SHAPE || vt === PropertyValueType.TEXT_DOCUMENT || vt === PropertyValueType.LAYER_INDEX ||
+                    vt === PropertyValueType.MASK_INDEX) continue;
+                if (!(p.numKeys > 0 || p.isModified)) continue;
+                var rec = { n: AX._ppath(p) };
+                if (p.numKeys > 0) {
+                    rec.v = AX._numVal(p.keyValue(1));
+                    rec.keys = [];
+                    for (var k = 1; k <= p.numKeys; k++) {
+                        var kk = { t: p.keyTime(k), v: AX._numVal(p.keyValue(k)) };
+                        try { kk.inInf = p.keyInTemporalEase(k)[0].influence; kk.outInf = p.keyOutTemporalEase(k)[0].influence; } catch (e1) {}
+                        rec.keys.push(kk);
+                    }
+                } else rec.v = AX._numVal(p.value);
+                out.push(rec);
+            } catch (e) {}
+        } else { try { AX._styleProps(p, out, depth + 1); } catch (e2) {} }
+    }
+    return out;
+};
+AX._textStyle = function (L) {
+    try {
+        var td = L.property("ADBE Text Properties").property("ADBE Text Document").value, r = {};
+        try { r.font = td.font; } catch (a) {}
+        try { r.size = td.fontSize; } catch (b) {}
+        try { r.tracking = td.tracking; } catch (c) {}
+        try { r.leading = td.autoLeading ? "auto" : td.leading; } catch (d) {}
+        try { if (td.applyFill) r.fill = [Math.round(td.fillColor[0] * 255), Math.round(td.fillColor[1] * 255), Math.round(td.fillColor[2] * 255)]; } catch (f) {}
+        try { r.just = String(td.justification); } catch (g) {}
+        try { r.caps = td.allCaps ? true : false; } catch (h) {}
+        return r;
+    } catch (e) { return null; }
+};
+AX.styleDump = function (names, path) {
+    var comps = [], seen = {}, miss = [];
+    var addComp = function (c) {
+        if (!c || seen[c.id]) return;
+        seen[c.id] = 1; comps.push(c);
+        for (var l = 1; l <= c.numLayers; l++) { var L = c.layer(l); try { if (L.source instanceof CompItem) addComp(L.source); } catch (e) {} }
+    };
+    for (var i = 0; i < names.length; i++) {
+        var f = null;
+        for (var j = 1; j <= app.project.numItems; j++) { var it = app.project.item(j); if (it instanceof CompItem && it.name === names[i]) { f = it; break; } }
+        if (f) addComp(f); else miss.push(names[i]);
+    }
+    var rows = [];
+    for (var c = 0; c < comps.length; c++) {
+        var C = comps[c], layers = [], used = {};
+        for (var m = 1; m <= C.numLayers; m++) {
+            var L2 = C.layer(m), nm = L2.name;
+            if (used[nm]) nm = nm + " #" + m;
+            used[nm] = 1;
+            var rec = { name: nm, type: (L2 instanceof TextLayer ? "text" : (L2 instanceof ShapeLayer ? "shape" : (L2 instanceof CameraLayer ? "camera" : "av"))),
+                        inPoint: L2.inPoint, outPoint: L2.outPoint, enabled: L2.enabled, props: AX._styleProps(L2, [], 0) };
+            if (L2 instanceof TextLayer) rec.text = AX._textStyle(L2);
+            layers.push(rec);
+        }
+        rows.push(AX._j({ name: C.name, fps: C.frameRate, w: C.width, h: C.height, duration: C.duration, layers: layers }));
+    }
+    var fo = new File(path); fo.parent.create(); fo.encoding = "UTF-8"; fo.open("w"); fo.write("[\n" + rows.join(",\n") + "\n]\n"); fo.close();
+    return comps.length + " comps dumped -> " + path + (miss.length ? " | missing: " + miss.join(", ") : "");
+};
+
+// ---- rule 24.8: what aa_prerender.py needs per comp (one file per .aep; save the project first) ----
+// AX.prerenderInfo(["BODY_01", ...], "PROJ/_axis/prerender_info_<aep name>.json")
+AX.prerenderInfo = function (names, path) {
+    if (!app.project.file) return "SAVE THE PROJECT FIRST (aerender reads the .aep from disk)";
+    var rows = [], miss = [];
+    for (var i = 0; i < names.length; i++) {
+        var C = null;
+        for (var j = 1; j <= app.project.numItems; j++) { var it = app.project.item(j); if (it instanceof CompItem && it.name === names[i]) { C = it; break; } }
+        if (!C) { miss.push(names[i]); continue; }
+        var kind = "overlay";
+        for (var l = C.numLayers; l >= 1; l--) {   // bottom-most visible layer: full-frame and opaque = a full-screen scene
+            var L = C.layer(l);
+            if (!L.enabled || L.adjustmentLayer || L.guideLayer || L instanceof CameraLayer || L instanceof LightLayer) continue;
+            try { if (L.isTrackMatte) continue; } catch (e) {}
+            var full = false;
+            try {
+                var r = L.sourceRectAtTime(0, false), sc = L.transform.scale.value;
+                var w = r.width * sc[0] / 100, h = r.height * sc[1] / 100;
+                var opaque = (L instanceof ShapeLayer) || (L.source && L.source.mainSource instanceof SolidSource) ||
+                             (L.source && L.source.mainSource && L.source.mainSource.hasAlpha === false);
+                full = opaque && w >= C.width - 2 && h >= C.height - 2 && L.inPoint <= 0.01 && L.outPoint >= C.duration - 0.05 && L.transform.opacity.value >= 99;
+            } catch (e2) {}
+            kind = full ? "full" : "overlay";
+            break;
+        }
+        var sf = 0;
+        try { sf = C.displayStartFrame; } catch (e3) { sf = Math.round(C.displayStartTime * C.frameRate); }
+        rows.push(AX._j({ name: C.name, aep: app.project.file.fsName, duration: C.duration, fps: C.frameRate, startFrame: sf, w: C.width, h: C.height, kind: kind }));
+    }
+    var fo = new File(path); fo.parent.create(); fo.encoding = "UTF-8"; fo.open("w"); fo.write("[\n" + rows.join(",\n") + "\n]\n"); fo.close();
+    return rows.length + " comps -> " + path + (miss.length ? " | missing: " + miss.join(", ") : "");
+};

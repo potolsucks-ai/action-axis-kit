@@ -1,7 +1,8 @@
-"""Proxies for easy playback (intake tick box "Make proxies", project.json "proxies": true - untick for a rush job).
+"""Proxies: Claude NEVER makes them (owner rule 2026-12-03) - `encode` refuses; aa_gates.py proxies tells the editor. Kept: plan / status.
 usage:
   python aa_proxies.py plan   <project>            list every video and its quarter-resolution proxy -> _axis/proxies.json
-  python aa_proxies.py encode <project> [--jobs N] encode the missing proxies (low priority, CPU only - safe while Premiere is open)
+  python aa_proxies.py encode <project> [--jobs N] [--gpu]  encode the missing proxies (CPU low priority, safe while Premiere is open;
+                                                   --gpu = NVDEC+NVENC, ~10x faster, run with Premiere CLOSED)
   python aa_proxies.py status <project>            done / total, and writes _axis/proxies_attach.jsx once anything is done
 Then in Premiere: $.evalFile("PROJ/_axis/proxies_attach.jsx"); $.evalFile("S/aa_build.jsx"); AA.attachProxies()  -> AA.save()
 
@@ -25,6 +26,7 @@ from fractions import Fraction
 from aa_common import SKIP_DIRS, VIDEO_EXT, ffprobe, load, need, save, work
 
 SKIP = set(SKIP_DIRS) | {"proxies", "proxy"}
+GPU = "--gpu" in sys.argv  # NVENC/NVDEC proxies (fast; Premiere must be closed - 8 GB VRAM)
 
 _print = print
 
@@ -109,7 +111,24 @@ def encode_one(r, ff, log):
     os.makedirs(os.path.dirname(r["proxy"]), exist_ok=True)
     tmp = r["proxy"][:-4] + ".part.mp4"
     g = max(1, int(round(r["fps"] or 25)))
-    cmd = [ff, "-v", "error", "-nostdin", "-y", "-i", r["src"], "-map", "0:v:0", "-map", "0:a?", "-map_metadata", "0",
+    nvdec = False
+    if GPU:  # NVDEC can't decode H.264 4:2:2 / 10-bit (Sony XAVC) on RTX 20/30/40 -> CPU decode + NVENC encode for those
+        v0 = next((x for x in (ffprobe(r["src"]).get("streams") or []) if x.get("codec_type") == "video"), {})
+        pf = str(v0.get("pix_fmt") or "")
+        nvdec = not (v0.get("codec_name") == "h264" and ("422" in pf or "444" in pf or "10" in pf))
+    if GPU and not nvdec:
+        cmd = [ff, "-v", "error", "-nostdin", "-y", "-threads", "0", "-i", r["src"], "-map", "0:v:0", "-map", "0:a?", "-map_metadata", "0",
+               "-vf", f"scale={r['w']}:{r['h']}:flags=fast_bilinear,format=yuv420p", "-fps_mode", "passthrough",
+               "-c:v", "h264_nvenc", "-preset", "p1", "-rc", "vbr", "-cq", "30", "-b:v", "0", "-g", str(g), "-bf", "0",
+               "-metadata:s:v:0", "rotate=0"]
+    elif GPU:  # NVDEC decode + CUDA scale + NVENC (editor 2026-11-30: "why is proxy not being done on gpu?") - run with Premiere CLOSED
+        cmd = [ff, "-v", "error", "-nostdin", "-y", "-hwaccel", "cuda", "-hwaccel_output_format", "cuda", "-i", r["src"],
+               "-map", "0:v:0", "-map", "0:a?", "-map_metadata", "0",
+               "-vf", f"scale_cuda={r['w']}:{r['h']}:format=yuv420p", "-fps_mode", "passthrough",
+               "-c:v", "h264_nvenc", "-preset", "p1", "-tune", "ll", "-rc", "vbr", "-cq", "30", "-b:v", "0", "-g", str(g), "-bf", "0",
+               "-metadata:s:v:0", "rotate=0"]
+    else:
+        cmd = [ff, "-v", "error", "-nostdin", "-y", "-i", r["src"], "-map", "0:v:0", "-map", "0:a?", "-map_metadata", "0",
            "-vf", f"scale={r['w']}:{r['h']}:flags=fast_bilinear,format=yuv420p", "-fps_mode", "passthrough",
            "-c:v", "libx264", "-preset", "ultrafast", "-tune", "fastdecode", "-crf", "30", "-g", str(g),
            "-metadata:s:v:0", "rotate=0"]
@@ -175,6 +194,8 @@ if __name__ == "__main__":
     if cmd == "plan":
         plan(proj)
     elif cmd == "encode":
+        sys.exit("REFUSED: Claude never makes proxies (owner rule 2026-12-03, ground rule 24.1). Run aa_gates.py proxies PROJ and "
+                 "tell the editor: Project panel > right-click > Proxy > Create Proxies.")
         # default: 2-4 parallel jobs by CPU cores (each ffmpeg is multi-threaded and low priority, so Premiere stays smooth)
         auto = max(2, min(4, (os.cpu_count() or 8) // 4))
         encode(proj, int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else auto)

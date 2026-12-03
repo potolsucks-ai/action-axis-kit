@@ -20,7 +20,7 @@ These come from about 20 delivered client videos. A client kit's rules **overrid
 ## Graphics (Phases 3–4)
 0. **Built as After Effects comps and brought in with Dynamic Link. Never rendered** (no aerender, AME, Premiere export or Python renders) unless the editor asks. Every animation follows the `ae-smooth-animation` skill: designed easing, never linear or default keys, motion blur on moves.
 1. A graphic starts **on the A-roll cut** where its footage clip begins, never mid-clip. Word reveals inside the comp still land on the spoken word.
-2. The most visuals go in the **first 3 minutes**. That is where retention is won.
+2. The most visuals go in the **first 3 minutes**. That is where retention is won. Overall, animation covers **40 % of the runtime: 10 % on the A-roll (cards, overlays) + 30 % full-screen** (`aa_gates.py coverage`, SKILL ground rule 24.4; a client guide can set other numbers).
 3. Animate only the **important lines**, plus the moments the speaker looks down (reading, writing, showing something). Do not animate every beat, and never on a fixed timer. Cutaways and B-roll come in on story cues.
 4. Visuals are **practical and literal**. Each one shows the thing being said: a chart, timeline, gauge, receipt, the real app UI, a phone. No mood cards, no "boxes and shapes", no random stock. Widgets stay small, about half the frame or less.
 5. When the speaker names a platform or tool (YouTube, Instagram, Stripe…), show its **real UI**, faithfully recreated, with the host's own footage inside it where that fits.
