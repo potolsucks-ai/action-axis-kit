@@ -1,6 +1,7 @@
 # Changes
 
 ## 2026-12-05
+- The installer now adds the **caveman** skill (short, direct replies); `/new-edit` switches it on at the start. Credit: github.com/JuliusBrussee/caveman (Apache-2.0).
 - **Intake fix:** Claude now always asks for the client instructions for this video (and the Viewz video card's Shoot notes) in a separate message after the choice questions, and waits for your answer ("none" is fine). Phase 1 cannot start until you have answered (new `instructions` gate). Before, this question could get dropped because the question box only holds 4 questions.
 - Mockup page: "Copy notes" now also shows the notes in a box to copy by hand if the clipboard is blocked; notes from an older round are shown, not reused, when a scene changed; scene motion is shown.
 - After Effects: TextEvo text copies are placed and found reliably.

@@ -1,4 +1,4 @@
-# Action Axis Editor Kit - one-time install.
+﻿# Action Axis Editor Kit - one-time install.
 # usage (PowerShell, in this folder):  powershell -ExecutionPolicy Bypass -File install.ps1 -CacheDir "D:\AI_cache"
 # CacheDir = a folder on a big drive (NOT C:) for the Whisper models (~3 GB) and caches.
 param(
@@ -17,6 +17,10 @@ Copy-Item -Recurse -Force (Join-Path $here "new-edit\*") $dst
 $smooth = Join-Path $env:USERPROFILE ".claude\skills\ae-smooth-animation"
 New-Item -ItemType Directory -Force $smooth | Out-Null
 Copy-Item -Recurse -Force (Join-Path $here "ae-smooth-animation\*") $smooth
+# caveman skill: /new-edit switches it on at the start (short, direct replies)
+$cave = Join-Path $env:USERPROFILE ".claude\skills\caveman"
+New-Item -ItemType Directory -Force $cave | Out-Null
+Copy-Item -Recurse -Force (Join-Path $here "caveman\*") $cave
 
 # Viewz export preset -> every Media Encoder / Premiere preset folder (Export window > Preset list)
 $ame = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Adobe\Adobe Media Encoder"

@@ -23,6 +23,7 @@ echo "1/5 skill -> $DST"
 mkdir -p "$DST" "$HOME/.claude/skills/ae-smooth-animation"
 cp -R "$HERE/new-edit/." "$DST/"
 cp -R "$HERE/ae-smooth-animation/." "$HOME/.claude/skills/ae-smooth-animation/"
+mkdir -p "$HOME/.claude/skills/caveman" && cp -R "$HERE/caveman/." "$HOME/.claude/skills/caveman/"   # /new-edit switches it on at the start
 xattr -dr com.apple.quarantine "$DST" 2>/dev/null || true
 
 # Viewz export preset -> every Media Encoder / Premiere preset folder (Export window > Preset list)
