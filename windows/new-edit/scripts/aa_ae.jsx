@@ -98,8 +98,16 @@ AX._tevoProgress = function (fx) {
 AX.textEvo = function (layer, o) {
     o = o || {};
     var comp = layer.containingComp, src = AX.textEvoSource();
+    // copyToComp pastes above the SELECTED layer (nothing selected = not on top): select only the top layer first,
+    // then find the copy for sure (the template's own text, TextEvo on it) instead of trusting index 1
+    for (var zs = 1; zs <= comp.numLayers; zs++) comp.layer(zs).selected = (zs === 1);
+    var tplText = String(src.property("Source Text").value.text);
     src.copyToComp(comp);
     var L = comp.layer(1); // copyToComp puts the copy on top
+    var isCopy = function (X) { try { return X instanceof TextLayer && X !== layer && X.property("ADBE Effect Parade").property("TextEvo") && String(X.property("Source Text").value.text) === tplText; } catch (e) { return false; } };
+    if (!isCopy(L)) { L = null; for (var zf = 1; zf <= comp.numLayers; zf++) if (isCopy(comp.layer(zf))) { L = comp.layer(zf); break; } }
+    if (!L) throw new Error("textEvo: template copy not found in " + comp.name);
+    for (var zd = 1; zd <= comp.numLayers; zd++) comp.layer(zd).selected = false;
     L.property("Source Text").setValue(layer.property("Source Text").value);
     L.name = layer.name;
     var keep = ["ADBE Anchor Point", "ADBE Position", "ADBE Scale", "ADBE Rotate Z", "ADBE Opacity"];

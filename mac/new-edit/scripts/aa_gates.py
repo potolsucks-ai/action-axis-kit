@@ -1,6 +1,7 @@
 """Hard-rule gates (owner rules 2026-12-03). Each gate writes _axis/gates.json; `check` commands exit 1 = STOP, do not go on.
 
 usage:
+  python aa_gates.py instructions <project> --answer "<editor's words>"   intake Part B answered (client instructions / reference / Viewz shoot notes; "none" is fine)
   python aa_gates.py proxies  <project>                       does the footage need proxies? tells the EDITOR how (Claude never makes them)
   python aa_gates.py assets   <project>                       after transcription: inventory + every line that needs an asset -> _axis/assets_needed.md
   python aa_gates.py assets   <project> --sent "<note>"       the editor confirmed the asset list went to the client (or "nothing missing")
@@ -10,7 +11,7 @@ usage:
   python aa_gates.py coverage <project> [--snapshot <tsv>]    animation share: 10 % overlay + 30 % full screen (= 40 %) of the runtime
   python aa_gates.py hookstyle <project> <claude.json> <editor.json>   what the editor changed in the hook -> _axis/hook_style.md (apply to the body)
   python aa_gates.py weight   <project> [<prproj>]            how heavy the project is, and what makes it lighter
-  python aa_gates.py check    <project> <gate>                exit 0 only when the gate is passed: assets | aroll | hookstyle | coverage
+  python aa_gates.py check    <project> <gate>                exit 0 only when the gate is passed: instructions | assets | aroll | hookstyle | coverage | prerender
 """
 import datetime
 import gzip
@@ -575,20 +576,38 @@ def weight(project, rest):
     return 1 if heavy else 0
 
 
+def instructions(project, rest):
+    ans = (opt(rest, "--answer") or "").strip()
+    if not ans:
+        sys.exit('give the answer of the editor: --answer "<their words>" ("none" is fine) - never invent it')
+    P = pj(project)
+    os.makedirs(work(project), exist_ok=True)
+    md = os.path.join(work(project), "instructions.md")
+    with open(md, "a", encoding="utf-8") as f:
+        f.write(f"\n## Intake Part B answer ({NOW()})\n{ans}\n")
+    if "instructions" not in P:
+        P["instructions"] = []
+        save(os.path.join(work(project), "project.json"), P)
+    set_gate(project, "instructions", answered=True, answer=ans[:500])
+    print("instructions gate PASSED - put every rule in project.json \"instructions\" (one per item, client's words)" +
+          ("" if ans.lower().strip(" .") not in ("none", "no", "nothing") else " (editor said none)"))
+    return 0
+
+
 def check(project, rest):
     name = rest[0] if rest else ""
     g = gates(project).get(name) or {}
-    ok = {"assets": g.get("status") == "sent", "aroll": g.get("approved") is True, "hookstyle": g.get("status") == "done",
+    ok = {"instructions": g.get("answered") is True, "assets": g.get("status") == "sent", "aroll": g.get("approved") is True, "hookstyle": g.get("status") == "done",
           "coverage": g.get("ok") is True, "prerender": g.get("done") is True}.get(name)
     if ok is None:
-        sys.exit("gate must be one of: assets aroll hookstyle coverage prerender")
+        sys.exit("gate must be one of: instructions assets aroll hookstyle coverage prerender")
     print(f"{name}: {'PASSED' if ok else 'NOT PASSED - STOP'} ({g.get('status') or g})")
     return 0 if ok else 1
 
 
 if __name__ == "__main__":
     cmd, proj, rest = args()
-    fn = {"proxies": lambda: proxies(proj), "assets": lambda: assets(proj, rest), "aroll": lambda: aroll(proj, rest),
+    fn = {"instructions": lambda: instructions(proj, rest), "proxies": lambda: proxies(proj), "assets": lambda: assets(proj, rest), "aroll": lambda: aroll(proj, rest),
           "coverage": lambda: coverage(proj, rest), "hookstyle": lambda: hookstyle(proj, rest), "weight": lambda: weight(proj, rest),
           "check": lambda: check(proj, rest)}.get(cmd)
     if not fn:

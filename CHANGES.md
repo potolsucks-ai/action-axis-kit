@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-05
+- **Intake fix:** Claude now always asks for the client instructions for this video (and the Viewz video card's Shoot notes) in a separate message after the choice questions, and waits for your answer ("none" is fine). Phase 1 cannot start until you have answered (new `instructions` gate). Before, this question could get dropped because the question box only holds 4 questions.
+- Mockup page: "Copy notes" now also shows the notes in a box to copy by hand if the clipboard is blocked; notes from an older round are shown, not reused, when a scene changed; scene motion is shown.
+- After Effects: TextEvo text copies are placed and found reliably.
+
 ## 2026-12-03
 - **HARD RULES (owner):** Claude never makes proxies - it checks the footage and tells you which clips need them and how (Create Proxies in Premiere). After Claude's A-roll trim YOU check and fix the cuts; Claude compares its cut with yours (lessons saved to the client kit) and does not go on until you have done it. Claude never fixes cut errors after that - they are listed for you.
 - Animation = 40 % of the runtime: 10 % on the A-roll (cards / overlays) + 30 % full-screen (checked on the plan and on the built timeline).

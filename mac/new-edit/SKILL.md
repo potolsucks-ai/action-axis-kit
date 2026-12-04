@@ -117,7 +117,7 @@ The steps below are written with Windows paths. On macOS translate them like thi
     - Use `AX.centerIn(layer, comp, "x"|"y"|"xy")` and `AX.centerAnchor(layer)` instead of placing by eye.
     - **Gate:** `AX.designCheck(comp)` on every comp must say **DESIGN OK** before the comp is saved, imported or shown. It runs `AX.startCheck` (content on frame 0), `AX.layoutCheck` (centring, box padding, near-miss alignment, safe area, overlaps, spacing, anchors) and `AX.textKeyCheck`. Fix every line and re-run; elements it cannot measure (3D / rotated) are checked on the still by eye.
 
-21. **Viewz project (tick box ticked): Viewz's own rules are hard rules.** Read `references/viewz-editing-sop.md` (the newest Viewz Editing SOP - wins where they differ) and `references/viewz.md` (general editing rules, Disclaimer doc, Client Style Guidelines) at the intake. Ask the editor for the video card's **Shoot notes** and **guest list** (live formats) and put them in intake question 4 - every shoot note is a check; set `project.json` `"format"` for hot seats / 1v10s / room talks, and open its example images in `references/viewz/`.
+21. **Viewz project (tick box ticked): Viewz's own rules are hard rules.** Read `references/viewz-editing-sop.md` (the newest Viewz Editing SOP - wins where they differ) and `references/viewz.md` (general editing rules, Disclaimer doc, Client Style Guidelines) at the intake. Ask the editor for the video card's **Shoot notes** and **guest list** (live formats) in intake Part B and put them with question 4 - every shoot note is a check; set `project.json` `"format"` for hot seats / 1v10s / room talks, and open its example images in `references/viewz/`.
     - **Client style FIRST (at the intake):** `aa_viewz.py client "PROJ"` (add `"Name"` if it can't match) loads the client's section of the Viewz Client Style Guidelines into `_axis/viewz_client.md` and `project.json` (brand colors + fonts, disclaimer line, music, SFX, pace, captions rule, zoom / whoosh bans, edit reference). **Read that file in full. The client's section beats the general Viewz rules** (e.g. Kieran / Luke / Phil: captions only in the intro, static text after it, no zoom punches or whooshes; Luke and Markets XYZ: no whooshes / hits, only their own SFX; Markets XYZ: their Risk Disclosure; Ant: "Results vary and are not guaranteed."). Missing colors / fonts in the guide → use the client kit. Run `aa_fonts.py` on the fonts.
     - **Cuts:** script first, but follow the transcript when the client's words differ; never drop script lines without checking; the hook keeps its setup line; target 15-18 min (report, never pad).
     - **Disclaimer (Viewz Disclaimer doc):** `aa_viewz.py scan "PROJ"` after Phase 2. With income / results / trading claims, ONE disclaimer as the **last line of the hook** (after the setup line, before talking point #1), **never at the open**, under 5 s, shown while the client says it if he does - plus one at the **start of the CTA** when a platform / service is pushed. Never repeated on every number. Lines by topic (income / trading / tax / sponsor wording). Build with `AX.disclaimer(comp, {kind: "hook"|"cta", text})` (Viewz style: smoked box, red DISCLAIMER label, white line with drop shadow, fades); `AX.disclaimerCheck` ok. Name the comps `DISCLAIMER_HOOK` / `DISCLAIMER_CTA`.
@@ -153,12 +153,15 @@ The steps below are written with Windows paths. On macOS translate them like thi
    - **Kit rules beat the house rules.** The kit's `/video-kickoff` command is replaced by this pipeline, but its tools/ scripts and AE engines are what you use for that client's graphics.
    - If there is no match, ask the client name in the intake (question 5). If there is still no kit, use the house rules only. At the end, offer to make a kit with the kit prompt (`PROMPT - Make a client editor kit.txt`, if the editor has it).
 
-## Step 1: Intake (one message, then no more questions until the mockups)
-Ask these together, with the AskUserQuestion tool if you have it:
+## Step 1: Intake (two parts, then no more questions until the mockups)
+**Part A - the choices, in ONE AskUserQuestion call (the tool takes at most 4 questions):** questions 1, 2, 6 and, only if no kit matched, 5. Never fold another question into an option or into "Other".
+**Part B - the text answers, as a plain chat message right after Part A, and WAIT for the reply (REQUIRED, never skipped, never defaulted):** question 3 (reference), question 4 (client instructions) and, when Viewz is ticked, the video card's **Shoot notes** (+ guest list for live formats). Then record it: `aa_gates.py instructions "PROJ" --answer "<the editor's words>"`. Phase 1 never starts until `aa_gates.py check "PROJ" instructions` passes ("none" is a valid answer, silence is not).
+
+The questions:
 1. **4K or 1080p sequence?** 4K = 3840×2160, 1080p = 1920×1080. For a 9:16 job, use 2160×3840 or 1080×1920.
 2. **Will the footage be swapped later** (re-graded, enhanced, or replaced by the editor)? If yes, the A-roll is **nested**: cuts live in `A-ROLL` and `<Title>` (the video-title sequence) holds it, so a swap inside `A-ROLL` updates everything.
 3. **Reference video?** A file or link to match for style and pacing, or "none".
-4. **Extra client instructions? (optional)** Anything the client asked for on THIS video: notes, a brief, a message, a doc or a link. "None" is a fine answer.
+4. **Client instructions for this video? (Part B, always asked)** Anything the client asked for on THIS video: notes, a brief, a message, a doc or a link. "None" is a fine answer, but it must be the editor's answer.
 5. *(Only if no kit matched)* **Which client / brand?**
 6. **☐ Viewz project?** A tick box (AskUserQuestion, multiSelect, one option "Viewz project"; unticked = no). Ticked → `project.json` → `"viewz": true`, `"recurring_devices": ["roadmap"]`, and every rule in `references/viewz.md` applies (ground rule 21). Right after the intake run `aa_viewz.py client "PROJ"`.
 (No proxies question: Claude never makes proxies - ground rule 24.1.)
@@ -169,7 +172,7 @@ Ask these together, with the AskUserQuestion tool if you have it:
 - `aa_checklist.py` turns every instruction into a check in every phase checklist. Mockups, hook and body are checked against them.
 - If an instruction is unclear or impossible, ask the editor in the same intake message, never mid-run.
 
-If the editor skips one, use the default and write it in HANDOVER: the default is 1080p, not nested, no reference, no extra instructions, not a Viewz project, unattended. Everything else you detect yourself: fps, number of angles, drop-frame timecode, vertical clips, language. Do not ask about those.
+If the editor skips a Part A choice, use the default and write it in HANDOVER: 1080p, not nested, not a Viewz project. Part B is never defaulted: ask again until the editor answers ("none" counts). Everything else you detect yourself: fps, number of angles, drop-frame timecode, vertical clips, language. Do not ask about those.
 
 Right after the intake:
 - `aa_backup.py "PROJ" start`.
@@ -183,6 +186,7 @@ Right after the intake:
   - Otherwise you create `PROJ\<Name>_V1.prproj` and `PROJ\AE\<Name>_V1.aep` yourself in Phase 2.
 
 ## Phase 1: A-roll cut (GPU, Premiere and AE closed)
+0. **Gate:** `aa_gates.py check "PROJ" instructions` must pass. If it fails, ask intake Part B now (client instructions + reference, + Shoot notes on Viewz) and wait. Never start the cut without the editor's answer.
 1. Close the apps yourself:
    - `python "S\aa_apps.py" status`.
    - AE running: from Premiere, run `AA.ae('$.evalFile("S/aa_ae.jsx"); AX.quit();')`. If Premiere is closed, use `aa_apps.py ae-quit`.
