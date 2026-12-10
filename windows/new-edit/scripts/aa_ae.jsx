@@ -136,7 +136,7 @@ AX.textEvo = function (layer, o) {
     fx.property(14).setValue(come === "down" ? dist : 0);
     if (o.dir !== undefined) fx.property(3).setValue(o.dir);
     for (var nm in (o.set || {})) { var pr = fx.property(isNaN(nm) ? nm : Number(nm)); if (pr) pr.setValue(o.set[nm]); } // use the index from AX.textEvoParams: names like "Y" repeat
-    var prog = AX._tevoProgress(fx), t0 = o.start !== undefined ? o.start : layer.inPoint, d = o.dur || 1.0; // editor 2026-12-10: 1 s reveal; 0.4-0.5 s was "keys too close", not smooth
+    var prog = AX._tevoProgress(fx), t0 = o.start !== undefined ? o.start : layer.inPoint, d = o.dur || 1.5; // owner 2026-12-10: 1.5 s reveal; 0.4 s and 1.0 s both read as too fast / AI slop
     var v0 = prog.numKeys ? prog.keyValue(1) : 0, v1 = prog.numKeys ? prog.keyValue(prog.numKeys) : 100;
     while (prog.numKeys) prog.removeKey(1);
     prog.setValueAtTime(t0, v0); prog.setValueAtTime(t0 + d, v1);
@@ -208,7 +208,7 @@ AX.textKeyCheck = function (comp) {
         for (var b = 0; b < words.length; b++) if (a !== b && Math.abs(words[b].transform.position.value[1] - ya) < 4 && words[b].inPoint < words[a].outPoint && words[a].inPoint < words[b].outPoint) n++;
         if (n >= 3) { bad.push(n + " single-word layers on one line near '" + words[a].name + "' - use one sentence layer (AX.sentence)"); break; }
     }
-    // HARD RULE (owner 2026-12-10): every TextEvo reveal = Strength over >= 1.0 s, first key leaves at full speed (out <= 1 %),
+    // HARD RULE (owner 2026-12-10): every TextEvo reveal = Strength over >= 1.5 s, first key leaves at full speed (out <= 1 %),
     // last key lands on a 100 % ease-in, TextEvo Opacity 0. Short or mid-eased reveals "don't look smooth".
     for (var e = 1; e <= comp.numLayers; e++) {
         var T = comp.layer(e); if (!(T instanceof TextLayer)) continue;
@@ -216,14 +216,16 @@ AX.textKeyCheck = function (comp) {
         try { if (tfx.property(38).value !== 0) bad.push(T.name + " (TextEvo Opacity must be 0)"); } catch (x1) {}
         var pg = AX._tevoProgress(tfx); if (!pg || pg.numKeys < 2) continue;
         var span = pg.keyTime(pg.numKeys) - pg.keyTime(1), o1 = pg.keyOutTemporalEase(1)[0].influence, iN = pg.keyInTemporalEase(pg.numKeys)[0].influence;
-        if (span < 1.0 - comp.frameDuration / 2) bad.push(T.name + " (TextEvo " + span.toFixed(2) + " s, must be >= 1.0 s)");
+        var tmin = /\bsnappy\b/i.test(T.comment) ? 0.5 : /\bfast\b/i.test(T.comment) ? 1.0 : 1.5; // tempo per motion-standard.md rule 4 // host speaks fast: layer comment "fast" allows 1.0 s (motion-standard.md rule 4)
+        if (span < tmin - comp.frameDuration / 2) bad.push(T.name + " (TextEvo " + span.toFixed(2) + " s, must be >= " + tmin + " s)");
         if (o1 > 1) bad.push(T.name + " (TextEvo first key out " + o1.toFixed(0) + " %, must be 0.1)");
         if (iN < 95) bad.push(T.name + " (TextEvo last key in " + iN.toFixed(0) + " %, must be 100)");
     }
     return bad.length ? "TEXT RULE BROKEN in " + comp.name + ": " + bad.join(", ") : "text ok in " + comp.name;
 };
 // HARD RULE (owner 2026-12-10, "you place keyframes so close, that's why it doesn't look smooth"):
-// every move on a non-text layer (position, scale, rotation, size, trim, effect values...) spans >= 1.0 s between the keys
+// references/motion-standard.md: every move on a non-text layer (position, scale, rotation, size, trim, effect values...) spans >= 1.6 s
+// (layer comment "fast" = host speaks fast: 1.0 s), exits (layer ends invisible) = 84 out then leave fast between the keys
 // that change value, and its graph is either the 84/84 S-curve or a full-speed whip (out <= 1) into a >= 75 % landing.
 // Opacity fades may be short. Hold keys and expressions are skipped. Returns "motion ok in ..." or the offenders.
 AX.smoothCheck = function (comp) {
@@ -240,8 +242,12 @@ AX.smoothCheck = function (comp) {
                 if (typeof v0 !== "number" && !(v0 instanceof Array)) break;
                 if (same(v0, v1) || p.keyOutInterpolationType(k) === KeyframeInterpolationType.HOLD) continue;
                 var dt = p.keyTime(k + 1) - p.keyTime(k), out = p.keyOutTemporalEase(k)[0].influence, inn = p.keyInTemporalEase(k + 1)[0].influence;
-                var where = L.name + " > " + p.name + " @" + p.keyTime(k).toFixed(2) + "s";
-                if (dt < 1.0 - comp.frameDuration / 2) bad.push(where + " move " + dt.toFixed(2) + " s (min 1.0)");
+                var where = L.name + " > " + p.name + " @" + p.keyTime(k).toFixed(2) + "s", snappy = /\bsnappy\b/i.test(L.comment), mmin = snappy ? 0.17 : /\bfast\b/i.test(L.comment) ? 1.0 : 1.6;
+                var op = L.property("ADBE Transform Group") ? L.property("ADBE Transform Group").property("ADBE Opacity") : null;
+                var exit = op && op.valueAtTime(p.keyTime(k + 1), false) <= 1 && op.valueAtTime(p.keyTime(k), false) > 1; // ends invisible = an exit
+                if (dt < mmin - comp.frameDuration / 2) bad.push(where + " move " + dt.toFixed(2) + " s (min " + mmin + ")");
+                if (snappy) { if (!/velocityAtTime/.test(p.expressionEnabled ? p.expression : "")) bad.push(where + " snappy move without the inertial settle expression"); if (inn < 75) bad.push(where + " landing " + inn.toFixed(0) + " % (min 75)"); continue; }
+                if (exit) { if (out < 75) bad.push(where + " exit start " + out.toFixed(0) + " % (84, then leave fast)"); continue; }
                 if (inn < 75) bad.push(where + " landing " + inn.toFixed(0) + " % (min 75)");
                 if (out > 1 && out < 75) bad.push(where + " start " + out.toFixed(0) + " % (84 soft or 0.1 whip)");
             }
@@ -249,6 +255,26 @@ AX.smoothCheck = function (comp) {
     }
     for (var l = 1; l <= comp.numLayers; l++) { var L = comp.layer(l); if (L instanceof TextLayer) continue; walk(L, L); }
     return bad.length ? "MOTION RULE BROKEN in " + comp.name + ": " + bad.slice(0, 12).join(" | ") + (bad.length > 12 ? " | +" + (bad.length - 12) + " more" : "") : "motion ok in " + comp.name;
+};
+// Template packs (references/template-catalog.md): import ONE comp from a pack .aep, keep only what it uses, return it.
+// aep = the catalogue's "aep" path (relative to the new-edit skill folder) or an absolute path; compName = its "comp".
+AX.importTemplate = function (aep, compName, folderName) {
+    var f = new File(aep); if (!f.exists) f = new File(File($.fileName).parent.parent.fsName + "/" + aep);
+    if (!f.exists) throw new Error("template aep not found: " + aep);
+    var before = {}; for (var i = 1; i <= app.project.numItems; i++) before[app.project.item(i).id] = true;
+    app.project.importFile(new ImportOptions(f));
+    var added = [], comp = null;
+    for (var j = 1; j <= app.project.numItems; j++) { var it = app.project.item(j); if (!before[it.id]) { added.push(it); if (!comp && it instanceof CompItem && it.name === compName) comp = it; } }
+    if (!comp) { for (var a = added.length - 1; a >= 0; a--) try { if (added[a] instanceof FolderItem && added[a].parentFolder === app.project.rootFolder) added[a].remove(); } catch (e) {} throw new Error("comp not in template: " + compName); }
+    var keep = {};
+    (function dep(c) { if (keep[c.id]) return; keep[c.id] = true; if (!(c instanceof CompItem)) return;
+        for (var l = 1; l <= c.numLayers; l++) { var src = c.layer(l).source; if (src) dep(src); } })(comp);
+    var fold = app.project.items.addFolder(folderName || ("TPL " + compName));
+    for (var b = 0; b < added.length; b++) if (!(added[b] instanceof FolderItem) && keep[added[b].id]) added[b].parentFolder = fold;
+    for (var r = added.length - 1; r >= 0; r--) { var x = added[r]; try { if (!(x instanceof FolderItem) && !keep[x.id]) x.remove(); } catch (e) {} }
+    for (var r2 = added.length - 1; r2 >= 0; r2--) { var y = added[r2]; try { if (y instanceof FolderItem && y.numItems === 0) y.remove(); } catch (e) {} }
+    for (var r3 = added.length - 1; r3 >= 0; r3--) { var z = added[r3]; try { if (z instanceof FolderItem && z.numItems === 0) z.remove(); } catch (e) {} }
+    return comp;
 };
 // Stills for aa_still_check.py: first frame, two middle frames and the last frame of a comp (async: keep the project open until the PNGs exist).
 AX.qcFrames = function (comp, dir) {

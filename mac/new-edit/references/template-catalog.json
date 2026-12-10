@@ -1,0 +1,1212 @@
+[
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Coming Up",
+  "group": "Chapters",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "chapter, next up, coming up, part two, section, moving on, earlier, previously, coming up"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Next Chapter",
+  "group": "Chapters",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "chapter, next up, coming up, part two, section, moving on, earlier, previously, next chapter"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Previous Chapter",
+  "group": "Chapters",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "chapter, next up, coming up, part two, section, moving on, earlier, previously, previous chapter"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Basic Decrease",
+  "group": "Charts",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "growth, increase, decrease, drop, rise, chart, graph, percent, progress, went up, went down, revenue, stats, basic decrease"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Basic Increase",
+  "group": "Charts",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "growth, increase, decrease, drop, rise, chart, graph, percent, progress, went up, went down, revenue, stats, basic increase"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Detailed Decrease",
+  "group": "Charts",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "growth, increase, decrease, drop, rise, chart, graph, percent, progress, went up, went down, revenue, stats, detailed decrease"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Detailed Increase",
+  "group": "Charts",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "growth, increase, decrease, drop, rise, chart, graph, percent, progress, went up, went down, revenue, stats, detailed increase"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Progress Bar",
+  "group": "Charts",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "growth, increase, decrease, drop, rise, chart, graph, percent, progress, went up, went down, revenue, stats, progress bar"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Checkbox",
+  "group": "Checkboxes",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "check, done, tick, correct, wrong, yes or no, approved, rejected, mistake, checkbox"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Checkbox Window",
+  "group": "Checkboxes",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "check, done, tick, correct, wrong, yes or no, approved, rejected, mistake, checkbox window"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Pointer Check",
+  "group": "Checkboxes",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "check, done, tick, correct, wrong, yes or no, approved, rejected, mistake, pointer check"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Pointer Cross",
+  "group": "Checkboxes",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "check, done, tick, correct, wrong, yes or no, approved, rejected, mistake, pointer cross"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Delete",
+  "group": "Elements",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "delete, remove, live, locked, private, secure, blocked, delete"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Live",
+  "group": "Elements",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "delete, remove, live, locked, private, secure, blocked, live"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Locked",
+  "group": "Elements",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "delete, remove, live, locked, private, secure, blocked, locked"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Copy",
+  "group": "Files",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "file, download, copy, folder, document, pdf, template, save, copy"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "File Download",
+  "group": "Files",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "file, download, copy, folder, document, pdf, template, save, file download"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Folder Contents",
+  "group": "Files",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "file, download, copy, folder, document, pdf, template, save, folder contents"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Folder Roll",
+  "group": "Files",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "file, download, copy, folder, document, pdf, template, save, folder roll"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Badge",
+  "group": "Handles/Links",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "link in bio, instagram, follow, handle, youtube, subscribe, description, website, url, badge, verified, badge"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Browser",
+  "group": "Handles/Links",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "link in bio, instagram, follow, handle, youtube, subscribe, description, website, url, badge, verified, browser"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "IG Bio",
+  "group": "Handles/Links",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "link in bio, instagram, follow, handle, youtube, subscribe, description, website, url, badge, verified, ig bio"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "IG Follow",
+  "group": "Handles/Links",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "link in bio, instagram, follow, handle, youtube, subscribe, description, website, url, badge, verified, ig follow"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "IG Handle",
+  "group": "Handles/Links",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "link in bio, instagram, follow, handle, youtube, subscribe, description, website, url, badge, verified, ig handle"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "YT Description",
+  "group": "Handles/Links",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "link in bio, instagram, follow, handle, youtube, subscribe, description, website, url, badge, verified, yt description"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "YT Handle",
+  "group": "Handles/Links",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "link in bio, instagram, follow, handle, youtube, subscribe, description, website, url, badge, verified, yt handle"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "YT Subscribe",
+  "group": "Handles/Links",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "link in bio, instagram, follow, handle, youtube, subscribe, description, website, url, badge, verified, yt subscribe"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Avatars",
+  "group": "Icons",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "idea, tip, pin, location, speaker, audio, timeline, people, avatar, team, avatars"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Idea",
+  "group": "Icons",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "idea, tip, pin, location, speaker, audio, timeline, people, avatar, team, idea"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Pin",
+  "group": "Icons",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "idea, tip, pin, location, speaker, audio, timeline, people, avatar, team, pin"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Speaker",
+  "group": "Icons",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "idea, tip, pin, location, speaker, audio, timeline, people, avatar, team, speaker"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Timeline",
+  "group": "Icons",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "idea, tip, pin, location, speaker, audio, timeline, people, avatar, team, timeline"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "3 Levels",
+  "group": "Level Up",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "level, beginner, pro, advanced, stage, step up, upgrade, from zero to, start to finish, journey, 3 levels"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Beginner/Pro Horizontal",
+  "group": "Level Up",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "level, beginner, pro, advanced, stage, step up, upgrade, from zero to, start to finish, journey, beginner/pro horizontal"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Beginner/Pro Vertical",
+  "group": "Level Up",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "level, beginner, pro, advanced, stage, step up, upgrade, from zero to, start to finish, journey, beginner/pro vertical"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Fire Slider",
+  "group": "Level Up",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "level, beginner, pro, advanced, stage, step up, upgrade, from zero to, start to finish, journey, fire slider"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Start/End",
+  "group": "Level Up",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "level, beginner, pro, advanced, stage, step up, upgrade, from zero to, start to finish, journey, start/end"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Destination",
+  "group": "Maps",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "map, travel, destination, from A to B, location, city, country, move to, address, destination"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Location A/B",
+  "group": "Maps",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "map, travel, destination, from A to B, location, city, country, move to, address, location a/b"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Location Dot",
+  "group": "Maps",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "map, travel, destination, from A to B, location, city, country, move to, address, location dot"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Location Pin",
+  "group": "Maps",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "map, travel, destination, from A to B, location, city, country, move to, address, location pin"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Avatar Message (Left)",
+  "group": "Messages",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "message, text, dm, chat, sent me, replied, voice note, whatsapp, imessage, avatar message (left)"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Avatar Message (Right)",
+  "group": "Messages",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "message, text, dm, chat, sent me, replied, voice note, whatsapp, imessage, avatar message (right)"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Blue Bubble (Left)",
+  "group": "Messages",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "message, text, dm, chat, sent me, replied, voice note, whatsapp, imessage, blue bubble (left)"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Blue Bubble (Right)",
+  "group": "Messages",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "message, text, dm, chat, sent me, replied, voice note, whatsapp, imessage, blue bubble (right)"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Message Pop",
+  "group": "Messages",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "message, text, dm, chat, sent me, replied, voice note, whatsapp, imessage, message pop"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Voice Message",
+  "group": "Messages",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "message, text, dm, chat, sent me, replied, voice note, whatsapp, imessage, voice message"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Balance",
+  "group": "Money",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "money, balance, bank, card, earnings, income, paid, payment, sales, revenue, checkout, goal, profit, made, balance"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Debit Card",
+  "group": "Money",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "money, balance, bank, card, earnings, income, paid, payment, sales, revenue, checkout, goal, profit, made, debit card"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Quick Checkout",
+  "group": "Money",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "money, balance, bank, card, earnings, income, paid, payment, sales, revenue, checkout, goal, profit, made, quick checkout"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Receive Money",
+  "group": "Money",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "money, balance, bank, card, earnings, income, paid, payment, sales, revenue, checkout, goal, profit, made, receive money"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Total Sales",
+  "group": "Money",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "money, balance, bank, card, earnings, income, paid, payment, sales, revenue, checkout, goal, profit, made, total sales"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Note Dynamic",
+  "group": "Notes",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "note, notes, remember, write down, list, idea, note dynamic"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Note Minimal",
+  "group": "Notes",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "note, notes, remember, write down, list, idea, note minimal"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Note Open",
+  "group": "Notes",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "note, notes, remember, write down, list, idea, note open"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "App Notification",
+  "group": "Notifications",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "notification, alert, email, mail, order, sale came in, ping, app, app notification"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Mail Notification",
+  "group": "Notifications",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "notification, alert, email, mail, order, sale came in, ping, app, mail notification"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Shop Notification",
+  "group": "Notifications",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "notification, alert, email, mail, order, sale came in, ping, app, shop notification"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Search Bar 1 Result",
+  "group": "Search Bars",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "search, google, looked up, typed, result, find, search bar 1 result"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Search Bar 3 Results",
+  "group": "Search Bars",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "search, google, looked up, typed, result, find, search bar 3 results"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Search Bar Basic",
+  "group": "Search Bars",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "search, google, looked up, typed, result, find, search bar basic"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Search Bar Send",
+  "group": "Search Bars",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "search, google, looked up, typed, result, find, search bar send"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Follower Count",
+  "group": "Social Media",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "followers, views, comment, likes, viral, dashboard, analytics, video, hook, channel, follower count"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Hook",
+  "group": "Social Media",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "followers, views, comment, likes, viral, dashboard, analytics, video, hook, channel, hook"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "IG Comment",
+  "group": "Social Media",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "followers, views, comment, likes, viral, dashboard, analytics, video, hook, channel, ig comment"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "IG Dashboard",
+  "group": "Social Media",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "followers, views, comment, likes, viral, dashboard, analytics, video, hook, channel, ig dashboard"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Views",
+  "group": "Social Media",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "followers, views, comment, likes, viral, dashboard, analytics, video, hook, channel, views"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "YT Comment",
+  "group": "Social Media",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "followers, views, comment, likes, viral, dashboard, analytics, video, hook, channel, yt comment"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "YT Player",
+  "group": "Social Media",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "followers, views, comment, likes, viral, dashboard, analytics, video, hook, channel, yt player"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Button",
+  "group": "Texts",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "button, click, cta, dots, typing, reveal, word, button"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Dots",
+  "group": "Texts",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "button, click, cta, dots, typing, reveal, word, dots"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Reveal",
+  "group": "Texts",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "button, click, cta, dots, typing, reveal, word, reveal"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Countdown",
+  "group": "Time",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "time, deadline, countdown, minutes, hours, days, clock, watch, late, schedule, countdown"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Countdown Ending",
+  "group": "Time",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "time, deadline, countdown, minutes, hours, days, clock, watch, late, schedule, countdown ending"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Time",
+  "group": "Time",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "time, deadline, countdown, minutes, hours, days, clock, watch, late, schedule, time"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Time Progress",
+  "group": "Time",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "time, deadline, countdown, minutes, hours, days, clock, watch, late, schedule, time progress"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Watch",
+  "group": "Time",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "time, deadline, countdown, minutes, hours, days, clock, watch, late, schedule, watch"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Checklist",
+  "group": "To-Do",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "to do, checklist, tasks, steps, plan, list, checklist"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Planner",
+  "group": "To-Do",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "to do, checklist, tasks, steps, plan, list, planner"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "To-Do",
+  "group": "To-Do",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "to do, checklist, tasks, steps, plan, list, to-do"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "1 Text Toggle",
+  "group": "Toggles",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "on off, switch, toggle, enable, setting, 1 text toggle"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "3 Text Toggle",
+  "group": "Toggles",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "on off, switch, toggle, enable, setting, 3 text toggle"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Green Unlock",
+  "group": "Toggles",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "on off, switch, toggle, enable, setting, green unlock"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Red Lock",
+  "group": "Toggles",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "on off, switch, toggle, enable, setting, red lock"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Restricted",
+  "group": "Toggles",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "on off, switch, toggle, enable, setting, restricted"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Switch",
+  "group": "Toggles",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "on off, switch, toggle, enable, setting, switch"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "V/X",
+  "group": "Toggles",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "on off, switch, toggle, enable, setting, v/x"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "X/V",
+  "group": "Toggles",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "on off, switch, toggle, enable, setting, x/v"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Fire Message",
+  "group": "Viral",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "viral, blew up, trending, million views, explode, fire message"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Fire Spam",
+  "group": "Viral",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "viral, blew up, trending, million views, explode, fire spam"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "IG Messages",
+  "group": "Viral",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "viral, blew up, trending, million views, explode, ig messages"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Inbox Spam",
+  "group": "Viral",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "viral, blew up, trending, million views, explode, inbox spam"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Packed DMs",
+  "group": "Viral",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "viral, blew up, trending, million views, explode, packed dms"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Trending",
+  "group": "Viral",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "viral, blew up, trending, million views, explode, trending"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Connect",
+  "group": "Work",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "work, job, laptop, office, meeting, calendar, hire, boss, connect"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Hire",
+  "group": "Work",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "work, job, laptop, office, meeting, calendar, hire, boss, hire"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Job Market",
+  "group": "Work",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "work, job, laptop, office, meeting, calendar, hire, boss, job market"
+ },
+ {
+  "pack": "Motion Essences",
+  "aep": "assets/template-packs/motion-essences/Version - 2 - Motions Essences/Motion Essence/Motion Essence.aep",
+  "comp": "Team",
+  "group": "Work",
+  "format": "9:16 1080x1920 29.97",
+  "dur": 10.01,
+  "tempo": "snappy (0.2 s moves + inertial settle)",
+  "keywords": "work, job, laptop, office, meeting, calendar, hire, boss, team"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "AI Chat Animation 01",
+  "group": "1. AI Chat Animation (Horizontal)/01. Edit/Colors",
+  "format": "3840x2160 30",
+  "dur": 20,
+  "tempo": "medium",
+  "keywords": "AI, chatgpt, claude, prompt, asked the AI, chatbot, typed into"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "AI Chat Animation 02",
+  "group": "1. AI Chat Animation (Horizontal)/01. Edit/Colors",
+  "format": "3840x2160 30",
+  "dur": 20,
+  "tempo": "medium",
+  "keywords": "AI, chatgpt, prompt, answer, generated"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "AI Chat Animation 01 (Vertical)",
+  "group": "2. AI Chat Animation (Vertical)/01. Edit/Colors",
+  "format": "2160x3840 30",
+  "dur": 20,
+  "tempo": "medium",
+  "keywords": "AI, chatgpt, prompt (vertical)"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "AI Chat Animation 02 (Vertical)",
+  "group": "2. AI Chat Animation (Vertical)/01. Edit/Colors",
+  "format": "2160x3840 30",
+  "dur": 20,
+  "tempo": "medium",
+  "keywords": "AI, chatgpt, answer (vertical)"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "Animated Text_01",
+  "group": "3. Animated Texts/1. Edit/Colors",
+  "format": "3840x2160 30",
+  "dur": 3.6,
+  "tempo": "medium (~0.9 s, 100 % landing)",
+  "keywords": "big statement, title, key phrase, hook line"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "Animated Text_02",
+  "group": "3. Animated Texts/1. Edit/Colors",
+  "format": "3840x2160 30",
+  "dur": 4.6,
+  "tempo": "medium (~0.9 s, 100 % landing)",
+  "keywords": "big statement, title, key phrase, hook line"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "Animated Text_03",
+  "group": "3. Animated Texts/1. Edit/Colors",
+  "format": "3840x2160 30",
+  "dur": 3.33,
+  "tempo": "medium (~0.9 s, 100 % landing)",
+  "keywords": "big statement, title, key phrase, hook line"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "Animated Text_04",
+  "group": "3. Animated Texts/1. Edit/Colors",
+  "format": "3840x2160 30",
+  "dur": 2.9,
+  "tempo": "medium (~0.9 s, 100 % landing)",
+  "keywords": "big statement, title, key phrase, hook line"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "Animated Text_05",
+  "group": "3. Animated Texts/1. Edit/Colors",
+  "format": "3840x2160 30",
+  "dur": 3.3,
+  "tempo": "medium (~0.9 s, 100 % landing)",
+  "keywords": "big statement, title, key phrase, hook line"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "Animated Text_06",
+  "group": "3. Animated Texts/1. Edit/Colors",
+  "format": "3840x2160 30",
+  "dur": 4.3,
+  "tempo": "medium (~0.9 s, 100 % landing)",
+  "keywords": "big statement, title, key phrase, hook line"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "Animated Text_07",
+  "group": "3. Animated Texts/1. Edit/Colors",
+  "format": "3840x2160 30",
+  "dur": 2.9,
+  "tempo": "medium (~0.9 s, 100 % landing)",
+  "keywords": "big statement, title, key phrase, hook line"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "Animated Text_08",
+  "group": "3. Animated Texts/1. Edit/Colors",
+  "format": "3840x2160 30",
+  "dur": 2.93,
+  "tempo": "medium (~0.9 s, 100 % landing)",
+  "keywords": "big statement, title, key phrase, hook line"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "Animated Text_09",
+  "group": "3. Animated Texts/1. Edit/Colors",
+  "format": "3840x2160 30",
+  "dur": 3.77,
+  "tempo": "medium (~0.9 s, 100 % landing)",
+  "keywords": "big statement, title, key phrase, hook line"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "Animated Text 10",
+  "group": "4. Text Animation/2. Final Comp/Animated Text Toolkit",
+  "format": "3840x2160 30",
+  "dur": 40,
+  "tempo": "medium",
+  "keywords": "kinetic title, phrase, emphasis word"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "SaaS Text Animation 01",
+  "group": "5. Text Presets/01. Edit/Colors/SaaS Text Animations",
+  "format": "3840x2160 29.97",
+  "dur": 3.07,
+  "tempo": "medium zoom-through",
+  "keywords": "product, software, feature, saas, launch, tagline, punchy list of words"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "SaaS Text Animation 02",
+  "group": "5. Text Presets/01. Edit/Colors/SaaS Text Animations",
+  "format": "3840x2160 29.97",
+  "dur": 2.2,
+  "tempo": "medium zoom-through",
+  "keywords": "product, software, feature, saas, launch, tagline, punchy list of words"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "SaaS Text Animation 03",
+  "group": "5. Text Presets/01. Edit/Colors/SaaS Text Animations",
+  "format": "3840x2160 29.97",
+  "dur": 4.1,
+  "tempo": "medium zoom-through",
+  "keywords": "product, software, feature, saas, launch, tagline, punchy list of words"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "SaaS Text Animation 04",
+  "group": "5. Text Presets/01. Edit/Colors/SaaS Text Animations",
+  "format": "3840x2160 29.97",
+  "dur": 1.97,
+  "tempo": "medium zoom-through",
+  "keywords": "product, software, feature, saas, launch, tagline, punchy list of words"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "SaaS Text Animation 05",
+  "group": "5. Text Presets/01. Edit/Colors/SaaS Text Animations",
+  "format": "3840x2160 29.97",
+  "dur": 2.3,
+  "tempo": "medium zoom-through",
+  "keywords": "product, software, feature, saas, launch, tagline, punchy list of words"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "SaaS Text Animation 06",
+  "group": "5. Text Presets/01. Edit/Colors/SaaS Text Animations",
+  "format": "3840x2160 29.97",
+  "dur": 3.17,
+  "tempo": "medium zoom-through",
+  "keywords": "product, software, feature, saas, launch, tagline, punchy list of words"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "SaaS Text Animation 07",
+  "group": "5. Text Presets/01. Edit/Colors/SaaS Text Animations",
+  "format": "3840x2160 29.97",
+  "dur": 2.07,
+  "tempo": "medium zoom-through",
+  "keywords": "product, software, feature, saas, launch, tagline, punchy list of words"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "SaaS Text Animation 08",
+  "group": "5. Text Presets/01. Edit/Colors/SaaS Text Animations",
+  "format": "3840x2160 29.97",
+  "dur": 2.47,
+  "tempo": "medium zoom-through",
+  "keywords": "product, software, feature, saas, launch, tagline, punchy list of words"
+ },
+ {
+  "pack": "Text Animation Bundle",
+  "aep": "assets/template-packs/text-animation-bundle/After Effects/Text Animation Bundle.aep",
+  "comp": "SaaS Text Animation 09",
+  "group": "5. Text Presets/01. Edit/Colors/SaaS Text Animations",
+  "format": "3840x2160 29.97",
+  "dur": 2.84,
+  "tempo": "medium zoom-through",
+  "keywords": "product, software, feature, saas, launch, tagline, punchy list of words"
+ }
+]

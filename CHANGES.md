@@ -1,6 +1,8 @@
 # Changes
 
 ## 2026-12-10
+- **HARD RULE - motion standard for EVERY animation** (`new-edit/references/motion-standard.md`, approved comp `assets/easing_lab_approved.aep`): moves 1.6 s+ (entrances 1.75-2.25 s) on 84/84, exits 84 out then fast, TextEvo 1.5 s. Tempo follows the host's speech: calm / brisk (1.0 s+) / snappy (0.17-0.5 s + inertial settle). Checked by `AX.smoothCheck` and `AX.textKeyCheck`.
+- **Template packs in the kit** (`new-edit/assets/template-packs/`): Motion Essences v2 (100 UI elements: money, charts, messages, notifications, search, social, maps, time, checklists...) and the Text Animation Bundle (AI chat, SaaS and kinetic text). When the host or video says something a template shows, Claude uses it (`references/template-catalog.md`, `AX.importTemplate`), with the spoken words, the video's colours and fonts, and the host's tempo. Kit download is bigger now (about 230 MB zipped).
 - **HARD RULE - smooth motion:** every move lasts at least 1.0 s (growth / entrances 1.1-1.25 s) with an 84/84 graph or a full-speed start into a 84 %+ landing; never keys a few frames apart. Only opacity fades may be short. New gate `AX.smoothCheck(comp)` must say "motion ok".
 - **HARD RULE - TextEvo timing:** every reveal 1.0 s or longer, first key leaves at full speed (0.1), last key lands at 100 %, Opacity 0. Built into `AX.textEvo` / `AX.sentence`; `AX.textKeyCheck` now fails anything shorter or eased differently.
 - **New skill /minimalstyle:** when you ask for minimal animation, Claude uses the soft UI look (raised soft-bevel surfaces, sunken wells, one accent, calm motion), always in the video's own colours, theme and fonts. Helpers in `new-edit/scripts/aa_softwhite.jsx`, reference frames in the skill.

@@ -1,0 +1,11 @@
+NOTES
+
+* These are animations .MOV transparent files
+
+* To change color use the color replace effect - choose the animation color for the target and change the other color to whatever you want.
+
+* To change speed make them faster or slower by pressing R and dragging one of the ends- press commend or control R and change to Optical Flow for smoother animation after speed / slow.
+
+* You can also duplicate the call out and use a pen tool mask to hide a specific part behind and one above the text to create "3D" feel.
+
+* Make it thicker by adding a stroke effect.

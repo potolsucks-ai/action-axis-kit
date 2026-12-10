@@ -10,7 +10,7 @@ SW.dims = function (p) { var t = p.propertyValueType;
   if (t == PropertyValueType.TwoD) return 2; if (t == PropertyValueType.ThreeD) return 3; return 1; };
 // editor easing 2026-12-10: 84 / 84 S-curve, moves >= 1.1 s (0.7 s with 10/90 was 'keys too close')
 SW.keys = function (p, k, o, i) { if (!SW.FORCE) { o = 84; i = 84; } o = o || 84; i = i || 84; while (p.numKeys) p.removeKey(1);
-  if (k.length == 2 && k[1][0] - k[0][0] < 1.1 && !SW.FORCE) k = [k[0], [k[0][0] + 1.1, k[1][1]]]; // moves >= 1.1 s
+  if (k.length == 2 && k[1][0] - k[0][0] < 1.8 && !SW.FORCE) k = [k[0], [k[0][0] + 1.8, k[1][1]]]; // moves >= 1.8 s (owner: 1.1 s still too fast)
   for (var n = 0; n < k.length; n++) p.setValueAtTime(k[n][0], k[n][1]);
   var d = SW.dims(p);
   for (var n = 1; n <= p.numKeys; n++) { var a = [], b = []; for (var j = 0; j < d; j++) { a.push(new KeyframeEase(0, i)); b.push(new KeyframeEase(0, o)); }
@@ -45,7 +45,8 @@ SW.anchorBottom = function (l, h, bottomPos) { SW.tr(l, "ADBE Anchor Point").set
 SW.anchorLeft = function (l, w, leftPos) { SW.tr(l, "ADBE Anchor Point").setValue([-w / 2, 0]); SW.ps(l).setValue(leftPos); };
 // layer styles = menu commands (comp must be in the viewer)
 SW.styles = function (c, l, list) { var ID = { dropShadow: 9000, innerShadow: 9001, outerGlow: 9002, innerGlow: 9003, bevelEmboss: 9004, gradientFill: 9007 };
-  c.openInViewer(); for (var i = 1; i <= c.numLayers; i++) c.layer(i).selected = false; l.selected = true;
+  var vw = c.openInViewer(); try { if (vw) vw.setActive(); } catch (e) {} // without setActive the menu commands are silently ignored
+  for (var i = 1; i <= c.numLayers; i++) c.layer(i).selected = false; l.selected = true;
   for (var j = 0; j < list.length; j++) app.executeCommand(ID[list[j]]); l.selected = false; return l.property("ADBE Layer Styles"); };
 SW.sv = function (ls, m, v) { try { ls.property(m.split("/")[0] + "/enabled").property(m).setValue(v); } catch (e) { SW.LOG.push("sv " + m + ": " + e); } };
 // raised soft surface: light-grey gradient, white bevel edge all round, faint soft shadow
@@ -68,7 +69,7 @@ SW.inset = function (c, l, o) { o = o || {}; var ls = SW.styles(c, l, ["bevelEmb
   SW.sv(ls, "innerShadow/distance", 4); SW.sv(ls, "innerShadow/blur", o.ish || 10);
   SW.sv(ls, "innerGlow/color", [1,1,1,1]); SW.sv(ls, "innerGlow/opacity", 50); SW.sv(ls, "innerGlow/blur", 4); return ls; };
 // TEXT: one layer per sentence, TextEvo by words (AX.sentence). Static UI labels may stay static (visible from frame 0).
-SW.say = function (c, s, o) { o.dur = Math.max(o.dur || 1.0, 1.0); o.font = o.font || "InterDisplay-Medium"; o.color = o.color ? SW.rgb(o.color) : SW.rgb(SW.INK);
+SW.say = function (c, s, o) { o.dur = Math.max(o.dur || 1.5, 1.5); o.font = o.font || "InterDisplay-Medium"; o.color = o.color ? SW.rgb(o.color) : SW.rgb(SW.INK);
   if (o.accentHex) { o.accent = {}; for (var k in o.accentHex) o.accent[k] = SW.rgb(o.accentHex[k]); }
   var L = AX.sentence(c, s, o); L.motionBlur = false; return L; };
 SW.label = function (c, s, o) { var l = c.layers.addText(s); var p = l.property("Source Text"), d = p.value; d.resetCharStyle();
