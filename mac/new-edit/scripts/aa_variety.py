@@ -13,6 +13,10 @@ BUILT: compares what was really built (effects, keyed properties, move lengths, 
   labelled differently but built the same way still fails. Fails: a comp >= 70 % similar to either of the 2 comps
   before it, the same motion signature (keyed properties + timings) on > 25 % of comps, and fewer distinct
   signatures than half the comps.
+RECIPES (scene library, references/scene-library/): every graphic cue also needs "recipe" (a library id), "variant" (A / B / C)
+  and "ref" (the reference it copies: a library reference URL or a still path). Fails: unknown recipe, missing variant / ref,
+  the same recipe + variant twice in one video, a recipe used more than 3 times, and a recipe that needs real assets
+  (front matter "real_media: required") with no "asset" path on the cue (or a path that does not exist).
 Fix the plan / rebuild the flagged comps with a different device, entrance, layout and timing, re-run, then continue.
 """
 import collections
@@ -75,7 +79,47 @@ else:
     cues = sorted([c for c in cues if isinstance(c, dict) and not recurring(c)], key=lambda c: float(c.get("start", 0)))
 
     def dev(c):
-        return str(c.get("device") or c.get("tpl") or "?").lower()
+        return str(c.get("recipe") or c.get("device") or c.get("tpl") or "?").lower()
+
+    LIB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "references", "scene-library")
+    recipes = {}
+    for r, _, fs in os.walk(LIB):
+        for f in fs:
+            if f.endswith(".md") and f.upper() not in ("INDEX.MD", "LESSONS.MD", "README.MD"):
+                txt = open(os.path.join(r, f), encoding="utf-8").read()
+                fm = txt.split("---")[1] if txt.startswith("---") else ""
+                meta = dict((ln.split(":", 1)[0].strip(), ln.split(":", 1)[1].strip()) for ln in fm.splitlines() if ":" in ln)
+                recipes[meta.get("id") or f[:-3]] = meta
+    if recipes:
+        used = collections.Counter()
+        for c in cues:
+            t, cid, rid = tc(float(c.get("start", 0))), c.get("id", "?"), str(c.get("recipe") or "")
+            if not rid:
+                issues.append(f"{t} {cid}: no \"recipe\" - pick one from references/scene-library/INDEX.md")
+                continue
+            if rid not in recipes:
+                issues.append(f"{t} {cid}: unknown recipe '{rid}' (not in references/scene-library)")
+                continue
+            if not c.get("variant"):
+                issues.append(f"{t} {cid}: recipe {rid} without \"variant\" (A / B / C from the recipe)")
+            if not c.get("ref"):
+                issues.append(f"{t} {cid}: no \"ref\" - name the reference this scene copies (recipe reference URL or a still)")
+            used[(rid, str(c.get("variant", "")).upper())] += 1
+            if recipes[rid].get("real_media", "optional").lower() == "required":
+                a = c.get("asset")
+                if not a:
+                    issues.append(f"{t} {cid}: {rid} needs real material ({recipes[rid].get('assets')}) - set \"asset\" to the file, or ask the client")
+                elif not any(os.path.exists(x if os.path.isabs(x) else os.path.join(project, x)) for x in (a if isinstance(a, list) else [a])):
+                    issues.append(f"{t} {cid}: asset not found: {a}")
+        for (rid, v), k in used.items():
+            if k > 1:
+                issues.append(f"recipe {rid} variant {v or '?'} used {k} times - use another variant or recipe")
+        per = collections.Counter()
+        for (rid, _), k in used.items():
+            per[rid] += k
+        for rid, k in per.items():
+            if k > 3:
+                issues.append(f"recipe {rid} used {k} times (max 3 per video)")
 
     for c in cues:
         miss = [k for k in ("device", "entrance", "camera", "layout") if not c.get(k) and not (k == "device" and c.get("tpl"))]

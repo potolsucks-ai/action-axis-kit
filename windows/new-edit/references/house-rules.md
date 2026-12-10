@@ -65,3 +65,8 @@ These come from about 20 delivered client videos. A client kit's rules **overrid
 ## A-roll cut (audio-accurate, patch 2026-11-06)
 - The transcript decides WHAT is cut; the audio decides WHERE (forced-aligned word edges + measured silence). Never cut on Whisper word times alone.
 - Tight but never clipped: about 0.12-0.16 s of air at a cut, no pause of 0.25 s or more left in, soft endings (s / t / th / f) keep their tail, and no kept word is ever lost. The pipeline fixes this itself; the editor never reviews cut points.
+
+## SMOOTH MOTION + TextEvo timing (owner hard rule, 2026-12-10)
+- Every move >= 1.0 s between value keys (growth / entrances 1.1–1.25 s). Graph 84/84, or out 0.1 whip into >= 84 % landing. Only opacity may be short.
+- TextEvo Strength >= 1.0 s, first key out 0.1, last key in 100, Opacity 0. Never pass `dur` < 1.0.
+- Gate: `AX.smoothCheck(comp)` = motion ok, `AX.textKeyCheck(comp)` = text ok, on every comp.

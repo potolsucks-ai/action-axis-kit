@@ -21,6 +21,10 @@ Copy-Item -Recurse -Force (Join-Path $here "ae-smooth-animation\*") $smooth
 $cave = Join-Path $env:USERPROFILE ".claude\skills\caveman"
 New-Item -ItemType Directory -Force $cave | Out-Null
 Copy-Item -Recurse -Force (Join-Path $here "caveman\*") $cave
+# minimalstyle skill: the owner's minimal (soft white UI) animation look
+$mini = Join-Path $env:USERPROFILE ".claude\skills\minimalstyle"
+New-Item -ItemType Directory -Force $mini | Out-Null
+Copy-Item -Recurse -Force (Join-Path $here "minimalstyle\*") $mini
 
 # Viewz export preset -> every Media Encoder / Premiere preset folder (Export window > Preset list)
 $ame = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Adobe\Adobe Media Encoder"

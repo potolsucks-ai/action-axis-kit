@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-10
+- **HARD RULE - smooth motion:** every move lasts at least 1.0 s (growth / entrances 1.1-1.25 s) with an 84/84 graph or a full-speed start into a 84 %+ landing; never keys a few frames apart. Only opacity fades may be short. New gate `AX.smoothCheck(comp)` must say "motion ok".
+- **HARD RULE - TextEvo timing:** every reveal 1.0 s or longer, first key leaves at full speed (0.1), last key lands at 100 %, Opacity 0. Built into `AX.textEvo` / `AX.sentence`; `AX.textKeyCheck` now fails anything shorter or eased differently.
+- **New skill /minimalstyle:** when you ask for minimal animation, Claude uses the soft UI look (raised soft-bevel surfaces, sunken wells, one accent, calm motion), always in the video's own colours, theme and fonts. Helpers in `new-edit/scripts/aa_softwhite.jsx`, reference frames in the skill.
+- **Scene library** (`new-edit/references/scene-library/`): 33 pro scene recipes (data, story/text, real things / app screens / overlays) with layout in px, timing in frames, easing, camera, premium do's, AI-slop don'ts and 3 variants each, researched from top channels and data teams, plus LESSONS.md from what our clients approved and rejected. Every graphic cue now needs a recipe + variant + reference; scenes that must show real things (dashboards, posts, maps, people) need the real file. Checked by `aa_variety.py`; the mockup page shows each scene's recipe and reference.
+
 ## 2026-12-05
 - The installer now adds the **caveman** skill (short, direct replies); `/new-edit` switches it on at the start. Credit: github.com/JuliusBrussee/caveman (Apache-2.0).
 - **Intake fix:** Claude now always asks for the client instructions for this video (and the Viewz video card's Shoot notes) in a separate message after the choice questions, and waits for your answer ("none" is fine). Phase 1 cannot start until you have answered (new `instructions` gate). Before, this question could get dropped because the question box only holds 4 questions.

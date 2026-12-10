@@ -136,11 +136,13 @@ AX.textEvo = function (layer, o) {
     fx.property(14).setValue(come === "down" ? dist : 0);
     if (o.dir !== undefined) fx.property(3).setValue(o.dir);
     for (var nm in (o.set || {})) { var pr = fx.property(isNaN(nm) ? nm : Number(nm)); if (pr) pr.setValue(o.set[nm]); } // use the index from AX.textEvoParams: names like "Y" repeat
-    var prog = AX._tevoProgress(fx), t0 = o.start !== undefined ? o.start : layer.inPoint, d = o.dur || (byWhat === "words" ? 0.5 : 0.8);
+    var prog = AX._tevoProgress(fx), t0 = o.start !== undefined ? o.start : layer.inPoint, d = o.dur || 1.0; // editor 2026-12-10: 1 s reveal; 0.4-0.5 s was "keys too close", not smooth
     var v0 = prog.numKeys ? prog.keyValue(1) : 0, v1 = prog.numKeys ? prog.keyValue(prog.numKeys) : 100;
     while (prog.numKeys) prog.removeKey(1);
     prog.setValueAtTime(t0, v0); prog.setValueAtTime(t0 + d, v1);
-    for (var j = 1; j <= 2; j++) prog.setTemporalEaseAtKey(j, [new KeyframeEase(0, j === 1 ? 70 : 33)], [new KeyframeEase(0, j === 1 ? 33 : 85)]);
+    // editor graph: leave the first key at full speed (out 0.1), land on a 100 % ease-in
+    prog.setTemporalEaseAtKey(1, [new KeyframeEase(0, 0.1)], [new KeyframeEase(0, 0.1)]);
+    prog.setTemporalEaseAtKey(2, [new KeyframeEase(0, 100)], [new KeyframeEase(0, 0.1)]);
     layer.remove();
     return L;
 };
@@ -206,7 +208,47 @@ AX.textKeyCheck = function (comp) {
         for (var b = 0; b < words.length; b++) if (a !== b && Math.abs(words[b].transform.position.value[1] - ya) < 4 && words[b].inPoint < words[a].outPoint && words[a].inPoint < words[b].outPoint) n++;
         if (n >= 3) { bad.push(n + " single-word layers on one line near '" + words[a].name + "' - use one sentence layer (AX.sentence)"); break; }
     }
+    // HARD RULE (owner 2026-12-10): every TextEvo reveal = Strength over >= 1.0 s, first key leaves at full speed (out <= 1 %),
+    // last key lands on a 100 % ease-in, TextEvo Opacity 0. Short or mid-eased reveals "don't look smooth".
+    for (var e = 1; e <= comp.numLayers; e++) {
+        var T = comp.layer(e); if (!(T instanceof TextLayer)) continue;
+        var tfx = T.property("ADBE Effect Parade").property("TextEvo"); if (!tfx) continue;
+        try { if (tfx.property(38).value !== 0) bad.push(T.name + " (TextEvo Opacity must be 0)"); } catch (x1) {}
+        var pg = AX._tevoProgress(tfx); if (!pg || pg.numKeys < 2) continue;
+        var span = pg.keyTime(pg.numKeys) - pg.keyTime(1), o1 = pg.keyOutTemporalEase(1)[0].influence, iN = pg.keyInTemporalEase(pg.numKeys)[0].influence;
+        if (span < 1.0 - comp.frameDuration / 2) bad.push(T.name + " (TextEvo " + span.toFixed(2) + " s, must be >= 1.0 s)");
+        if (o1 > 1) bad.push(T.name + " (TextEvo first key out " + o1.toFixed(0) + " %, must be 0.1)");
+        if (iN < 95) bad.push(T.name + " (TextEvo last key in " + iN.toFixed(0) + " %, must be 100)");
+    }
     return bad.length ? "TEXT RULE BROKEN in " + comp.name + ": " + bad.join(", ") : "text ok in " + comp.name;
+};
+// HARD RULE (owner 2026-12-10, "you place keyframes so close, that's why it doesn't look smooth"):
+// every move on a non-text layer (position, scale, rotation, size, trim, effect values...) spans >= 1.0 s between the keys
+// that change value, and its graph is either the 84/84 S-curve or a full-speed whip (out <= 1) into a >= 75 % landing.
+// Opacity fades may be short. Hold keys and expressions are skipped. Returns "motion ok in ..." or the offenders.
+AX.smoothCheck = function (comp) {
+    var bad = [];
+    function same(a, b) { if (a instanceof Array) { for (var i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 1e-4) return false; return true; } return Math.abs(a - b) < 1e-4; }
+    function walk(g, L) {
+        for (var i = 1; i <= g.numProperties; i++) {
+            var p = g.property(i);
+            if (p.propertyType !== PropertyType.PROPERTY) { if (p.matchName !== "ADBE Text Properties") walk(p, L); continue; }
+            if (p.numKeys < 2 || p.matchName === "ADBE Opacity" || /Opacity/i.test(p.name)) continue;
+            if (L instanceof TextLayer && p.propertyGroup(p.propertyDepth - 1) && /TextEvo/.test(String(p.propertyGroup(1).name))) continue;
+            for (var k = 1; k < p.numKeys; k++) {
+                var v0, v1; try { v0 = p.keyValue(k); v1 = p.keyValue(k + 1); } catch (x) { break; }
+                if (typeof v0 !== "number" && !(v0 instanceof Array)) break;
+                if (same(v0, v1) || p.keyOutInterpolationType(k) === KeyframeInterpolationType.HOLD) continue;
+                var dt = p.keyTime(k + 1) - p.keyTime(k), out = p.keyOutTemporalEase(k)[0].influence, inn = p.keyInTemporalEase(k + 1)[0].influence;
+                var where = L.name + " > " + p.name + " @" + p.keyTime(k).toFixed(2) + "s";
+                if (dt < 1.0 - comp.frameDuration / 2) bad.push(where + " move " + dt.toFixed(2) + " s (min 1.0)");
+                if (inn < 75) bad.push(where + " landing " + inn.toFixed(0) + " % (min 75)");
+                if (out > 1 && out < 75) bad.push(where + " start " + out.toFixed(0) + " % (84 soft or 0.1 whip)");
+            }
+        }
+    }
+    for (var l = 1; l <= comp.numLayers; l++) { var L = comp.layer(l); if (L instanceof TextLayer) continue; walk(L, L); }
+    return bad.length ? "MOTION RULE BROKEN in " + comp.name + ": " + bad.slice(0, 12).join(" | ") + (bad.length > 12 ? " | +" + (bad.length - 12) + " more" : "") : "motion ok in " + comp.name;
 };
 // Stills for aa_still_check.py: first frame, two middle frames and the last frame of a comp (async: keep the project open until the PNGs exist).
 AX.qcFrames = function (comp, dir) {

@@ -76,6 +76,7 @@ for c in cues:
 <div class="fit"><div class="stage">{under}<div class="art">{frag}</div></div></div>
 <p class="line">{html.escape(str(c.get("line") or c.get("visual") or ""))}</p>
 {('<p class="motion">Motion: ' + html.escape(str(c.get("motion"))) + '</p>') if c.get("motion") else ""}
+{('<p class="motion">Recipe: ' + html.escape(str(c.get("recipe"))) + ((" (" + html.escape(str(c.get("variant"))) + ")") if c.get("variant") else "") + ((' &middot; <a href="' + html.escape(str(c.get("ref"))) + '" target="_blank" style="color:#8fd3b6">reference</a>') if str(c.get("ref", "")).startswith("http") else ((" &middot; ref: " + html.escape(str(c.get("ref")))) if c.get("ref") else "")) + '</p>') if c.get("recipe") else ""}
 <div class="act"><label><input type="radio" name="s-{html.escape(cid)}" value="ok"> Approve</label><label><input type="radio" name="s-{html.escape(cid)}" value="change"> Change</label><textarea placeholder="What should change?" rows="2"></textarea></div>
 </article>''')
 
