@@ -223,7 +223,10 @@ def check(project):
     # 2. CTA disclaimer when a platform / service is pushed
     plat = [c for c in V.get("cta_candidates", []) if c.get("platform")]
     cta = [c for c in disc if str(c["disclaimer"]).lower() == "cta"]
-    if plat and not cta:
+    Pc = load(os.path.join(work(project), "project.json"), {}) or {}
+    if plat and not cta and Pc.get("cta_disclaimer") is False:
+        ok.append(f"CTA disclaimer skipped on purpose: {Pc.get('cta_disclaimer_reason', 'project.json cta_disclaimer false')}")
+    elif plat and not cta:
         bad.append(f"CTA at {tc(plat[0]['t'])} may push a platform / service (\"{plat[0]['text'][:70]}\") -> add a cue {{\"disclaimer\": \"cta\"}} "
                    "at the very start of the CTA, up for the whole CTA - or set project.json \"cta_disclaimer\": false with the reason")
     for c in cta:

@@ -59,8 +59,8 @@ AX.quit = function () { // save, then quit a moment later (so the caller can sti
 // ---- TEXT ANIMATION = TextEvo 2 ONLY (editor rule: never animate text with Scale / Position keys) ----
 // The TextEvo setup (pseudo effect "TextEvo" + per-character expression selector) lives in assets/textevo_template.aep.
 // It is a pseudo effect saved in the project, so it works on any PC; the TextEvo 2 panel is only needed to design new styles.
-// AX.textEvo(layer, {start: s, dur: 0.8, delay: 1.2 (frames per character), dir: 1..6, set: {"<param name>": value}})
-//   dir: 1 left->right  2 right->left  3 centre out  4 edges in  5 random  6 (see the template)
+// AX.textEvo(layer, {start: s, dur: 1.5, delay: 1.2 (frames per word), speak, come, dist, set: {"<param name>": value}})  (direction is always 1)
+//   direction (fx 3) is forced to 1 = left->right; 2-6 (right-left, centre out, edges in, random) are banned
 //   Replaces the text layer with a TextEvo copy that keeps its text, font, size, colour, position, timing and parent.
 // AX.textEvoParams(layer) lists the TextEvo controls (name = value) so you can vary them per text (blur, offset, rotation...).
 AX.TEVO_TEMPLATE = (function () { var f = new File($.fileName); return f.parent.parent.fsName.replace(/\\/g, "/") + "/assets/textevo_template.aep"; })();
@@ -134,7 +134,7 @@ AX.textEvo = function (layer, o) {
     var pick = cycle[(seen - 1 + h) % cycle.length], come = o.come === "right" || o.come === "down" ? o.come : pick[0], dist = Math.abs(o.dist !== undefined ? o.dist : pick[1]);
     fx.property(13).setValue(come === "right" ? dist : 0);
     fx.property(14).setValue(come === "down" ? dist : 0);
-    if (o.dir !== undefined) fx.property(3).setValue(o.dir);
+    fx.property(3).setValue(1); // HARD RULE: words always left -> right in spoken order. dir 2-6 (right-left, centre out, edges in, random) made text "animate randomly" (Nelson, Bible); o.dir is ignored on purpose
     for (var nm in (o.set || {})) { var pr = fx.property(isNaN(nm) ? nm : Number(nm)); if (pr) pr.setValue(o.set[nm]); } // use the index from AX.textEvoParams: names like "Y" repeat
     var prog = AX._tevoProgress(fx), t0 = o.start !== undefined ? o.start : layer.inPoint, d = o.dur || 1.5; // owner 2026-12-10: 1.5 s reveal; 0.4 s and 1.0 s both read as too fast / AI slop
     var v0 = prog.numKeys ? prog.keyValue(1) : 0, v1 = prog.numKeys ? prog.keyValue(prog.numKeys) : 100;
@@ -214,9 +214,10 @@ AX.textKeyCheck = function (comp) {
         var T = comp.layer(e); if (!(T instanceof TextLayer)) continue;
         var tfx = T.property("ADBE Effect Parade").property("TextEvo"); if (!tfx) continue;
         try { if (tfx.property(38).value !== 0) bad.push(T.name + " (TextEvo Opacity must be 0)"); } catch (x1) {}
+        try { if (tfx.property(3).value !== 1) bad.push(T.name + " (TextEvo direction " + tfx.property(3).value + ": must be 1, left -> right; others look random)"); } catch (x2) {}
         var pg = AX._tevoProgress(tfx); if (!pg || pg.numKeys < 2) continue;
         var span = pg.keyTime(pg.numKeys) - pg.keyTime(1), o1 = pg.keyOutTemporalEase(1)[0].influence, iN = pg.keyInTemporalEase(pg.numKeys)[0].influence;
-        var tmin = /\bsnappy\b/i.test(T.comment) ? 0.5 : /\bfast\b/i.test(T.comment) ? 1.0 : 1.5; // tempo per motion-standard.md rule 4 // host speaks fast: layer comment "fast" allows 1.0 s (motion-standard.md rule 4)
+        var tmin = 1.5; if (/\bfast\b/i.test(T.comment)) tmin = 1.0; if (/\bsnappy\b/i.test(T.comment)) tmin = 0.5; // no nested ?: (ExtendScript evaluates it wrongly) // tempo per motion-standard.md rule 4 // host speaks fast: layer comment "fast" allows 1.0 s (motion-standard.md rule 4)
         if (span < tmin - comp.frameDuration / 2) bad.push(T.name + " (TextEvo " + span.toFixed(2) + " s, must be >= " + tmin + " s)");
         if (o1 > 1) bad.push(T.name + " (TextEvo first key out " + o1.toFixed(0) + " %, must be 0.1)");
         if (iN < 95) bad.push(T.name + " (TextEvo last key in " + iN.toFixed(0) + " %, must be 100)");
@@ -242,7 +243,7 @@ AX.smoothCheck = function (comp) {
                 if (typeof v0 !== "number" && !(v0 instanceof Array)) break;
                 if (same(v0, v1) || p.keyOutInterpolationType(k) === KeyframeInterpolationType.HOLD) continue;
                 var dt = p.keyTime(k + 1) - p.keyTime(k), out = p.keyOutTemporalEase(k)[0].influence, inn = p.keyInTemporalEase(k + 1)[0].influence;
-                var where = L.name + " > " + p.name + " @" + p.keyTime(k).toFixed(2) + "s", snappy = /\bsnappy\b/i.test(L.comment), mmin = snappy ? 0.17 : /\bfast\b/i.test(L.comment) ? 1.0 : 1.6;
+                var where = L.name + " > " + p.name + " @" + p.keyTime(k).toFixed(2) + "s", snappy = /\bsnappy\b/i.test(L.comment), mmin = 1.6; if (/\bfast\b/i.test(L.comment)) mmin = 1.0; if (snappy) mmin = 0.17; // no nested ?:
                 var op = L.property("ADBE Transform Group") ? L.property("ADBE Transform Group").property("ADBE Opacity") : null;
                 var exit = op && op.valueAtTime(p.keyTime(k + 1), false) <= 1 && op.valueAtTime(p.keyTime(k), false) > 1; // ends invisible = an exit
                 if (dt < mmin - comp.frameDuration / 2) bad.push(where + " move " + dt.toFixed(2) + " s (min " + mmin + ")");

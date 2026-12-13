@@ -780,7 +780,8 @@ AA._isDL = function (cl) { try { var m = cl.projectItem.getMediaPath(); return /
 AA._preFile = function (name) {
     var D = $.global.AA_PRE;
     if (!D) return null;
-    for (var i = 0; i < D.items.length; i++) if (D.items[i].comp === name) return D.items[i].file;
+    var bare = String(name).replace(/\/[^\/]*\.aep$/i, ""); // Premiere names DL clips "<comp>/<file>.aep"
+    for (var i = 0; i < D.items.length; i++) if (D.items[i].comp === name || D.items[i].comp === bare) return D.items[i].file;
     return null;
 };
 AA.prerenderTracks = function () {

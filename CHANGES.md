@@ -1,5 +1,8 @@
 # Changes
 
+## 2026-12-14
+- **Fix: text animating randomly.** TextEvo words now ALWAYS reveal left to right in the order the host says them (direction 1, forced in `AX.textEvo`; `AX.textKeyCheck` fails anything else). Rule 15 no longer varies direction (right-left / centre-out / random made words pop out of order). Existing projects: paste the fix prompt from the kit owner into Claude.
+
 ## 2026-12-10
 - **HARD RULE - motion standard for EVERY animation** (`new-edit/references/motion-standard.md`, approved comp `assets/easing_lab_approved.aep`): moves 1.6 s+ (entrances 1.75-2.25 s) on 84/84, exits 84 out then fast, TextEvo 1.5 s. Tempo follows the host's speech: calm / brisk (1.0 s+) / snappy (0.17-0.5 s + inertial settle). Checked by `AX.smoothCheck` and `AX.textKeyCheck`.
 - **Template packs in the kit** (`new-edit/assets/template-packs/`): Motion Essences v2 (100 UI elements: money, charts, messages, notifications, search, social, maps, time, checklists...) and the Text Animation Bundle (AI chat, SaaS and kinetic text). When the host or video says something a template shows, Claude uses it (`references/template-catalog.md`, `AX.importTemplate`), with the spoken words, the video's colours and fonts, and the host's tempo. Kit download is bigger now (about 230 MB zipped).
