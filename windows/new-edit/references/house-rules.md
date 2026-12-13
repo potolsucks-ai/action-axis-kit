@@ -71,3 +71,6 @@ These come from about 20 delivered client videos. A client kit's rules **overrid
 - TextEvo Strength >= 1.5 s, first key out 0.1, last key in 100, Opacity 0. Never pass `dur` < 1.5.
 - Host speaks fast: start on the word, overlap; a move may drop to 1.0 s only with layer comment `fast`.
 - Gate: `AX.smoothCheck(comp)` = motion ok, `AX.textKeyCheck(comp)` = text ok, on every comp.
+
+## SIMPLE PREMIUM (owner hard rule, 2026-12-14) — full spec `references/simple-premium.md`
+- Container + content in together; each text line sweeps in whole (<= 0.6 s) then holds; rows one at a time top to bottom; repeated items as one group; one accent per scene; no placeholder squiggles; still background; ~5 reveals per scene max.

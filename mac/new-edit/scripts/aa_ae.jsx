@@ -124,7 +124,7 @@ AX.textEvo = function (layer, o) {
     var byWhat = o.by || "words", nUnits = String(L.property("Source Text").value.text).replace(/^\s+|\s+$/g, "").split(/\s+/).length;
     L.property("ADBE Text Properties").property("ADBE Text Animators").property(1).property("ADBE Text Selectors").property(1)
         .property("ADBE Text Range Type2").setValue({ chars: 1, nospace: 2, words: 3, lines: 4 }[byWhat] || 3);
-    if (o.speak !== undefined && nUnits > 1) o.delay = o.speak * comp.frameRate / (nUnits - 1); // words appear as fast as he says them
+    if (o.speak !== undefined && nUnits > 1) o.delay = Math.min(o.speak, o.drip ? o.speak : 0.6) * comp.frameRate / (nUnits - 1); // SIMPLE PREMIUM: a line sweeps in whole (<= 0.6 s) from its first spoken word, never drips word by word; o.drip only if the editor asks
     if (o.delay !== undefined) fx.property(2).setValue(o.delay);
     fx.property(38).setValue(0); // Opacity: always 0, or the whole sentence ghosts in before its words arrive
     // where the words come from: differs per sentence unless o.come / o.dist are given (fx 13 = Position X, 14 = Position Y)

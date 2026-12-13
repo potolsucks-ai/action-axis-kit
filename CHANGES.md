@@ -1,6 +1,7 @@
 # Changes
 
 ## 2026-12-14
+- **Simple premium = hard rule.** About 5 whole reveals per scene: card + content in together, each text line sweeps in whole (<= 0.6 s, `AX.textEvo` caps `speak`), rows one at a time, repeated items as one group, one accent, no placeholder squiggles, still background. See `references/simple-premium.md`.
 - **Fix: text animating randomly.** TextEvo words now ALWAYS reveal left to right in the order the host says them (direction 1, forced in `AX.textEvo`; `AX.textKeyCheck` fails anything else). Rule 15 no longer varies direction (right-left / centre-out / random made words pop out of order). Existing projects: paste the fix prompt from the kit owner into Claude.
 
 ## 2026-12-10
