@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-18
+- **HARD RULE 26 - animation QC.** New `new-edit/references/animation-principles.md` (12 principles learned frame by frame from pro motion videos + AE recipes). Things appear **in place** on the word that names them (5-frame fade), words appear with the voice, numbers count on their word, lines draw when said, then everything holds still. Only real travel (comment `travel: why`) and one focus camera move (comment `focus`) may move. No drift, no slide-ins, no camera push on every scene.
+- **New gate `AX.motionCheck(comp, {kind, noShadow})`** must say MOTION OK: fails moving text / captions, drift without a reason, the same drift on 3+ layers, a camera push on everything, scale-ins, motion blur, shadows the brand forbids. Plus `AX.motionFrames` + `aa_motion_strip.py` 8 fps strips that Claude must look at before showing a comp. Samples (2-3 scenes) are shown before any "build all".
+- Motion standard updated: the long 84/84 moves are now only for travel and focus moves; in-place reveals are short. Rule 15: text appears with the voice and stays still (TextEvo or word-timed selector, the brand decides).
+- **Timing gate tools** (`aa_timing.jsx` / `aa_timing.py`, hard rule 25) now in the kit.
+- Joanna kit: approved motion rule added to her style skill (no shadows, plain text cut on, caption halo kept).
+
 ## 2026-12-16
 - **Editor SOP added:** `Claude SOP.pdf` in the kit folder (10 pages). How to start a video, the four stops, how to tell Claude what you want, common problems and a checklist.
 

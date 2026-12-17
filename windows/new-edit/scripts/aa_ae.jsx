@@ -203,9 +203,20 @@ AX.textKeyCheck = function (comp) {
         var W = comp.layer(m);
         if (W instanceof TextLayer && !/\s/.test(String(W.property("Source Text").value.text).replace(/^\s+|\s+$/g, ""))) words.push(W);
     }
+    // on-screen y at the settled frame: follow the parent chain (a text parented to its card has a LOCAL position)
+    var tW = Math.max(0, comp.duration - 0.05);
+    var worldY = function (L) {
+        var y = L.transform.position.valueAtTime(tW, false)[1], P = L.parent;
+        while (P) {
+            var sc = P.transform.scale.valueAtTime(tW, false)[1] / 100, an = P.transform.anchorPoint.valueAtTime(tW, false)[1];
+            y = P.transform.position.valueAtTime(tW, false)[1] + (y - an) * sc; P = P.parent;
+        }
+        return y;
+    };
+    var wy = []; for (var q = 0; q < words.length; q++) wy.push(worldY(words[q]));
     for (var a = 0; a < words.length; a++) {
-        var n = 1, ya = words[a].transform.position.value[1];
-        for (var b = 0; b < words.length; b++) if (a !== b && Math.abs(words[b].transform.position.value[1] - ya) < 4 && words[b].inPoint < words[a].outPoint && words[a].inPoint < words[b].outPoint) n++;
+        var n = 1, ya = wy[a];
+        for (var b = 0; b < words.length; b++) if (a !== b && Math.abs(wy[b] - ya) < 4 && words[b].inPoint < words[a].outPoint && words[a].inPoint < words[b].outPoint) n++;
         if (n >= 3) { bad.push(n + " single-word layers on one line near '" + words[a].name + "' - use one sentence layer (AX.sentence)"); break; }
     }
     // HARD RULE (owner 2026-12-10): every TextEvo reveal = Strength over >= 1.5 s, first key leaves at full speed (out <= 1 %),
@@ -237,6 +248,7 @@ AX.smoothCheck = function (comp) {
             var p = g.property(i);
             if (p.propertyType !== PropertyType.PROPERTY) { if (p.matchName !== "ADBE Text Properties") walk(p, L); continue; }
             if (p.numKeys < 2 || p.matchName === "ADBE Opacity" || /Opacity/i.test(p.name)) continue;
+            if (!/\b(travel|focus)\b/i.test(String(L.comment)) && !/FOCUS/.test(L.name)) continue;   // 2026-12-18: in-place reveals are judged by AX.motionCheck
             if (L instanceof TextLayer && p.propertyGroup(p.propertyDepth - 1) && /TextEvo/.test(String(p.propertyGroup(1).name))) continue;
             for (var k = 1; k < p.numKeys; k++) {
                 var v0, v1; try { v0 = p.keyValue(k); v1 = p.keyValue(k + 1); } catch (x) { break; }
@@ -962,4 +974,67 @@ AX.prerenderInfo = function (names, path) {
     }
     var fo = new File(path); fo.parent.create(); fo.encoding = "UTF-8"; fo.open("w"); fo.write("[\n" + rows.join(",\n") + "\n]\n"); fo.close();
     return rows.length + " comps -> " + path + (miss.length ? " | missing: " + miss.join(", ") : "");
+};
+// ANIMATION QC (hard rule 26, owner 2026-12-18, references/animation-principles.md). Reads every keyframe, fails what the
+// principles forbid. o = {kind: "full"|"overlay", noShadow: true (brand has no shadows), allowTravel: false}
+// Layer comment tags: "travel: <why>" = a move that IS the idea (connect / send / make room / swap); "focus" = the one camera move
+// that changes what we look at. Anything else that moves is drift.
+AX.motionCheck = function (comp, o) {
+    o = o || {};
+    var bad = [], warn = [], lastKey = 0, n = comp.numLayers, moveDirs = {};
+    function keyed(p) { return p && p.numKeys > 1; }
+    function span(p) { // biggest change between any two keys (px or %)
+        var mx = 0; for (var k = 1; k < p.numKeys; k++) { var a = p.keyValue(k), b = p.keyValue(k + 1), d = 0;
+            if (a instanceof Array) { for (var i = 0; i < Math.min(2, a.length); i++) d += (a[i] - b[i]) * (a[i] - b[i]); d = Math.sqrt(d); } else d = Math.abs(a - b);
+            mx = Math.max(mx, d); } return mx; }
+    function tags(L) { var c = String(L.comment || ""); return { travel: /\btravel\b/i.test(c), focus: /\bfocus\b/i.test(c) || /FOCUS/.test(L.name) }; }
+    function chain(L) { var a = []; var p = L.parent; while (p) { a.push(p); p = p.parent; } return a; }
+    var kids = {}; for (var l = 1; l <= n; l++) { var P = comp.layer(l).parent; while (P) { kids[P.index] = (kids[P.index] || 0) + 1; P = P.parent; } }
+    if (comp.motionBlur) bad.push("comp motion blur ON");
+    for (var l2 = 1; l2 <= n; l2++) {
+        var L = comp.layer(l2), tr = L.property("ADBE Transform Group"), tg = tags(L), isText = L instanceof TextLayer;
+        if (!tr) continue;
+        if (L.motionBlur) bad.push(L.name + ": motion blur ON");
+        var pos = tr.property("ADBE Position"), sc = tr.property("ADBE Scale"), rot = tr.property("ADBE Rotate Z"), op = tr.property("ADBE Opacity");
+        try { if (pos.dimensionsSeparated) pos = null; } catch (e) {}
+        var props = [pos, sc, rot, op];
+        for (var q = 0; q < props.length; q++) if (props[q] && props[q].numKeys) lastKey = Math.max(lastKey, props[q].keyTime(props[q].numKeys));
+        // text never moves: no transform keys on it or on anything it hangs from (unless that parent is the focus camera)
+        if (isText) {
+            if (keyed(pos) || keyed(sc) || keyed(rot)) bad.push(L.name + ": TEXT MOVES (position/scale/rotation keys) - words appear in place and stay still");
+            var ch = chain(L); for (var c = 0; c < ch.length; c++) { var pt = ch[c].property("ADBE Transform Group"), ft = tags(ch[c]);
+                if (!ft.focus && !ft.travel && (keyed(pt.property("ADBE Position")) || keyed(pt.property("ADBE Scale")))) { bad.push(L.name + ": TEXT RIDES A MOVING PARENT (" + ch[c].name + ")"); break; } }
+            if (o.kind === "overlay" && (keyed(pos) || keyed(sc))) bad.push(L.name + ": CAPTION MOVES - captions are dead still");
+        }
+        // drift: position travel without a reason
+        if (keyed(pos) && !tg.travel && !tg.focus) {
+            var d = span(pos);
+            if (d > 24) { bad.push(L.name + ": DRIFT " + Math.round(d) + " px with no reason (tag the comment 'travel: why' only if the move IS the idea)");
+                var a0 = pos.keyValue(1), a1 = pos.keyValue(pos.numKeys), dir = (a1[0] > a0[0] + 2 ? "R" : (a1[0] < a0[0] - 2 ? "L" : "")) + (a1[1] > a0[1] + 2 ? "D" : (a1[1] < a0[1] - 2 ? "U" : ""));
+                moveDirs[dir] = (moveDirs[dir] || 0) + 1; }
+        }
+        // camera push: a parent of most layers that scales / moves without being a focus change
+        if ((kids[L.index] || 0) >= Math.max(3, 0.5 * n) && (keyed(sc) || keyed(pos)) && !tg.focus) bad.push(L.name + ": CAMERA PUSH on everything - the camera only moves to change focus (comment 'focus')");
+        // entrances: scale pops / big scale-ins are not "in place"
+        if (keyed(sc) && !tg.travel && !tg.focus && span(sc) > 12) bad.push(L.name + ": SCALE-IN " + Math.round(span(sc)) + " % (appear in place: <= 12 %)");
+        // fades: in place = short; a long fade reads as mush
+        if (keyed(op)) for (var k = 1; k < op.numKeys; k++) { var dt = op.keyTime(k + 1) - op.keyTime(k), v0 = op.keyValue(k), v1 = op.keyValue(k + 1);
+            if (v0 < v1 && op.keyOutInterpolationType(k) !== KeyframeInterpolationType.HOLD && dt > 0.75) warn.push(L.name + ": slow fade-in " + dt.toFixed(2) + " s"); }
+        // shadows the brand does not allow (captions over A-roll may keep a halo named 'halo')
+        if (o.noShadow) { var fx = L.property("ADBE Effect Parade"); if (fx) for (var e = 1; e <= fx.numProperties; e++)
+            if (fx.property(e).matchName === "ADBE Drop Shadow" && !(o.kind === "overlay" && isText && /halo/i.test(fx.property(e).name))) bad.push(L.name + ": DROP SHADOW (brand: no shadows)"); }
+    }
+    for (var dk in moveDirs) if (moveDirs[dk] >= 3) bad.push("PATTERN: " + moveDirs[dk] + " layers drift the same way (" + dk + ") - motion copied, not motivated");
+    if (o.kind !== "overlay" && comp.duration - lastKey < 0.8 && comp.duration > 2.5) warn.push("no still hold at the end (" + (comp.duration - lastKey).toFixed(2) + " s after the last key; hold >= 0.8 s so it can be read)");
+    var out = bad.length ? "MOTION QC FAIL " + comp.name + ": " + bad.slice(0, 14).join(" | ") + (bad.length > 14 ? " | +" + (bad.length - 14) + " more" : "") : "MOTION OK " + comp.name;
+    if (warn.length) out += " || look: " + warn.slice(0, 6).join(" | ");
+    return out;
+};
+// 8 fps stills for the motion strip (aa_motion_strip.py): PROJ/_axis/qc/motion/<comp>/fNNN.png. Async: keep the project open until written.
+AX.motionFrames = function (comp, dir, fps) {
+    fps = fps || 8; var step = Math.max(1, Math.round(comp.frameRate / fps)), safe = comp.name.replace(/[^A-Za-z0-9_\-]/g, "_");
+    var d = new Folder(dir + "/" + safe); d.create(); var old = d.getFiles("*.png"); for (var z = 0; z < old.length; z++) old[z].remove();
+    var nfr = Math.round(comp.duration * comp.frameRate), files = [], mf = new File(d.fsName + "/_step.txt"); mf.open("w"); mf.write(String(step / comp.frameRate)); mf.close();
+    for (var f = 0, i = 0; f < nfr; f += step, i++) { var fl = new File(d.fsName.replace(/\\/g, "/") + "/f" + ("00" + i).slice(-3) + ".png"); comp.saveFrameToPng(f / comp.frameRate, fl); files.push(fl.fsName); }
+    return files;
 };

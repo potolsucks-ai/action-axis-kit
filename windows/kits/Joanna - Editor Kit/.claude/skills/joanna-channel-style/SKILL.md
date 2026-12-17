@@ -36,6 +36,12 @@ strict kit. If a visual could illustrate any sentence, it is wrong.
 - **Smooth S-curves**, speed 0 at both ends, long soft settle (AE ease out 50 / in 80 or 60/75). No bounce, no overshoot, no snap-scale.
 - **Text is plain: words cut on in place, on the spoken word.** No slide, no fade, no re-centring slide, no typewriter, no tracking.
   (Rev 4: "check how she does her text - no animation, just simple".)
+- **2026-12-18 (owner approved the J3 samples, "great improvements, follow this animation principle"; wins over the lines below where
+  they differ):** cards, tiles, logos and photos **appear in place** on the word that names them (5-frame fade, no rise, no slide);
+  words cut on with her voice (Expressible Selector on the aligned word times); numbers count up on their word; lines / routes draw
+  left -> right when said; dashboards are there from frame 1 as a skeleton and fill on the words; one focus camera move only where
+  the eye must go somewhere else (roadmaps); everything then holds still. No drift, no per-scene camera push, no shadows (captions
+  keep the halo). Gate: `AX.motionCheck(comp, {kind, noShadow: true})` + 8 fps strips (new-edit hard rule 26).
 - Objects (cards, figures, badges) rise ~60 px + fade over ~24 frames; slides ×1.6 slower than a "snappy" default; pushes 16 frames.
 - **Never an empty or static frame**, including the first frames after a push ("literally a static empty frame, the transition hasn't
   happened"): the scene's main element is visible from frame 1; something always moves (needle tremble, slow camera drift, counters).

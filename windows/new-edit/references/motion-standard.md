@@ -1,4 +1,10 @@
-# Motion standard — HARD RULE for EVERY animation in the kit (owner-approved 2026-12-10)
+# Motion standard — HARD RULE for EVERY animation in the kit (owner-approved 2026-12-10, updated 2026-12-18)
+
+> **2026-12-18 update (owner approved the Joanna 3 samples: "great improvements, follow this animation principle"):**
+> `references/animation-principles.md` comes FIRST. Things appear **in place** on their word (5-frame fade, at most a 4 % settle) and then
+> hold still; nothing drifts, nothing slides in, no camera push on every scene. The long 84/84 moves below are only for things that
+> really **travel** (a move that is the idea, comment `travel:`) and for the one **focus** camera move (comment `focus`). Text never
+> moves. `AX.motionCheck` = MOTION OK is the gate; `AX.smoothCheck` still checks the graphs of travel / focus moves.
 
 Applies to all clients, all styles (tempo per rule 4) (minimal, brand kits, dark, anything) and every AE build: cards, overlays,
 full-screen scenes, hooks, lower thirds, counters, text. A client's brand kit changes colours and fonts, never these graphs.
