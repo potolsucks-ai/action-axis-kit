@@ -68,7 +68,7 @@ def work(project, *sub):
 def load(path, default=None):
     if not os.path.exists(path):
         return default
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8-sig") as f:   # -sig: Windows PowerShell 5.1 writes UTF-8 files with a BOM
         return json.load(f)
 
 

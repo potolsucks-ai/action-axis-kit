@@ -35,7 +35,7 @@ except Exception:  # noqa: BLE001
 
 def jload(p, d=None):
     try:
-        with open(p, encoding="utf-8") as f:
+        with open(p, encoding="utf-8-sig") as f:   # -sig: Windows PowerShell 5.1 writes UTF-8 files with a BOM
             return json.load(f)
     except Exception:  # noqa: BLE001
         return d
@@ -167,7 +167,11 @@ def pyw():
 
 def install_schedule():
     if "--repo" in sys.argv:
-        cfg = jload(CFG, {}) or {}
+        cfg = jload(CFG)
+        if cfg is None and os.path.exists(CFG):   # never overwrite settings we cannot read (cache folder, client kits)
+            print("cannot read " + CFG + " - nothing changed")
+            return 1
+        cfg = cfg or {}
         cfg["kit_repo"] = os.path.abspath(sys.argv[sys.argv.index("--repo") + 1])
         jsave(CFG, cfg)
     me = os.path.abspath(__file__)

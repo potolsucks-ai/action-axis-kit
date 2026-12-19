@@ -32,7 +32,9 @@ New-Item -ItemType Directory -Force $mini | Out-Null
 Copy-Item -Recurse -Force (Join-Path $here "minimalstyle\*") $mini
 
 # Viewz export preset -> every Media Encoder / Premiere preset folder (Export window > Preset list)
-$ame = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Adobe\Adobe Media Encoder"
+$docs = [Environment]::GetFolderPath("MyDocuments")
+if (-not $docs) { $docs = Join-Path $env:USERPROFILE "Documents" }
+$ame = Join-Path $docs "Adobe\Adobe Media Encoder"
 if (Test-Path $ame) {
     Get-ChildItem $ame -Directory | Where-Object { $_.Name -match '^\d+\.\d+$' } | ForEach-Object {
         $pd = Join-Path $_.FullName "Presets"; New-Item -ItemType Directory -Force $pd | Out-Null
@@ -62,7 +64,7 @@ Get-ChildItem (Join-Path $here "kits") -Directory -Filter "* - Editor Kit" | For
 }
 $cfg | Add-Member -NotePropertyName kits_home -NotePropertyValue $KitsDir -Force
 $cfg | Add-Member -NotePropertyName kits -NotePropertyValue $kitPaths -Force
-$cfg | ConvertTo-Json -Depth 5 | Out-File -Encoding utf8 $cfgPath
+[IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json -Depth 5))   # plain UTF-8: Out-File adds a BOM that Python cannot read
 [Environment]::SetEnvironmentVariable("HF_HOME", (Join-Path $CacheDir "huggingface"), "User")
 [Environment]::SetEnvironmentVariable("TORCH_HOME", (Join-Path $CacheDir "torch"), "User")
 [Environment]::SetEnvironmentVariable("PIP_CACHE_DIR", (Join-Path $CacheDir "pip"), "User")

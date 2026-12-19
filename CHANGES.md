@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-20b
+- **Windows fix, important:** the installer saved the kit's settings in a format the kit's scripts could not read, and switching on auto-update could then wipe the cache folder and client kit list. Both fixed, and this update repairs a PC where it already happened.
+- The installer no longer stops when Windows has no Documents folder, and the updater now says so when an install fails.
+
 ## 2026-12-20
 - **Ideas first.** Every graphic starts from a creative brief (`new-edit/references/scene-ideas.md`): three ideas, then the one that SHOWS the line with the sound off. His words in boxes, pills or rows is a failed scene. New gate `aa_ideas.py`, and `mockups/mute.html` shows every scene with its words hidden.
 - **Timing fixed.** Graphics could start up to 0.5 s early after a pause, because some scripts used rough word times. They now use the times matched to the audio, and every change in a scene is tied to his exact word (`_axis/event_plan.md`).
