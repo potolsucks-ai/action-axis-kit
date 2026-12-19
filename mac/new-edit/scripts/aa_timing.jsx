@@ -58,14 +58,37 @@ AX.timingDump = function (names, outPath) {
             var L = c.layer(l);
             if (!L.enabled || L.guideLayer || L.adjustmentLayer || (L instanceof CameraLayer) || (L instanceof LightLayer)) continue;
             var ty = typeOf(L); if (ty === "null" || ty === "other") continue;
-            var k0 = 1e9; walk(L, function (p) { if (p.keyTime(1) < k0) k0 = p.keyTime(1); });
+            // 2026-12-18: a hidden opacity key (value 0, held) is not "on screen"; start = when opacity first leaves 0
+            var opStart = function (p) {
+                if (p.keyValue(1) > 0.5) return p.keyTime(1);
+                for (var k = 2; k <= p.numKeys; k++) if (p.keyValue(k) > 0.5) return p.keyOutInterpolationType(k - 1) === KeyframeInterpolationType.HOLD ? p.keyTime(k) : p.keyTime(k - 1);
+                return 1e9;
+            };
+            var k0 = 1e9; walk(L, function (p) { var kt = (p.matchName === "ADBE Opacity" && p.propertyGroup(1).matchName === "ADBE Transform Group") ? opStart(p) : p.keyTime(1); if (kt < k0) k0 = kt; });
             var start = k0 > 1e8 ? L.inPoint : Math.max(k0, L.inPoint);
+            // words revealed by an expression on the spoken times ("var T=[...]" in a text animator selector): start = the first word
+            if (L instanceof TextLayer) { try { var an = L.property("ADBE Text Properties").property("ADBE Text Animators");
+                for (var ai = 1; ai <= an.numProperties; ai++) { var sels = an.property(ai).property("ADBE Text Selectors"); if (!sels) continue;
+                    for (var si = 1; si <= sels.numProperties; si++) { var sl = sels.property(si); for (var pi = 1; pi <= sl.numProperties; pi++) { var pp2 = sl.property(pi);
+                        if (pp2.propertyType === PropertyType.PROPERTY && pp2.canSetExpression && pp2.expressionEnabled && pp2.expression.indexOf("var T=[") >= 0) {
+                            var t0w = parseFloat(pp2.expression.split("var T=[")[1]); if (!isNaN(t0w)) start = Math.max(start, t0w); } } } } } catch (eT) {} }
             var land = start;
             walk(L, function (p) {
                 if (p.numKeys < 2) return; var a = p.keyTime(1), b = p.keyTime(2); if (a > start + 0.6) return;
                 var isOp = p.matchName === "ADBE Opacity", lt = isOp ? b : a + 0.6 * (b - a);
                 if (lt > land) land = lt;
             });
+            // acts = every moment something changes on it (its own keys, its parents' transform keys, typing start): the static-scene gate
+            var acts = {}; walk(L, function (p) { for (var kk = 1; kk <= p.numKeys; kk++) acts[p.keyTime(kk).toFixed(2)] = 1; });
+            var Pp = L.parent; while (Pp) { walk(Pp.property("ADBE Transform Group"), function (p) { for (var kk = 1; kk <= p.numKeys; kk++) acts[p.keyTime(kk).toFixed(2)] = 1; }); Pp = Pp.parent; }
+            if (L instanceof TextLayer) { try { var an2 = L.property("ADBE Text Properties").property("ADBE Text Animators");
+                for (var a2 = 1; a2 <= an2.numProperties; a2++) { var sl2 = an2.property(a2).property("ADBE Text Selectors"); if (!sl2) continue;
+                    for (var s2 = 1; s2 <= sl2.numProperties; s2++) { var sx2 = sl2.property(s2); for (var p2 = 1; p2 <= sx2.numProperties; p2++) { var e2 = sx2.property(p2);
+                        if (e2.propertyType === PropertyType.PROPERTY && e2.canSetExpression && e2.expressionEnabled && e2.expression.indexOf("var t0=") >= 0) {
+                            // typing over a span (t0..t1) counts as a visible change every second (static-scene gate)
+                            var tt = parseFloat(e2.expression.split("var t0=")[1]); if (!isNaN(tt)) acts[tt.toFixed(2)] = 1;
+                            var tz = parseFloat((e2.expression.split("t1=")[1] || "")); if (!isNaN(tt) && !isNaN(tz)) { for (var tk = tt + 1; tk < tz; tk += 1) acts[tk.toFixed(2)] = 1; acts[tz.toFixed(2)] = 1; } } } } } } catch (eA) {} }
+            var actl = []; for (var ak in acts) actl.push(ak);
             var reveal = null, ep = L.property("ADBE Effect Parade");
             if (ep) walk(ep, function (p) { if (reveal === null && p.name === "Opacity" && p.numKeys >= 2) reveal = p.keyTime(1); });
             var tr = (L.outPoint < tEnd || L.inPoint > tEnd) ? Math.min(c.duration - 0.04, Math.max(0, start + 2.2)) : tEnd;
@@ -75,9 +98,11 @@ AX.timingDump = function (names, outPath) {
             if (ty === "text") { try { txt = L.property("ADBE Text Properties").property("ADBE Text Document").valueAtTime(tr, false).text; } catch (e2) {} }
             if (ty === "footage" && L.source.file) src = L.source.file.name;
             if (ty === "precomp") src = L.source.name;
+            // a counter = text driven by a keyed slider on the same layer: count = when the number starts to change (aa_story_check.py)
+            var count = null; if (ty === "text" && ep) { try { var sd = L.property("ADBE Text Properties").property("ADBE Text Document"); if (sd.expressionEnabled) walk(ep, function (p) { if (p.matchName === "ADBE Slider Control-0001" && p.numKeys >= 2 && (count === null || p.keyTime(1) < count)) count = p.keyTime(1); }); } catch (eC) {} }
             rows.push('{"i":' + l + ',"name":"' + esc(L.name) + '","type":"' + ty + '","text":"' + esc(txt) + '","src":"' + esc(src) +
                 '","start":' + start.toFixed(3) + ',"land":' + land.toFixed(3) + ',"reveal":' + (reveal === null ? "null" : reveal.toFixed(3)) +
-                ',"in":' + L.inPoint.toFixed(3) + ',"out":' + L.outPoint.toFixed(3) + ',"rect":' + (r ? "[" + r.join(",") + "]" : "null") + ',"full":' + full + "}");
+                ',"in":' + L.inPoint.toFixed(3) + ',"out":' + L.outPoint.toFixed(3) + ',"rect":' + (r ? "[" + r.join(",") + "]" : "null") + ',"count":' + (count === null ? "null" : count.toFixed(3)) + ',"full":' + full + ',"acts":[' + actl.join(",") + "]}");
         }
         out.push('"' + esc(c.name) + '":{"dur":' + c.duration.toFixed(3) + ',"w":' + c.width + ',"h":' + c.height + ',"layers":[' + rows.join(",") + "]}");
     }

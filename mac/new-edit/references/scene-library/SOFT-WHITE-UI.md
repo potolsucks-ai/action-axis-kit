@@ -4,6 +4,8 @@ The owner picked this look ("i like the white one / it looks clean / basically y
 Source: Sonduck "5 Motion Graphic Styles" (hQpIL6xlVSo), soft white UI part. Use it for every
 full-screen scene and card. **It always takes the video's colour palette, theme and fonts** (brand kit → editor's own graphics → footage grade); the colours below are only the fallback. It is not a 3D pass: depth comes only from bevel light, never tilts.
 
+It is a finish, not an idea: the scene's object comes from `../scene-ideas.md` first.
+
 ## Look
 - BG #E6E7EB + radial Gradient Ramp #F7F7F9 (centre, upper middle) → #D6D8DE (bottom). Grain 1.5.
 - Ink #1C1E24, mute #8B8F9C, ONE accent (#2F5BEA or the client accent). Inter Display Medium/SemiBold.

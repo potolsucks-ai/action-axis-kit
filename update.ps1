@@ -19,6 +19,5 @@ $args2 = @("-ExecutionPolicy", "Bypass", "-File", (Join-Path $here "windows\inst
 if ($SkipPip) { $args2 += "-SkipPip" }
 & powershell @args2
 # auto-update: this PC checks GitHub once a day (and at log-on) and installs new kit versions by itself, silently
-$au = Join-Path $env:USERPROFILE ".claude\skills
-ew-edit\scriptsa_autoupdate.py"
+$au = Join-Path $env:USERPROFILE ".claude\skills\new-edit\scripts\aa_autoupdate.py"
 if ((Test-Path $au) -and -not $env:AA_AUTOUPDATE) { python $au install-schedule --repo $here }

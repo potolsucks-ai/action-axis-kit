@@ -25,15 +25,12 @@ These rules are the minimum. A client kit can add to them; it never loosens them
 
 ## 4. Hierarchy and contrast
 - One focal point per scene: the thing he is saying right now is the biggest and brightest element. Everything else is smaller, dimmer or later.
-- Text contrast at least 4.5:1 against what is behind it (7:1 for small text). No text on busy footage without a solid or blurred-card base.
+- Text contrast at least 4.5:1 against what is behind it (7:1 for small text). No text on busy footage without a frosted-glass base (plain white captions the editor asked for are the exception).
 - At most 1 accent colour per scene (from the kit); the accent marks the key word or number, nothing else.
 - Consistent corner radius and stroke weight across a whole video (pick once per project, write it in HANDOVER).
 
-## 5. Motion that respects the layout
-- Elements animate INTO their final, aligned position; the settled frame is the one that is measured and must be perfect.
-- Scale pops grow from the element's centre (anchor rule). Slides travel along the alignment axis, not diagonally across it.
-- Stagger related items in reading order (left→right, top→bottom), 2-4 frames apart.
-- Nothing overlaps text at any moment of the settled hold; during a move, an element may pass behind text only if it is fully covered.
+## 5. Motion
+See `animation.md`. The settled frame is the one that is measured and must be perfect; nothing covers text while it holds.
 
 ## 6. Self-check before calling a comp done
 1. `AX.designCheck(comp)` = **DESIGN OK** (start, layout, text rules). Fix every line; re-run.

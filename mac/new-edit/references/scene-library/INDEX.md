@@ -1,12 +1,7 @@
-# Scene library - pick a recipe for EVERY graphic cue
+# Scene library: optional layout help, after the idea
 
-Each recipe is a full build spec learned from real top-tier work (Vox, Johnny Harris, Ali Abdaal, FT / Bloomberg / Economist data teams, Apple, School of Motion, Bart_VFX, dnyxstudios) and from what OUR clients approved or rejected (`LESSONS.md`).
-Read the recipe file before mocking up or building the scene: layout in px, beat table in frames, easing, camera, premium DO / slop DON'T, 3 variants, SFX.
-
-**How to use (rule 16):** every graphic cue in `cues.json` gets `"recipe": "<id>"`, `"variant": "A"|"B"|"C"` and `"ref"` (the recipe reference URL it copies, or a still). `real_media: required` = the cue also needs `"asset"` (the real screenshot / photo / map / B-roll file); no file = ask the client (missing-assets list), never invent a stand-in. `aa_variety.py` checks all of this.
-Same recipe max 3 times per video, never the same recipe + variant twice. Client kit colours and fonts always win over the recipe's colour roles.
-
-Gap: only 2 overlay recipes so far (the 10 % on-A-roll share). For other overlays use the overlay variants inside the recipes and devices 13-15 in `animation-ideas.md`; keep heads clear.
+Choose the idea first (`../scene-ideas.md`). Then, if one of these fits it, open the recipe for proportions and composition. Motion numbers in recipes are old: `../animation.md` wins. No recipe fits = design the scene yourself.
+`real_media: required` = the cue needs `"asset"`, the real file. No file = ask the client, never draw a stand-in. Client colours and fonts always win.
 
 ## Data and numbers
 

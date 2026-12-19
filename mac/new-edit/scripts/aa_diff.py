@@ -11,7 +11,7 @@ import re
 import shutil
 import sys
 
-from aa_common import load, norm, roles, save, tc, work
+from aa_common import between_aligned, load, norm, roles, save, tc, transcript_words, work
 
 TPS = 254016000000
 project, new = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
@@ -44,15 +44,15 @@ if "--words" in sys.argv:
     cams = {os.path.normcase(os.path.abspath(p)) for p in P["roles"]["cam1"]}
     v1 = sorted([r for r in now if r["kind"] == "V" and r["track"] == 1 and os.path.normcase(os.path.abspath(r["media"])) in cams],
                 key=lambda r: r["start"])
-    words = []
+    words, src = [], {}
     for r in v1:
-        stem = os.path.splitext(os.path.basename(r["media"]))[0]
-        T = load(os.path.join(work(project, "transcripts"), stem + ".json"))
-        for w in (T or {}).get("words", []):
+        if r["media"] not in src:   # forced-aligned edges: Whisper's own starts are 0.15-0.2 s off, often 0.5 s (2026-12-20)
+            src[r["media"]] = between_aligned(transcript_words(project, r["media"])[0])
+        for w in src[r["media"]]:
             mid = (w[0] + w[1]) / 2
             if r["in"] <= mid < r["out"]:
                 s0 = r["start"] + max(w[0], r["in"]) - r["in"]
-                words.append([round(s0, 3), round(r["start"] + min(w[1], r["out"]) - r["in"], 3), w[2], w[3] if len(w) > 3 else 1.0])
+                words.append([round(s0, 3), round(r["start"] + min(w[1], r["out"]) - r["in"], 3), w[2], w[3]])
     words.sort(key=lambda w: w[0])
     joins = [round(r["start"], 4) for r in v1[1:]]
     save(os.path.join(work(project), "cut_words.json"), {"fps": fps, "words": words, "joins": joins, "from": os.path.basename(new)})

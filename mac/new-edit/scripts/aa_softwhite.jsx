@@ -14,7 +14,7 @@ SW.keys = function (p, k, o, i) { if (!SW.FORCE) { o = 84; i = 84; } o = o || 84
   for (var n = 0; n < k.length; n++) p.setValueAtTime(k[n][0], k[n][1]);
   var d = SW.dims(p);
   for (var n = 1; n <= p.numKeys; n++) { var a = [], b = []; for (var j = 0; j < d; j++) { a.push(new KeyframeEase(0, i)); b.push(new KeyframeEase(0, o)); }
-    try { p.setTemporalEaseAtKey(n, a, b); } catch (e) { SW.LOG.push("ease " + p.name + ": " + e); } } };
+    try { p.setTemporalEaseAtKey(n, a, b); } catch (e) { SW.LOG.push("ease " + p.name + ": " + e.toString()); } } };
 SW.fx = function (l, m) { return l.property("ADBE Effect Parade").addProperty(m); };
 SW.setp = function (e, m, v) { try { e.property(m).setValue(v); } catch (x) { SW.LOG.push("fx " + m + ": " + x); } };
 SW.tr = function (l, m) { return l.property("ADBE Transform Group").property(m); };
@@ -39,7 +39,7 @@ SW.shape = function (c, name, kind, w, h, r, fill, stroke, sw, pos) {
 SW.vec = function (l) { return l.property("ADBE Root Vectors Group").property(1).property("ADBE Vectors Group"); };
 SW.trim = function (l) { return SW.vec(l).addProperty("ADBE Vector Filter - Trim"); };
 SW.taper = function (l) { try { var t = SW.vec(l).property("ADBE Vector Graphic - Stroke").property("ADBE Vector Stroke Taper");
-  t.property("ADBE Vector Taper Start Length").setValue(100); t.property("ADBE Vector Taper End Length").setValue(100); } catch (e) { SW.LOG.push("taper " + e); } };
+  t.property("ADBE Vector Taper Start Length").setValue(100); t.property("ADBE Vector Taper End Length").setValue(100); } catch (e) { SW.LOG.push("taper " + e.toString()); } };
 // anchor a shape (content centred on 0,0) at its bottom / left edge so it grows from there
 SW.anchorBottom = function (l, h, bottomPos) { SW.tr(l, "ADBE Anchor Point").setValue([0, h / 2]); SW.ps(l).setValue(bottomPos); };
 SW.anchorLeft = function (l, w, leftPos) { SW.tr(l, "ADBE Anchor Point").setValue([-w / 2, 0]); SW.ps(l).setValue(leftPos); };
@@ -48,7 +48,7 @@ SW.styles = function (c, l, list) { var ID = { dropShadow: 9000, innerShadow: 90
   var vw = c.openInViewer(); try { if (vw) vw.setActive(); } catch (e) {} // without setActive the menu commands are silently ignored
   for (var i = 1; i <= c.numLayers; i++) c.layer(i).selected = false; l.selected = true;
   for (var j = 0; j < list.length; j++) app.executeCommand(ID[list[j]]); l.selected = false; return l.property("ADBE Layer Styles"); };
-SW.sv = function (ls, m, v) { try { ls.property(m.split("/")[0] + "/enabled").property(m).setValue(v); } catch (e) { SW.LOG.push("sv " + m + ": " + e); } };
+SW.sv = function (ls, m, v) { try { ls.property(m.split("/")[0] + "/enabled").property(m).setValue(v); } catch (e) { SW.LOG.push("sv " + m + ": " + e.toString()); } };
 // raised soft surface: light-grey gradient, white bevel edge all round, faint soft shadow
 SW.soft = function (c, l, o) { o = o || {}; var ls = SW.styles(c, l, ["gradientFill", "bevelEmboss", "dropShadow"]);
   SW.sv(ls, "gradientFill/mode2", 1); SW.sv(ls, "gradientFill/opacity", o.grad === undefined ? 9 : o.grad); SW.sv(ls, "gradientFill/angle", 90); SW.sv(ls, "gradientFill/reverse", 1);
@@ -60,7 +60,7 @@ SW.soft = function (c, l, o) { o = o || {}; var ls = SW.styles(c, l, ["gradientF
   SW.sv(ls, "dropShadow/distance", o.dist || 14); SW.sv(ls, "dropShadow/blur", o.size || 36); return ls; };
 // inset well ("hole" in the background): fill opacity 0, inner bevel shadow top-left, inner shadow, white inner glow
 SW.inset = function (c, l, o) { o = o || {}; var ls = SW.styles(c, l, ["bevelEmboss", "innerShadow", "innerGlow"]);
-  try { ls.property("ADBE Blend Options Group").property("ADBE Adv Blend Group").property("ADBE Layer Fill Opacity2").setValue(0); } catch (e) { SW.LOG.push("fillop " + e); }
+  try { ls.property("ADBE Blend Options Group").property("ADBE Adv Blend Group").property("ADBE Layer Fill Opacity2").setValue(0); } catch (e) { SW.LOG.push("fillop " + e.toString()); }
   SW.sv(ls, "bevelEmboss/bevelStyle", 2); SW.sv(ls, "bevelEmboss/strengthRatio", 100); SW.sv(ls, "bevelEmboss/blur", o.bevel || 5); SW.sv(ls, "bevelEmboss/softness", 3);
   SW.sv(ls, "bevelEmboss/localLightingAngle", -60); SW.sv(ls, "bevelEmboss/localLightingAltitude", 30);
   SW.sv(ls, "bevelEmboss/highlightColor", [1,1,1,1]); SW.sv(ls, "bevelEmboss/highlightOpacity", 100);

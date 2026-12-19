@@ -2,7 +2,7 @@
 
 **Rule (owner 2026-12-10):** when the host or the video says something that matches a template here, USE the template instead of building from scratch.
 Match each cue's words against `keywords` (`template-catalog.json`). On a match: `AX.importTemplate(aep, comp)` (aa_ae.jsx), replace its text with the spoken words,
-recolour it to the video's palette and fonts, retime it to the host's tempo (motion-standard rule 4), keep it off the host's face. Never use one template twice in a row.
+recolour it to the video's palette and fonts, retime it to the host's tempo (animation.md), keep it off the host's face. Never use one template twice in a row.
 
 | Pack | Group | Comp | Format | Dur | Tempo | Triggers |
 |---|---|---|---|---|---|---|

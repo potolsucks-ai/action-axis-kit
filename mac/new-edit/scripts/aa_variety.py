@@ -3,20 +3,12 @@ usage:
   python aa_variety.py <project> [cues.json]                    PLAN gate, before building
   python aa_variety.py <project> --built <fingerprints.json>    BUILT gate, after building (AX.fingerprints writes the file)
 
-PLAN: reads _axis/cues.json (or the given file): a list of cues, or {"cues": [...]}, each with
-  "device" (references/animation-ideas.md table, or "tpl" if no device), "entrance", "camera", "layout", "text"
-  (the text reveal: TextEvo dir / style), "start", "end", "track"/"kind".
-  Fails: the same device twice in a row, a device used for > 20 % of cues, the same entrance / camera / layout / text
-  reveal on either of the 2 cues before, 3+ full-screen scenes in a row with the same device family, and cues missing
-  device / entrance / camera / layout.
+PLAN: reads _axis/cues.json. Fails: the same object twice in a row, three scenes in a row with the same layout.
 BUILT: compares what was really built (effects, keyed properties, move lengths, easing, layer mix, camera) - a cue
   labelled differently but built the same way still fails. Fails: a comp >= 70 % similar to either of the 2 comps
   before it, the same motion signature (keyed properties + timings) on > 25 % of comps, and fewer distinct
   signatures than half the comps.
-RECIPES (scene library, references/scene-library/): every graphic cue also needs "recipe" (a library id), "variant" (A / B / C)
-  and "ref" (the reference it copies: a library reference URL or a still path). Fails: unknown recipe, missing variant / ref,
-  the same recipe + variant twice in one video, a recipe used more than 3 times, and a recipe that needs real assets
-  (front matter "real_media: required") with no "asset" path on the cue (or a path that does not exist).
+RECIPES are optional. A cue that names one: it must exist, its real_media must be there ("asset"), same recipe + variant once, max 3 per recipe.
 Fix the plan / rebuild the flagged comps with a different device, entrance, layout and timing, re-run, then continue.
 """
 import collections
@@ -79,7 +71,7 @@ else:
     cues = sorted([c for c in cues if isinstance(c, dict) and not recurring(c)], key=lambda c: float(c.get("start", 0)))
 
     def dev(c):
-        return str(c.get("recipe") or c.get("device") or c.get("tpl") or "?").lower()
+        return str(c.get("object") or c.get("recipe") or c.get("device") or "?").lower().strip()
 
     LIB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "references", "scene-library")
     recipes = {}
@@ -94,16 +86,11 @@ else:
         used = collections.Counter()
         for c in cues:
             t, cid, rid = tc(float(c.get("start", 0))), c.get("id", "?"), str(c.get("recipe") or "")
-            if not rid:
-                issues.append(f"{t} {cid}: no \"recipe\" - pick one from references/scene-library/INDEX.md")
+            if not rid or rid == "custom":  # recipes are optional since the idea leads (rule 16)
                 continue
             if rid not in recipes:
                 issues.append(f"{t} {cid}: unknown recipe '{rid}' (not in references/scene-library)")
                 continue
-            if not c.get("variant"):
-                issues.append(f"{t} {cid}: recipe {rid} without \"variant\" (A / B / C from the recipe)")
-            if not c.get("ref"):
-                issues.append(f"{t} {cid}: no \"ref\" - name the reference this scene copies (recipe reference URL or a still)")
             used[(rid, str(c.get("variant", "")).upper())] += 1
             if recipes[rid].get("real_media", "optional").lower() == "required":
                 a = c.get("asset")
@@ -121,28 +108,14 @@ else:
             if k > 3:
                 issues.append(f"recipe {rid} used {k} times (max 3 per video)")
 
-    for c in cues:
-        miss = [k for k in ("device", "entrance", "camera", "layout") if not c.get(k) and not (k == "device" and c.get("tpl"))]
-        if miss:
-            issues.append(f"{tc(float(c.get('start', 0)))} {c.get('id', '?')}: missing {', '.join(miss)}")
     for i, b in enumerate(cues):
         t = tc(float(b.get("start", 0)))
-        if i and dev(cues[i - 1]) == dev(b):
-            issues.append(f"{t} {b.get('id', '?')}: same device as previous ({dev(b)}) - pick another device for this beat")
-        for k in ("entrance", "camera", "layout", "text"):
-            for back in (1, 2):
-                if i - back >= 0 and b.get(k) and str(b.get(k)).lower() == str(cues[i - back].get(k) or "").lower():
-                    issues.append(f"{t} {b.get('id', '?')}: same {k} as {back} cue(s) before ({b.get(k)})")
-                    break
+        if i and dev(b) != "?" and dev(cues[i - 1]) == dev(b) and not b.get("text_only"):
+            issues.append(f"{t} {b.get('id', '?')}: same object as the scene before ({dev(b)})")
+        if i > 1 and b.get("layout") and len({str(x.get("layout")).lower() for x in cues[i - 2:i + 1]}) == 1:
+            issues.append(f"{t} {b.get('id', '?')}: third scene in a row with layout '{b['layout']}'")
     n = len(cues)
-    for d, k in collections.Counter(dev(c) for c in cues).most_common():
-        if n >= 8 and k / n > 0.20:
-            issues.append(f"device '{d}' used {k}/{n} times ({100 * k / n:.0f} %) - max ~20 %")
-    full = [c for c in cues if str(c.get("kind") or c.get("track") or "").lower() in ("full", "fullscreen", "full-screen", "scene")]
-    for i in range(len(full) - 2):
-        if len({dev(full[i]), dev(full[i + 1]), dev(full[i + 2])}) < 3:
-            issues.append(f"{tc(float(full[i].get('start', 0)))}: 3 full-screen scenes in a row reuse a device - alternate with an overlay or real clip")
-    print(f"{n} cues, {len(set(dev(c) for c in cues))} different devices, {len(issues)} variety issues")
+    print(f"{n} cues, {len(set(dev(c) for c in cues))} different objects, {len(issues)} variety issues")
 for i in issues:
     print("  " + i)
 sys.exit(1 if issues else 0)

@@ -45,16 +45,16 @@ No dark backgrounds, no gradients of colour, no glows on text, no second accent,
 - Hierarchy by size and ink/muted colour; the accent colours at most the 1–3 key words.
 - Short lines, centred or left-aligned to a clear grid; no commas/full stops in animated lines.
 
-## Motion feel (kit hard rules, never weaker)
-- Calm and long: every move >= 1.0 s (growth/entrances 1.1–1.25 s), graph 84/84 or a full-speed whip into a >= 84 % landing. Overlap elements instead of shortening moves.
+## Motion (kit-wide hard rule: `~/.claude/skills/new-edit/references/animation.md` — it applies to every style, this is just a summary)
+- Calm and long: every move >= 1.6 s (growth/entrances 1.8–2.2 s), graph 84/84 or a full-speed whip into a >= 84 % landing. Overlap elements instead of shortening moves.
 - Things grow from their real base (bars from the bottom, segments from the left), surfaces settle from 94–96 % scale.
-- Containers first, their text after. Text only through TextEvo (`AX.sentence`): >= 1.0 s, first key out 0.1, last key in 100, Opacity 0, words from down or right.
+- Containers first, their text after. Text only through TextEvo (`AX.sentence`): >= 1.5 s, first key out 0.1, last key in 100, Opacity 0, words from down or right.
 - Motion blur off. Gates: `AX.smoothCheck` = motion ok, `AX.textKeyCheck` = text ok.
 
 ## Building it
 Helpers: `~/.claude/skills/new-edit/scripts/aa_softwhite.jsx` (loads `aa_ae.jsx`):
 `SW.comp` (ground + ramp), `SW.shape`, `SW.soft(c, layer, o)` raised, `SW.inset(c, layer, o)` sunken,
-`SW.say(c, text, o)` TextEvo sentence, `SW.label` static label, `SW.anchorBottom/Left`, `SW.keys` (84/84, >= 1.1 s), `SW.finish` (grain, motion blur off).
+`SW.say(c, text, o)` TextEvo sentence, `SW.label` static label, `SW.anchorBottom/Left`, `SW.keys` (84/84, >= 1.8 s), `SW.finish` (grain, motion blur off).
 Layer styles need the comp open in the viewer and are added by menu command ids (9000 drop shadow … 9007 gradient overlay).
 
 The video's palette and fonts always win: keep the surfaces, space and motion, swap colours and type. Recolour every SW helper value (SW.ACC, SW.INK, SW.MUTE, SW.SURF, ground ramp, bevel/shadow tints) from the video's palette before building.

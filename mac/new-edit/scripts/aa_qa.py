@@ -12,6 +12,7 @@ import re
 import sys
 
 from aa_common import SR, audio16, cuda_dlls, load, norm, roles, save, set_cache_env, tc, timeline, transcript_words, work
+from aa_common import between_aligned  # noqa: E402
 
 set_cache_env()
 cuda_dlls()
@@ -140,7 +141,7 @@ for j in joins:
 import difflib  # noqa: E402
 exp = []   # (token, file stem, aligned start, aligned end, output time, clip)
 for c in clips:
-    aw, _ = transcript_words(project, c["file"])
+    aw = between_aligned(transcript_words(project, c["file"])[0])
     stem = os.path.splitext(os.path.basename(c["file"]))[0]
     for w in aw:
         mid = (w[0] + w[1]) / 2
@@ -157,6 +158,19 @@ for op, i1, i2, j1, j2 in sm.get_opcodes():
         if e[2] - c["in"] < 0.03 or c["out"] - e[3] < 0.03:   # the word touches a clip edge -> really clipped
             issues.append((e[4], "MISSING", f"'{e[0]}' not heard in the cut and sits on a clip edge - extend the clip (keep)",
                            e[1], e[2], e[2] - 0.10, e[3] + 0.20))
+
+# The graphics are timed from cut_words: give every word heard in the cut its forced-aligned source edges. Whisper's own
+# starts are 0.15-0.2 s off, often 0.5 s, which put graphics early / late although they were "on the word" (2026-12-20).
+fixed = 0
+for op, i1, i2, j1, j2 in sm.get_opcodes():
+    for e, w in zip(exp[i1:i2], words[j1:j2]) if op == "equal" else ():
+        c = e[5]
+        a0, a1 = (c["start_f"] / fps + min(max(x, c["in"]), c["out"]) - c["in"] for x in (e[2], e[3]))
+        if abs(a0 - w[0]) < 1.2 and a1 > a0:
+            w[0], w[1] = round(a0, 3), round(a1, 3)
+            fixed += 1
+words.sort(key=lambda w: w[0])
+print(f"word times: {fixed}/{len(words)} on the audio")
 
 issues.sort()
 save(os.path.join(work(project), "cut_words.json"), {"fps": fps, "words": words, "joins": joins})

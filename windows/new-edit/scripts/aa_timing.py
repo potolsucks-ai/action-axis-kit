@@ -146,7 +146,7 @@ def main():
     fails, notes, n_el = [], [], 0
     for st, en, ip, comp, trk in clips:
         C = comps[comp]
-        road = bool(re.search(r"_00(_[A-Za-z0-9]+)?$", comp)) or "ROADMAP" in comp.upper()
+        road = bool(re.search(r"_00(_[A-Za-z0-9]+)?$", comp)) or "ROADMAP" in comp.upper() or bool(re.search(r"(^|_)RM_\d+", comp))
         allow = ok_list.get(comp, {})
         seq = lambda ct: st + (ct - ip)
         lo = next((i for i, w in enumerate(words) if w[0] >= st - 1.0), len(words))
@@ -183,7 +183,9 @@ def main():
                 continue                                         # roadmap rows are shown whole; only reveals are timed
             first = hits[0]
             lead = per[0]                                        # its first spoken word in reading order (said again near the reveal = fine)
-            if vs < first - 0.6 and seq(vis) >= st - 0.01:
+            if vs < first - 0.6 and seq(vis) >= st - 0.01 and vis <= ip + 0.05 and any(X.get("full") for X in C["layers"]):
+                notes.append(f"FRAME 1    {where}  {L['name'][:34]} \"{label}\" is part of the opening picture (skeleton / scene set-up), said at {first - st:.2f} s - look at the still: a dim slot or label is fine, the answer itself is not")
+            elif vs < first - 0.6 and seq(vis) >= st - 0.01:
                 fail("EARLY", L, f'"{label}" shows {vs - st:.2f} s, he says it {first - st:.2f} s ({first - vs:.1f} s early)')
             elif vs > lead[0] + 0.5 and not any(vs - 0.5 <= h <= vs + 0.6 for h in lead) and L["type"] == "text":
                 fail("LATE", L, f'"{label}" shows {vs - st:.2f} s, he said it {lead[0] - st:.2f} s ({vs - lead[0]:.1f} s late)')
@@ -193,7 +195,9 @@ def main():
             thin = min(br[2] - br[0], br[3] - br[1]) < 10
             inside = [L for L in content if not thin and area(br) > 1.05 * area(L["rect"]) and inter(br, L["rect"]) >= 0.85 * area(L["rect"])]
             for L in inside:
-                if L["start"] < B["start"] + 0.25 and B["start"] > ip + 0.04 and B["start"] <= L["start"] + 6:
+                together = abs(L["start"] - B["start"]) <= 0.1 and B.get("land", B["start"]) - B["start"] <= 0.3   # in-place fade, card + content as one unit (2026-12-18)
+                housed = any(X is not B and X["start"] <= L["start"] + 0.1 and area(X["rect"]) > 1.05 * area(L["rect"]) and inter(X["rect"], L["rect"]) >= 0.85 * area(L["rect"]) for X in boxes)   # already in its own card: a later highlight/ring is not its container (2026-12-18)
+                if not together and not housed and L["start"] < B["start"] + 0.25 and B["start"] > ip + 0.04 and B["start"] <= L["start"] + 6:
                     fail("BEFORE BOX", L, f"starts {seq(L['start']) - st:.2f} s, its box {B['name'][:18]} only starts {seq(B['start']) - st:.2f} s (container first, >= 0.25 s)")
             inner = [X for X in boxes if X is not B and not thin and area(br) > 1.05 * area(X["rect"]) and inter(br, X["rect"]) >= 0.85 * area(X["rect"])]
             near = (inside + inner) or [L for L in content if gap(br, L["rect"]) <= 60]
@@ -201,7 +205,9 @@ def main():
                 continue
             first_c = min(L["start"] for L in near)
             wait = first_c - max(B["land"], ip)
-            if wait > 1.5 and seq(first_c) < en:
+            if wait > 1.5 and seq(first_c) < en and B["start"] <= ip + 0.05 and not thin and area(br) >= 0.12 * 1920 * 1080 and any(X.get("full") for X in C["layers"]):
+                notes.append(f"SKELETON   {where}  {B['name'][:34]} window / panel is the opening picture, fills at {seq(first_c) - st:.2f} s - look at the still: it must read as an app or page waiting, never as an empty card")
+            elif wait > 1.5 and seq(first_c) < en:
                 fail("EMPTY WAIT", B, f"{'line' if thin else 'box'} on screen {seq(max(B['start'], ip)) - st:.2f} s, waits {wait:.1f} s for its content")
     rep = [f"# Timing gate - {len(clips)} graphic clips, {n_el} elements checked", ""]
     rep += ["## FAILS (fix: move the whole beat on his word, then run again)", ""] + (fails or ["none"]) + [""]
@@ -210,7 +216,7 @@ def main():
     out = os.path.join(ax, "qc", "timing.md")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write("\n".join(rep) + "\n")
-    print("\n".join(rep[:5 + len(fails)]))
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace"); print("\n".join(rep[:5 + len(fails)]))
     print(("TIMING OK" if not fails else f"TIMING FAIL: {len(fails)}") + f"  -> {out}")
     sys.exit(1 if fails else 0)
 

@@ -22,6 +22,8 @@ DST="$HOME/.claude/skills/new-edit"
 echo "1/5 skill -> $DST"
 mkdir -p "$DST" "$HOME/.claude/skills/ae-smooth-animation"
 cp -R "$HERE/new-edit/." "$DST/"
+# pages replaced in 2026-12-20 (an old copy would contradict the new rules)
+for old in references/animation-ideas.md references/animation-principles.md references/simple-premium.md references/scene-library/DEPTH-STYLE.md references/scene-library/LESSONS.md; do rm -f "$DST/$old"; done
 cp -R "$HERE/ae-smooth-animation/." "$HOME/.claude/skills/ae-smooth-animation/"
 mkdir -p "$HOME/.claude/skills/caveman" && cp -R "$HERE/caveman/." "$HOME/.claude/skills/caveman/"   # /new-edit switches it on at the start
 mkdir -p "$HOME/.claude/skills/minimalstyle" && cp -R "$HERE/minimalstyle/." "$HOME/.claude/skills/minimalstyle/"   # minimal (soft white UI) animation look

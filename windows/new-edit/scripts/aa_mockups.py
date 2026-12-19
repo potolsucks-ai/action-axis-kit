@@ -12,6 +12,7 @@ import subprocess
 import sys
 
 from aa_common import load, need, timeline, work
+from aa_ideas import check as idea_check
 
 project = os.path.abspath(sys.argv[1])
 P = load(os.path.join(work(project), "project.json"), {}) or {}
@@ -19,6 +20,9 @@ data = load(os.path.join(work(project), "cues.json"))
 if data is None:
     sys.exit("no _axis/cues.json - write the cue sheet first")
 cues = sorted(data.get("cues", []) if isinstance(data, dict) else data, key=lambda c: float(c.get("start", 0)))
+idea_issues = idea_check(cues)[2]
+if not os.path.exists(os.path.join(work(project), "idea_notes.md")):
+    idea_issues.insert(0, "no _axis/idea_notes.md (references/scene-ideas.md step 1)")
 root = work(project, "mockups")
 scenes, frames = work(project, "mockups", "scenes"), work(project, "mockups", "frames")
 cut = load(os.path.join(work(project), "cut.json"), {}) or {}
@@ -26,6 +30,7 @@ clips = timeline(cut) if cut else []
 fps = cut.get("fps", 25)
 kit = load(os.path.join(P["client_kit"], "kit.json"), {}) if P.get("client_kit") else {}
 kit = kit or {}
+kit = {**kit, **{k: v for k, v in (load(os.path.join(work(project), "look.json"), {}) or {}).items() if not kit.get(k)}}  # no client kit: _axis/look.json {"colors": {...}, "fonts": [...]}
 tokens = "".join(f"--c-{re.sub(r'[^a-z0-9]+', '-', k.lower()).strip('-')}:{v};" for k, v in (kit.get("colors") or {}).items())
 tokens += "".join(f"--font-{i + 1}:'{f}',sans-serif;" for i, f in enumerate(kit.get("fonts") or ["Inter"]))
 if "--font-2" not in tokens:
@@ -75,6 +80,8 @@ for c in cues:
 <header><b>{html.escape(cid)}</b><span>{mmss(float(c.get("start", 0)))}</span><span class="meta">{meta}</span></header>
 <div class="fit"><div class="stage">{under}<div class="art">{frag}</div></div></div>
 <p class="line">{html.escape(str(c.get("line") or c.get("visual") or ""))}</p>
+{('<p class="motion">Shows: ' + html.escape(str(c.get("object"))) + ' &middot; ' + html.escape(str(c.get("action") or "")) + '</p>') if c.get("object") else ""}
+{('<p class="motion">Beats: ' + html.escape(" → ".join(str(b) for b in c["beats"])) + '</p>') if isinstance(c.get("beats"), list) else ""}
 {('<p class="motion">Motion: ' + html.escape(str(c.get("motion"))) + '</p>') if c.get("motion") else ""}
 {('<p class="motion">Recipe: ' + html.escape(str(c.get("recipe"))) + ((" (" + html.escape(str(c.get("variant"))) + ")") if c.get("variant") else "") + ((' &middot; <a href="' + html.escape(str(c.get("ref"))) + '" target="_blank" style="color:#8fd3b6">reference</a>') if str(c.get("ref", "")).startswith("http") else ((" &middot; ref: " + html.escape(str(c.get("ref")))) if c.get("ref") else "")) + '</p>') if c.get("recipe") else ""}
 <div class="act"><label><input type="radio" name="s-{html.escape(cid)}" value="ok"> Approve</label><label><input type="radio" name="s-{html.escape(cid)}" value="change"> Change</label><textarea placeholder="What should change?" rows="2"></textarea></div>
@@ -99,7 +106,17 @@ document.getElementById('copy').onclick=function(){var ok=[],ch=[],no=[];documen
 </script></body></html>""" % {"tokens": tokens, "title": html.escape(os.path.basename(project)), "n": len(cues), "cards": "\n".join(cards)}
 out = os.path.join(root, "index.html")
 open(out, "w", encoding="utf-8").write(page)
+# sound-off test: same page with every word hidden; a scene that is now only empty boxes was a text card
+MUTE = ".art,.art *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;-webkit-text-stroke:0!important}.art svg text{fill:transparent!important;stroke:none!important}"
+open(os.path.join(root, "mute.html"), "w", encoding="utf-8").write(page.replace("</style>", MUTE + "</style>", 1))
 print(f"{len(cues)} scenes, {len(missing)} without a mockup{': ' + ', '.join(missing[:20]) if missing else ''} -> {out}")
+print("sound-off page: " + os.path.join(root, "mute.html"))
+if idea_issues:
+    print(f"IDEA GATE: {len(idea_issues)} issues, page not opened (run aa_ideas.py, rule 16)")
+    for x in idea_issues[:8]:
+        print("  " + x)
+    if "--force" not in sys.argv:
+        sys.exit(1)
 if "--open" in sys.argv:
     if os.name == "nt":
         os.startfile(out)  # noqa: S606

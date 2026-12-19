@@ -13,6 +13,11 @@ $dst = Join-Path $env:USERPROFILE ".claude\skills\new-edit"
 Write-Host "1/4 skill -> $dst"
 New-Item -ItemType Directory -Force $dst | Out-Null
 Copy-Item -Recurse -Force (Join-Path $here "new-edit\*") $dst
+# pages replaced in 2026-12-20 (an old copy would contradict the new rules)
+foreach ($old in @("references\animation-ideas.md", "references\animation-principles.md", "references\simple-premium.md", "references\scene-library\DEPTH-STYLE.md", "references\scene-library\LESSONS.md")) {
+    $p = Join-Path $dst $old
+    if (Test-Path $p) { Remove-Item -Force $p }
+}
 # required companion skill: every AE animation in the pipeline follows it
 $smooth = Join-Path $env:USERPROFILE ".claude\skills\ae-smooth-animation"
 New-Item -ItemType Directory -Force $smooth | Out-Null

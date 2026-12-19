@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-12-20
+- **Ideas first.** Every graphic starts from a creative brief (`new-edit/references/scene-ideas.md`): three ideas, then the one that SHOWS the line with the sound off. His words in boxes, pills or rows is a failed scene. New gate `aa_ideas.py`, and `mockups/mute.html` shows every scene with its words hidden.
+- **Timing fixed.** Graphics could start up to 0.5 s early after a pause, because some scripts used rough word times. They now use the times matched to the audio, and every change in a scene is tied to his exact word (`_axis/event_plan.md`).
+- **One motion page.** `references/animation.md` replaces the old motion pages, which contradicted each other. Objects travel in, land softly and stay alive; the camera is locked; motion blur is off; nothing shows before he says it.
+- **New checks:** everything arriving at once, wrong order, leaving early, frozen scenes, jerky moves, low contrast, text outside its box, unbalanced logos. Claude never says something is checked unless it looked.
+- **Less to read:** the rules for a normal project went from about 21,600 to 11,600 words. Templates and recipes are optional now.
+- **Fixes:** the After Effects "Object of type Error found" box; the auto-update command and its Windows schedule, which were broken. The installer also removes the old pages that this version replaces.
+- **Everyone: run the updater once by hand for this version** ("Install / update my Action Axis kit from this link"), because automatic updates may not have been working. The Mac installer had Windows line endings and could not run; fixed.
+
 ## 2026-12-18
 - **HARD RULE 26 - animation QC.** New `new-edit/references/animation-principles.md` (12 principles learned frame by frame from pro motion videos + AE recipes). Things appear **in place** on the word that names them (5-frame fade), words appear with the voice, numbers count on their word, lines draw when said, then everything holds still. Only real travel (comment `travel: why`) and one focus camera move (comment `focus`) may move. No drift, no slide-ins, no camera push on every scene.
 - **New gate `AX.motionCheck(comp, {kind, noShadow})`** must say MOTION OK: fails moving text / captions, drift without a reason, the same drift on 3+ layers, a camera push on everything, scale-ins, motion blur, shadows the brand forbids. Plus `AX.motionFrames` + `aa_motion_strip.py` 8 fps strips that Claude must look at before showing a comp. Samples (2-3 scenes) are shown before any "build all".

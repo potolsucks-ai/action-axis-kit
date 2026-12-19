@@ -29,39 +29,26 @@ The steps below are written with Windows paths. On macOS translate them like thi
    - **One exception (ground rule 24.8):** at the end of Phase 5, every finished animation is pre-rendered with `aa_prerender.py` for the twin tracks. Final video exports stay the editor's job.
    - Check your work from still frames instead: AE `saveFrameToPng`, or Premiere frame grabs.
    - Say in the report what was not checked by playback.
-2. **Every AE build uses the `ae-smooth-animation` skill.** Invoke it before writing the first animation script of the project, and apply its easing, influence values, speed graphs and motion blur to every keyframe.
-   - Never use linear or default easy-ease keys.
-   - Never use one identical reveal on every text: vary the style and values per element.
-   - Nothing pops in without motion (exception: a kit that wants hard-cut captions).
-   - If the skill isn't installed, run the kit's `install.sh` again (`install.ps1` on Windows; it ships with the kit).
+2. **Every AE build uses the `ae-smooth-animation` skill** for the craft of keys and graphs. The numbers come from `references/animation.md` and win where the two differ (motion blur stays off). If the skill isn't installed, run the kit's `install.sh` again (`install.ps1` on Windows; it ships with the kit).
 3. **Multicam (2+ cameras) - two types, detected by `aa_multicam.py` (voices + faces), stated in the Phase 2 report:**
    - **Type A - ONE person, several angles:** just angle changes, ON the A-roll cuts, so cuts feel smooth. Each angle holds >= 3.5 s, no A-B-A flashes. A cut too soon to change angle goes on the editor's zoom list.
    - **Type B - several people, one camera per person:** the camera follows the speaker (`aa_speakers.py` labels every word): host talking -> host cam (even across cuts), a guest -> that guest's cam, back to host after; fast back-and-forth -> the wide/two-shot. Never timed or variety switches, never listening shots, never cutaways to hide jump cuts.
    - **Layout:** every camera on its own video track with identical cuts; only the chosen angle is enabled (the editor switches with one click). First a full-length **synced sequence** (`<Title> SYNC`: every camera + every mic aligned by `aa_sync.py`, drift corrected) - the cut is built from it.
    - **Keep all audio (rule 23).** QC before hand-off: camera vs speaker per word, shot lengths, flashes (`aa_multicam.py --qc`).
-4. **Zero dialogs, full automation.** A modal box ("save changes?", "project has been modified", locate file) stops everything, so prevent it:
-   - **Premiere:** version with `AA.saveAs(path)` (Premiere writes the new `_V` file itself) and open with `AA.open(path)`; both save first. Call `AA.save()` after every step that changes the timeline.
-   - **AE:** open, save and close with `aa_ae.jsx`: `AX.open`, `AX.saveAs`, `AX.close`, and wrap build code in `AX.run` (suppresses dialogs).
-   - **Never write, copy over or patch a `.prproj` / `.aep` on disk while Premiere or AE has it open** (no Python edits, no file copies). That is what triggers "project has been modified".
-   - Never make File > Save As copies outside the app.
+4. **Zero dialogs, full automation.** A modal box stops everything, so prevent it:
+   - **Save and open only with the helpers:** Premiere `AA.save()` (after every step that changes the timeline), `AA.saveAs(path)`, `AA.open(path)`; AE `AX.open`, `AX.saveAs`, `AX.close`, with build code wrapped in `AX.run`. Never `app.project.save()`, File > Save, or the Premiere MCP tools' own save / open / close.
+   - **Every save is a NEW `_V` file.** If the editor is working in Premiere, write the next `_V` and tell them its name.
+   - **Nothing else writes a `.prproj` / `.aep` that is open:** no Python edits, copies, restores or synced folders (OneDrive, Dropbox, Creative Cloud). One Premiere instance, one copy of each project open.
    - Before every Dynamic Link import: `AX.close()` in AE, then `AA.importComps(...)`, then `AA.offline()` must report 0.
-   - **"Project has been modified" (still seen on 2026-11-07).** Premiere raises it when the `.prproj` it has open was changed on disk by anything else, or when two things save the same file. So:
-     - (a) Only `AA.*` helpers save or open. Never the Premiere MCP tools' own save, open or close actions, never `app.project.save()`, never File > Save from a script.
-     - (b) Every save is a saveAs to a NEW `_V` file. Never save the file the editor has open: if the editor is working in Premiere, write the next `_V` and tell them its name.
-     - (c) Nothing else may write a `.prproj` (no Python, copies, restores or syncing). Keep projects out of OneDrive/Dropbox/Creative Cloud synced folders.
-     - (d) One Premiere instance, one copy of each project open.
-   - **Dialogs are read, not guessed:** `aa_apps.py dialogs` screenshots every Adobe dialog and reads it with OCR (JSON: text, screenshot path). `aa_apps.py dialogs --auto` answers ONLY the known-safe ones: Crash Repair Options -> Continue; "save changes / has been modified" -> Cancel (then save a new _V). Unknown dialogs are never clicked: report their text + screenshot. Every launch and every script wait runs `--auto` by itself.
-   - **Never force-close Premiere or AE** (it makes the Crash Repair dialog appear next launch). Close with AA.quit / AX.quit / ae-quit (save to a new _V first); if the app is still open after 30 s, `aa_apps.py close premiere|ae` (= clicking the window X - tested, it works when a scripted quit is ignored); if it still will not close, tell the editor instead of killing it.
-   - **When a step stalls or the bridge times out**, run `powershell -ExecutionPolicy Bypass -File "S\aa_dialogs.ps1" -Log "PROJ\_axis\dialogs.md"` (Mac: `aa_dialogs.py --auto`, see "On a Mac"). It lists every open Premiere/AE dialog with its exact text and buttons.
-     - With `-Answer` it clicks only known-safe answers ("modified / changed outside" → Cancel, then `AA.save()` writes a new `_V`). Nothing is overwritten or lost.
-     - Unknown dialogs are never clicked: tell the editor the exact text from the log.
+   - **Stalled, or the bridge timed out:** `aa_apps.py dialogs` reads every Adobe dialog (text + screenshot); `--auto` answers only the known-safe ones (Crash Repair -> Continue; "save changes / has been modified" -> Cancel, then save a new `_V`). Fallback: `powershell -ExecutionPolicy Bypass -File "S\aa_dialogs.ps1" -Log "PROJ\_axis\dialogs.md"`. Never click an unknown dialog: tell the editor its exact text.
+   - **Never force-close Premiere or AE.** Close with `AA.quit` / `AX.quit` / `ae-quit`; still open after 30 s: `aa_apps.py close premiere|ae`; still open: tell the editor.
 5. **No unasked extras.** No captions, music, zooms or crops unless the kit or the editor asks, even when the reference has them.
 6. **STUCK = say it within 60 s, never wait 10-20 minutes** (editor rule). Every app wait is capped: `aa_apps.py` exits with code 2 and a `STUCK:` report (dialog text + screenshot) after 60 s; `AA.ae` returns `STUCK:` after 60 s.
    - The moment you are stuck or need something (an app not answering, a dialog you may not answer, a missing font / file / permission, an approval), write one line in chat starting **`STUCK:`** or **`NEED YOU:`** with what, why and exactly what the editor should do - then carry on with any other work that does not depend on it. Also put it in HANDOVER.
    - Never sleep-and-retry in silence. Never poll for more than 60 s without telling the editor.
    - The Premiere MCP tool can report "MCP Bridge is not running" on a LONG script call while the script is still running. Before calling it stuck: `aa_apps.py wait-bridge 60` (heartbeat + scriptOkAt) and check the script's result file.
 7. **Unattended by default.** `project.json` → `"unattended": true` unless the editor says they are watching.
-   - Unattended: nothing waits on a person except the mockup approval. Errors and stalls go into HANDOVER, the item is skipped, and the work continues.
+   - Unattended: nothing waits on a person except the stops in rule 13. Errors and stalls go into HANDOVER, the item is skipped, and the work continues.
    - Watching: stop and report instead.
    - The hard-rule stops of ground rule 24 apply in both modes: unattended, write HANDOVER with the waiting gate and stop there.
    - You open, quit and create the Premiere and AE projects yourself (`aa_apps.py`, `AA.newProject`, `AA.quit`). Never ask the editor to do it.
@@ -69,8 +56,8 @@ The steps below are written with Windows paths. On macOS translate them like thi
    - `AA.snapshot(...)`, then `aa_diff.py`. Never undo, move, re-trim or re-place anything the editor changed.
    - If they changed the A-roll, run `aa_diff.py --words` and time everything new from that.
    - After your pass: snapshot again, then `aa_diff.py --accept`.
-9. **Prove one scene before a batch.** Build one comp, check its stills, then build the rest the same way.
-10. **Real assets only.** Logos come from official brand kits or Simple Icons, never screenshots of web or Cloudflare pages, and UIs are faithful recreations. Blur surnames and private details in screenshots. Each beat gets its own designed, practical visual: no text-card templates, stamps, tilts or gimmicks.
+9. **Never claim what you did not check.** No invented file, number, quote, comp or "done": open the file, read the gate's output or look at the still first. Not checked = say "not checked".
+10. **Real assets only.** Logos come from official brand kits or Simple Icons, never screenshots of web or Cloudflare pages, and UIs are faithful recreations. Blur surnames and private details in screenshots.
 11. **Graphics stay off the host's face.** Use `_axis/faces.json` (`aa_faces.py`). Overlays go inside a free zone; only full-screen scenes may cover the host.
 12. **Fonts are checked before any AE build** with `aa_fonts.py`. A font that is missing, or installed for this user only, gets silently substituted by AE. Fix it first.
 13. **Report after every phase**, in chat and in `PROJ\_axis\reports\phase<N>.md`. Keep it short:
@@ -79,33 +66,17 @@ The steps below are written with Windows paths. On macOS translate them like thi
     - what was skipped or not verified, and why
     - the newest `_V` file and sequence
     - what comes next
-    In unattended mode, keep going after the report. The only stops are the ground rule 24 gates and the mockup approval.
+    In unattended mode, keep going after the report. The only stops are the ground rule 24 gates, the mockup approval and the first samples (rule 26).
 14. **Name the chat session `<Client> – <Video title>`** as soon as the kit is matched (e.g. "Richard – Bankruptcy & Judgments in NY").
     - The title comes from the script document, else the project folder name, else the first transcript lines once Phase 1 has them. Refine it then if it was a guess.
     - Claude desktop app: load `set_session_title` with ToolSearch (`select:mcp__ccd_session_mgmt__set_session_title`) and set it. No such tool (CLI): tell the editor once to type `/rename <Client> – <title>`.
-15. **Text appears with the voice and then stays still** (2026-12-18: TextEvo 2 or a word-timed Expression Selector, the brand decides the per-word look - Joanna = words cut on). Never put Scale or Position keyframes on a text layer, and never reveal text by scaling or sliding it.
-    - **STRICT TextEvo timing (owner hard rule, 2026-12-10):** every reveal's Strength keys are **at least 1.5 s apart** (1.0 s only on a `fast` layer, motion-standard rule 4); the **first key leaves at full speed (out influence 0.1)** and the **last key lands at 100 % ease-in**; TextEvo Opacity 0. `AX.textEvo` / `AX.sentence` do this by default: never pass a `dur` under 1.5 and never re-ease the keys. 0.4 s and 1.0 s reveals were both rejected as too fast / AI slop.
-    - **One text layer per full sentence, revealed by words.** Never one layer per word. Use `AX.sentence(comp, "Full sentence.", {x, y, size, width, accent: {"key words": [r,g,b]}, from, to, start, speak | delay, dur})` (in `aa_ae.jsx`). Highlighted words stay inside the same layer, long sentences wrap with `width`, and `speak` makes the words arrive as fast as he says them. For existing text layers: `AX.textEvo(layer, {start, dur, delay, dir, set})`. Both use the TextEvo setup from `assets/textevo_template.aep`.
-    - **Every sentence looks different:** TextEvo Opacity is always 0, and words come **only from down or right** (Position 25–40), cycling automatically per sentence; `come: "down"|"right"` and `dist` override it. Never from up or left.
-    - ExtendScript is old JavaScript: never use a bare `in:` key, and avoid nested `a ? b : c ? -d : e` (it returned the wrong sign).
-    - **Words ALWAYS reveal left → right in spoken order (TextEvo direction 1).** Never right→left, centre-out, edges-in or random: those made text "animate randomly" on several videos. `AX.textEvo` forces direction 1; `AX.textKeyCheck` fails any other. Each word arrives when the host says it (`speak` = seconds from first to last word).
-    - **Vary every text** only through `come` (down / right), `dist`, `dur` and the look controls from `AX.textEvoParams()` (blur, rotation…), never through direction or order. Never reuse one setting for all texts.
-    - Before closing a build, run `AX.textKeyCheck(comp)` on every comp: it must say "text ok". Static text is allowed; only text that animates must be TextEvo.
-    - The exception is a kit that wants hard-cut captions.
-    - Containers (cards, shapes, icons) may still move, under the smooth-motion hard rule below.
-    - **SMOOTH MOTION = HARD RULE (owner 2026-12-10, updated 2026-12-18).** Rule 26 and `references/animation-principles.md` come first: elements appear IN PLACE on their word (5-frame fade, <= 4 % settle) and hold still; only real travel (`travel:` comment) and the one focus camera move (`focus`) use the long 84 / 84 graphs of `references/motion-standard.md`. No camera push on every scene, no slide-ins, no drift. Brand kits change colours, fonts and shadows, never these rules.
-    - **SIMPLE PREMIUM = HARD RULE (owner 2026-12-14, client "simple premium" video looked messy/random):** one calm move per element, never a trickle of small pieces. Read `references/simple-premium.md`. In short: the card and its content enter TOGETHER as one move (never an empty box first); each text line sweeps in WHOLE in <= 0.6 s from its first spoken word and then stays still (no word-by-word drip, no ghost words; `AX.textEvo` caps `speak` at 0.6 s); lists/rows come in one after another top to bottom, one whole line each, never several rows typing at once; ONE accent per scene on the key spoken word (number, highlight, "?"); repeated items (icons, cells, bars) come in as one group, not one by one; no placeholder squiggles or fake text; background still (or one very slow drift), no moving blobs. Max ~5 separate reveals per scene.
-    - **Tempo follows the video and the host's speech** (motion-standard rule 4): words/s over each graphic's words → calm (< 2.5: the approved 1.6 s+ moves), brisk (2.5–3.3: >= 1.0 s, comment `fast`) or snappy (> 3.3 / hype hooks: Motion Essences timing 0.17–0.5 s + the inertial settle expression, comment `snappy`). Every element starts on its spoken word in every tempo.
-    - **Gate:** before closing a build run `AX.smoothCheck(comp)` and `AX.textKeyCheck(comp)` on every comp; both must say "ok". A comp that fails is not shown to anyone.
-16. **No repetitive animation, no AI slop: build from the scene library.** Before planning graphics read `references/scene-library/INDEX.md` and `references/scene-library/LESSONS.md` (what our clients approved and rejected), then `references/animation-ideas.md`. Default look = `references/scene-library/SOFT-WHITE-UI.md` (soft white UI, helpers `scripts/aa_softwhite.jsx`) unless the client brand kit says otherwise. When the editor asks for **minimal** animation, use the `/minimalstyle` skill (same look, with reference frames).
-    - **Template match FIRST (owner 2026-12-10):** before picking a recipe, match each cue's spoken words against `references/template-catalog.json` (121 ready templates from the gifted packs in `assets/template-packs/`: UI elements — money, charts, messages, notifications, search, social, maps, time, checklists, level-up — plus AI-chat and kinetic text). When the host or video says something a template shows, use it: `AX.importTemplate(entry.aep, entry.comp)`, put the spoken words in its text, recolour to the video's palette and fonts, retime to the host's tempo (motion-standard rule 4), keep it off the host. Mark the cue `"template": "<comp>"` in `cues.json`. No template twice in a row.
-    - **Every graphic cue gets a recipe** from the library: `"recipe"`, `"variant"` (A / B / C) and `"ref"` (the reference it copies). Open that recipe file and follow it: its px layout, beat table, easing, camera and DON'T list are the build spec, not suggestions. Claude never invents a scene from scratch when a recipe fits; when nothing fits, say so in the mockup report and pick the closest recipe.
-    - `real_media: required` recipes need `"asset"` = the real screenshot / photo / map / B-roll file. Not there = add it to the missing-assets list for the client; never draw a stand-in (fake dashboard, generic icon, lookalike UI).
-    - The mockup page shows each scene's recipe and reference link, so the editor sees what it copies.
-    - Give every cue in `cues.json` a `device` (from its 20-device library), an `entrance`, a `camera`, a `layout` (centre / left / right / split / grid / full-bleed...) and a `text` reveal style. Pick the device from what is being said.
-    - Run `aa_variety.py "PROJ"` and fix every issue it reports before building: no device twice in a row, none over ~20%, entrance / camera / layout / text reveal never the same as either of the 2 cues before, and full-screen / overlay / real clip alternate.
-    - **Then check what was really built** (editor: "Claude keeps making the same style animation"): after every batch, `AX.fingerprints([comp names in timeline order], "PROJ/_axis/qc/fingerprints.json")` in AE, then `aa_variety.py "PROJ" --built "PROJ/_axis/qc/fingerprints.json"` must exit 0. It fails a comp 70 %+ the same as either of the 2 before it (same effects, same keyed properties, same timings and easing) and one motion recipe on more than 25 % of comps. Rebuild the flagged comps with a different device, entrance, layout and timing; never just rename layers.
-    - Every scene keeps one slow camera move (background itself still) and brings its elements in as a few whole units on the words (simple-premium rule).
+15. **Motion and text follow one page: `references/animation.md`.** On the word. Real objects travel in, push each other, land softly and stay a little alive; a scene of fades that then freezes fails. Locked frame, no motion blur. Text = `AX.sentence`, one layer per sentence, left to right. If another file says something else about motion, that page wins; the client's kit, the reference and the newest editor note win over it.
+16. **IDEA FIRST (the most important rule for graphics).** You are the creative director. Before any layout, recipe or template, follow `references/scene-ideas.md`: study one great example, choose the video's world, write three ideas per graphic, and keep the one that SHOWS the line with the sound off.
+    - His words in boxes, pills or rows is a failed scene, however clean it is and however many gates it passes.
+    - Gates: `aa_ideas.py "PROJ"` = IDEAS OK, then look at `mockups/mute.html`. Never skipped, also when the editor says "build all, don't ask".
+    - Look = client kit, else the reference, else the footage's own colours. `references/scene-library/SOFT-WHITE-UI.md` only when nothing else sets a look.
+    - Optional craft help once the idea is chosen: a recipe from `references/scene-library/INDEX.md`, or a ready comp from `references/template-catalog.json` (`AX.importTemplate`) when it shows exactly what he names. Never change a good idea to fit one.
+    - `aa_variety.py "PROJ"` before building and `--built` after (`AX.fingerprints`): no two neighbours look or move the same.
 17. **Never repeat a past client note.** The kit's `CLAUDE.md` section "Never repeat these" and its `references/review-notes-log.md` are hard rules, and the newest note wins.
     - Read both before the cue sheet.
     - Check every mockup against them before the approval stop, and every built scene before the phase report.
@@ -122,24 +93,11 @@ The steps below are written with Windows paths. On macOS translate them like thi
     - A 60 fps camera in a 25 / 29.97 sequence leaves 1-frame gaps. Run `AA.fixGaps([0, 1, 2])` after the build, then `AA.check()`.
 19. **Export QC finds cut / silence / pause / audio problems: report them, never fix them.** Those fixes go to the editor (Phase 6). Claude fixes only its own graphics.
 
-20. **Design: perfect alignment and real UI/UX sense** (editor: "the alignments are so bad"). Read `references/design-rules.md` before the mockups and before every AE build.
-    - Centred = 0-2 px off the centre line, measured on the visible box. Text in a box = equal padding both sides. Anything that scales or rotates has its anchor on its own centre. One alignment and one spacing value per group, 8 px grid, 5 % safe margin, no overlaps.
-    - Use `AX.centerIn(layer, comp, "x"|"y"|"xy")` and `AX.centerAnchor(layer)` instead of placing by eye.
-    - **Gate:** `AX.designCheck(comp)` on every comp must say **DESIGN OK** before the comp is saved, imported or shown. It runs `AX.startCheck` (content on frame 0), `AX.layoutCheck` (centring, box padding, near-miss alignment, safe area, overlaps, spacing, anchors) and `AX.textKeyCheck`. Fix every line and re-run; elements it cannot measure (3D / rotated) are checked on the still by eye.
+20. **Design: exact alignment and real UI sense.** `references/design-rules.md`; place with `AX.centerIn` / `AX.centerAnchor`, never by eye. Gate: `AX.designCheck(comp)` = DESIGN OK.
 
-21. **Viewz project (tick box ticked): Viewz's own rules are hard rules.** Read `references/viewz-editing-sop.md` (the newest Viewz Editing SOP - wins where they differ) and `references/viewz.md` (general editing rules, Disclaimer doc, Client Style Guidelines) at the intake. Ask the editor for the video card's **Shoot notes** and **guest list** (live formats) in intake Part B and put them with question 4 - every shoot note is a check; set `project.json` `"format"` for hot seats / 1v10s / room talks, and open its example images in `references/viewz/`.
-    - **Client style FIRST (at the intake):** `aa_viewz.py client "PROJ"` (add `"Name"` if it can't match) loads the client's section of the Viewz Client Style Guidelines into `_axis/viewz_client.md` and `project.json` (brand colors + fonts, disclaimer line, music, SFX, pace, captions rule, zoom / whoosh bans, edit reference). **Read that file in full. The client's section beats the general Viewz rules** (e.g. Kieran / Luke / Phil: captions only in the intro, static text after it, no zoom punches or whooshes; Luke and Markets XYZ: no whooshes / hits, only their own SFX; Markets XYZ: their Risk Disclosure; Ant: "Results vary and are not guaranteed."). Missing colors / fonts in the guide → use the client kit. Run `aa_fonts.py` on the fonts.
-    - **Cuts:** script first, but follow the transcript when the client's words differ; never drop script lines without checking; the hook keeps its setup line; target 15-18 min (report, never pad).
-    - **Disclaimer (Viewz Disclaimer doc):** `aa_viewz.py scan "PROJ"` after Phase 2. With income / results / trading claims, ONE disclaimer as the **last line of the hook** (after the setup line, before talking point #1), **never at the open**, under 5 s, shown while the client says it if he does - plus one at the **start of the CTA** when a platform / service is pushed. Never repeated on every number. Lines by topic (income / trading / tax / sponsor wording). Build with `AX.disclaimer(comp, {kind: "hook"|"cta", text})` (Viewz style: smoked box, red DISCLAIMER label, white line with drop shadow, fades); `AX.disclaimerCheck` ok. Name the comps `DISCLAIMER_HOOK` / `DISCLAIMER_CTA`.
-    - **Roadmap:** every video has one, with a **proper title** (not "7 reasons") and numbered points **MOSAIC-blurred** (ADBE Mosaic, never a normal blur) until each is revealed; it returns at each section. Exempt from the variety gate.
-    - **Hook:** the opening visual grabs attention like a short; TextEvo text animation on the hook (`references/viewz/hook_text_example.png`).
-    - **B-roll:** accurate; client-provided B-roll / assets MUST be used; otherwise copyright-free (YouTube search by the specific name), sources logged.
-    - **Music + SFX:** light music in the intro and through the whole video, **new track at almost every talking point / section** (overrides "music only where the kit says"); light SFX throughout (`AA.sfxCheck()` = 0 graphics without SFX); the voice always clear on top.
-    - **Smooth A-roll cuts = zooms, done by the EDITOR, never by you.** `aa_viewz.py zooms "PROJ"` → paste its block into chat exactly as printed (big heading, bold timecodes) at the end of Phase 2 and again in the final report. Framing (eye line on the upper third) is reported by `aa_viewz.py check` for the editor; never crop.
-    - **Render (editor):** 1080p, Render at Maximum Depth + Maximum Render Quality, 25-30 Mbps - checked in export QC.
-    - Gates: `aa_viewz.py check "PROJ"` = OK before the mockups; `AA.viewzCheck({hookEnd: <viewz.json hook_end>, cta: <true if a CTA disclaimer is needed>})` = VIEWZ TIMELINE OK in Phase 5. The checklists include every rule.
+21. **Viewz project (tick box ticked): Viewz's rules are hard rules.** At the intake read `references/viewz.md` (starts with the must-do list), `references/viewz-editing-sop.md` and, after `aa_viewz.py client "PROJ"`, `_axis/viewz_client.md`, all in full. The client's section beats the general Viewz rules. Not ticked: skip them.
 
-22. **Playback performance with ZERO effect on the final picture** (editor: "the project gets heavier, we can't play it back"). Every comp: `AX.perfCheck(comp, {seqW, seqH})` - it sets preview resolution Half/Quarter (preview only) and reports the rest: build at sequence size, right-size images with `aa_imgfit.py --max <px>` (2x their largest on-screen size, animated scale included), bake time-based expressions on many layers with `AX.bakeExpressions(comp)` (pixel-identical; layers with motion blur are left live), precompose static parts, one small .aep per group. NEVER lower motion-blur samples, never swap Gaussian for Fast Box, never turn off DOF / 3D - those change the look.
+22. **Playback performance with ZERO effect on the final picture** (editor: "the project gets heavier, we can't play it back"). Every comp: `AX.perfCheck(comp, {seqW, seqH})` - it sets preview resolution Half/Quarter (preview only) and reports the rest: build at sequence size, right-size images with `aa_imgfit.py --max <px>` (2x their largest on-screen size, animated scale included), bake time-based expressions on many layers with `AX.bakeExpressions(comp)` (pixel-identical), precompose static parts, one small .aep per group. Never swap Gaussian for Fast Box, never turn off DOF / 3D - those change the look.
 23. **Keep ALL audio, always** (editor rule). Never delete an audio clip, track or channel - not in the synced sequence, the cut or the multicam build. Every camera's audio and every mic stays on the timeline; the unused ones are MUTED (track mute / clip disabled); multi-channel files keep every channel; every cut is applied to all audio tracks identically.
 
 24. **HARD RULES (owner, 2026-12-03) - very strict, never skipped, never "for speed". Each one is a gate in `aa_gates.py`; `aa_gates.py check PROJ <gate>` exit 1 = STOP.**
@@ -153,24 +111,16 @@ The steps below are written with Windows paths. On macOS translate them like thi
     8. **Twin graphics tracks at the end.** When every animation is done: `AX.prerenderInfo` per .aep, `aa_prerender.py render` (Premiere closed; full-screen = ProRes 422 LT, on-A-roll = ProRes 4444 with alpha, no audio), `aa_prerender.py jsx`, then in Premiere `AA.prerenderTracks()` -> the rendered copies on their own tracks above, ENABLED, and the Dynamic Link clips kept, DISABLED. `AA.prerenderCheck()` = TWIN TRACKS OK, then `aa_prerender.py done "PROJ"`. After any later AE change: re-render that comp (`--only`), re-run `AA.prerenderTracks()`.
     9. **Keep the project light, whatever it takes.** `aa_gates.py weight "PROJ"` at the end of Phases 4 and 5: fix every HEAVY line (prune comps, small .aep per group, right-sized images, twin tracks), tell the editor the EDITOR lines (proxies, one grade adjustment layer instead of Lumetri on every clip, old sequences out). Ground rule 22 still forbids quality changes.
 
-25. **TIMING GATE (owner hard rule, 2026-12-14, Ryan 2 "Best Franchises": the editor flagged ~15 comps in one review - "these are basics, ai slop").** Every element appears exactly when he says it, and nothing sits on screen empty or arrives before its container. What went wrong: the build staggered elements on fixed offsets (a pattern, not his speech); a later pass moved only TEXT onto the words and left boxes / lines / photos / logos behind; the editor re-cut and nobody re-mapped the words; QC only checked looks.
-    1. **A beat = container + content + decoration.** Box, its text, its line, its photo / logo move TOGETHER. Never retime one layer kind alone (no "text-only" or "box-only" passes).
-    2. **Time from the LIVE timeline:** before any timing work or QC, `AA.snapshot("PROJ/_axis/snapshots/timing.tsv", "<seq>")` then `aa_diff.py "PROJ" <that tsv> --words`. Never time from the cut you built if the editor has touched it.
-    3. **The gate:** in AE per .aep `$.evalFile("S/aa_ae.jsx"); $.evalFile("S/aa_timing.jsx"); AX.timingDump(null, "PROJ/_axis/qc/timing_<aep>.json")` (read-only), then `python "S/aa_timing.py" "PROJ" <timing.tsv> "PROJ/_axis/qc/timing_*.json"` must print **TIMING OK**. It fails EARLY (shows > 0.6 s before his word), LATE (> 0.5 s after), BEFORE BOX (content starts before its box, or < 0.25 s after it), EMPTY WAIT (box / line waits > 1.5 s for its content), NEVER SEEN (starts after the clip ends). Read `_axis/qc/timing.md`; fix the WHOLE beat, run again. Its NOT SAID list (labels he never says) is checked on the still, not auto-failed.
-    4. Runs after every AE batch, after every fix the editor asks for, after every editor re-cut, and before every hand-off. A comp that fails is never shown.
-    5. **Stills on the words:** one still at each element's spoken word (not only the end frame) - look that it is there, complete, and its container is already in.
-    6. Fix what the editor names one comp at a time; batch re-timing passes only with the editor's OK.
+25. **TIMING: everything appears when he says it, on the LIVE timeline.**
+    1. A beat = container + content + decoration. Retime them together, never text alone.
+    2. Before timing work: `AA.snapshot("PROJ/_axis/snapshots/timing.tsv", "<seq>")`, then `aa_diff.py "PROJ" <that tsv> --words`.
+    3. In AE: `$.evalFile("S/aa_ae.jsx"); $.evalFile("S/aa_timing.jsx"); AX.timingDump(null, "PROJ/_axis/qc/timing_<aep>.json")`, then `python "S/aa_timing.py" "PROJ" <timing.tsv> "PROJ/_axis/qc/timing_*.json"` = TIMING OK. Read `_axis/qc/timing.md` and fix the whole beat.
+    4. Run it after every AE batch, every fix and every editor re-cut. Batch re-timing of scenes the editor did not name needs their OK.
 
-26. **ANIMATION QC = HARD RULE (owner 2026-12-18: "learn how to actually animate stuff" / "follow this animation principle").** Root cause of the Joanna 3 rejection: a builder gave every beat the same 30-56 px diagonal slide, captions slid, every scene got the same push, and QC only looked at end frames and easing numbers.
-    1. **Read `references/animation-principles.md` before planning any animation** (12 principles learned frame by frame from pro videos + recipes). Every move must explain something (cause -> effect); otherwise nothing moves.
-    2. **Study the reference's MOTION, not only its look:** strip 3-5 animated moments of the reference at 8 fps and write `_axis/ref/motion_spec.md` (how things appear, what travels, holds, transitions) before the mockups are built.
-    3. **Mockups carry motion intent:** each scene's mockup says what appears on which word, what travels and why, what holds.
-    4. **Samples first, always:** build 2-3 scenes, show their 8 fps strips beside the reference strips, wait for the editor's yes. "Build all" never skips this.
-    5. **Gate on every comp:** `AX.motionCheck(comp, {kind, noShadow})` = **MOTION OK** (with `AX.smoothCheck`, `AX.textKeyCheck`, `AX.designCheck`, the timing gate), then `AX.motionFrames` + `aa_motion_strip.py` and LOOK at the strip. A comp that fails is never imported or shown.
-    6. **The brand still wins on look:** colours, fonts, shadows (e.g. Joanna: no shadows except the caption halo), caption style.
+26. **Samples first, then look.** Build the first 2-3 hook scenes, show their 8 fps strips beside the reference's, and wait for the editor's yes before building more ("build all" never skips this). Later batches: prove one comp yourself, then the rest. Every comp: `AX.motionCheck(comp, {kind, noShadow})` = MOTION OK, then `AX.motionFrames` + `aa_motion_strip.py "PROJ"`, and look at the whole strip, not only the end frame.
 
 ## Step 0: Start
-0. **Newest kit first:** `python "Sa_autoupdate.py" run` (a few seconds; GitHub installs only). If it prints `UPDATED`, read this SKILL.md again before going on - the rules may have changed. If it says the auto-update schedule is off or this PC has no kit clone, tell the editor in one line (install once from the GitHub link). Never stop the edit for it.
+0. **Newest kit first:** `python "S\aa_autoupdate.py" run` (a few seconds; GitHub installs only). If it prints `UPDATED`, read this SKILL.md again before going on - the rules may have changed. If it says the auto-update schedule is off or this PC has no kit clone, tell the editor in one line (install once from the GitHub link). Never stop the edit for it.
 1. If a `caveman` skill is available (`caveman:caveman` or `caveman`), invoke it first. Otherwise keep every reply short and direct anyway.
 2. Resume check: if `PROJ\_axis\HANDOVER.md` exists, read it and continue from the phase it names. Do not start over.
 3. Find the client kit: `python "S\aa_find_kit.py" "PROJ"`.
@@ -289,19 +239,19 @@ Right after the intake:
 Nothing goes into After Effects until the editor has approved these. **Gates first:** `aa_gates.py check "PROJ" aroll` and `aa_gates.py check "PROJ" assets` must both pass (ground rule 24).
 **Mock up the WHOLE video** (hook and every body scene) in this one stop, so the editor sees the full plan; then only the hook is built until the editor has tweaked it (Phase 3).
 0. **Client scene library first:** `aa_library.py list "PROJ"` - looks this client already APPROVED (roadmap, disclaimer, title card...). Start those scenes from the approved comp (`AX.importFromLibrary(<aep>)`), new content, motion still varied.
-1. Plan every scene, hook and body, in `_axis/cues.json` from `cut_words.txt`: `{id, start (sequence s), end, line, idea, visual, recipe, variant, ref, asset, device, entrance, camera, layout, text, kind: "full"|"overlay"}`. A cue may start anywhere on its word, but a start or end within ~15 frames of an A-roll cut goes EXACTLY on that cut. Scenes open after the host's first shot: never at frame 1.
+1. Plan every scene, hook and body, in `_axis/cues.json` from `cut_words.txt`: `{id, start (sequence s), end, line, object, action, beats, why, ideas, text_only, asset, layout, recipe (optional), kind: "full"|"overlay"}`. A cue may start anywhere on its word, but a start or end within ~15 frames of an A-roll cut goes EXACTLY on that cut. Scenes open after the host's first shot: never at frame 1.
    - Only important lines and eyes-down moments. Front-load the first 3 minutes.
    - **Coverage (ground rule 24.4):** `kind: "full"` cues = 30 % of the runtime, `kind: "overlay"` (on the A-roll) = 10 %. `aa_gates.py coverage "PROJ"` must exit 0 (a client guide / kit.json `"coverage"` can set other numbers).
-   - Each visual is practical and literal. Pitch 2–3 hook concepts to yourself and keep the strongest.
+   - **Ideas first (rule 16):** write `_axis/idea_notes.md`, then a shot card per cue; `aa_ideas.py "PROJ"` must say IDEAS OK and writes `_axis/event_plan.md`, the real time of every beat: build from it. Pitch 2–3 hook concepts to yourself and keep the strongest.
    - `aa_variety.py "PROJ"` must report 0 issues.
    - Viewz project: plan the hook disclaimer (and CTA disclaimer if needed), the roadmaps (proper title, `"blur": "mosaic"`) and music changes per section (ground rule 21); `aa_viewz.py check "PROJ"` must say OK.
 2. Get the real assets the scenes need:
    - Official brand kit first (WebSearch), then `aa_assets.py logo "PROJ" "HubSpot"`.
    - Photos and screenshots: `aa_assets.py fetch "PROJ" <url> --name x --source "why it is legitimate"`. It rejects web pages and Cloudflare screens and logs every origin.
    - Anything you can't source legitimately: leave a labelled placeholder in the mockup and ask, never fake it.
-3. Write one mockup per cue in `_axis/mockups/scenes/<id>.html` following `references/design-rules.md` (true centring, equal box padding, 8 px grid, safe area): a single still design laid out in a 1920×1080 space, the scene's fully built moment, using `var(--c-<colour-name>)` and `var(--font-1)` / `var(--font-2)` from `kit.json`. No scripts and no animation: just a mockup, nothing else. Overlay cues sit on the real host frame, so placement can be judged.
+3. Write one mockup per cue in `_axis/mockups/scenes/<id>.html` following `references/design-rules.md`: a single still design laid out in a 1920×1080 space, the scene's fully built moment, using `var(--c-<colour-name>)` and `var(--font-1)` / `var(--font-2)` from `kit.json`. No scripts and no animation: just a mockup, nothing else. Overlay cues sit on the real host frame, so placement can be judged.
 4. `aa_mockups.py "PROJ" --open` builds `_axis/mockups/index.html`, where the editor marks each scene Approve or Change with a note and copies the notes back.
-5. **STOP.** Write HANDOVER (phase = "mockups, waiting for approval"), give the editor the page path, and wait. Revise the changed scenes and re-run until every scene is approved. This is the only APPROVAL stop; the other stops are the ground rule 24 gates (assets sent, A-roll reviewed, hook tweaked).
+5. **STOP.** Write HANDOVER (phase = "mockups, waiting for approval"), give the editor the page path, and wait. Revise the changed scenes and re-run until every scene is approved. The other stops are the first samples (rule 26) and the ground rule 24 gates (assets sent, A-roll reviewed, hook tweaked).
 
 ## Phase 3: Hook (top priority)
 1. Study the reference if there is one:
@@ -311,9 +261,9 @@ Nothing goes into After Effects until the editor has approved these. **Gates fir
 2. Read the first ~60 s of `cut_words.txt`.
    - If the opening is weak, pick the strongest line(s) for a cold open. Put them in `cut.json` → `"hook"` (source in/out), then re-run `aa_autofix.py`, `aa_qa.py` and `aa_plan.py`.
    - Rebuild into a new sequence name (`seq.name` → `<Title> V2`) while the timeline is still bare.
-3. Build the hook scenes exactly as approved in the mockups. This is the most creative, highest-impact animation in the video: fast, tight, practical, and on the words.
+3. Build the hook scenes exactly as approved in the mockups. This is the most creative work in the video.
 4. Build it in After Effects:
-   - Invoke **`ae-smooth-animation`** first (ground rule 2), plus any other installed `ae-*` motion skills that fit the concept.
+   - Invoke **`ae-smooth-animation`** first (ground rule 2).
    - Use the kit's AE engine/tools if there is one. Otherwise use ExtendScript wrapped in `AX.run`.
    - Run the hard still checks (below) before showing anything, and the TIMING GATE (ground rule 25) = TIMING OK. **No renders.**
    - Then `AX.close()`, `AA.importComps(...)` one batch at a time, `AA.offline()` = 0, and place the comps from V4 up; a comp that starts or ends near a cut sits exactly on it.
@@ -325,20 +275,37 @@ Nothing goes into After Effects until the editor has approved these. **Gates fir
 0. `aa_gates.py check "PROJ" hookstyle` must pass. Every rule in `_axis/hook_style.md` (sizes, durations, easing, fonts, colours, positions the editor changed) is applied to every body comp; the editor's tweaked hook comps are the style reference.
 1. Use the approved scenes in `_axis/cues.json` and their mockups. If a scene has to change while building, say so in the phase report.
 2. Build in AE in batches of about 8–12 comps, following `ae-smooth-animation` on every key.
-   - Prove **one** scene first (stills at each beat, `AX.designCheck` = DESIGN OK, `aa_timing.py` = TIMING OK), then build the batch.
+   - Prove one comp first with every gate below, then build the batch.
    - Run the hard still checks, and check motion, overlaps and text on the word. **No renders.**
 3. Keep the `.aep` lean: one small `.aep` per group, `AX.prune` superseded comps, and give a comp a new name when its length changes (Dynamic Link caches the old one).
    - `AX.close()` before every Premiere import, then `AA.importComps`, then `AA.offline()` = 0.
    - Place from V4 up, run the hard timeline checks, then `AA.saveAs` a new `_V` after each batch.
 4. End of Phase 4: `AA.snapshot` -> `aa_gates.py coverage "PROJ" --snapshot <tsv>` (10 % / 30 %) and `aa_gates.py weight "PROJ"`; fix what they flag.
 
-## Hard graphics checks (every batch; a fail is fixed before moving on)
-- **TIMING GATE, every comp, before anyone sees it (hard rule 25):** `AX.timingDump` + `aa_timing.py` = TIMING OK on the editor's LIVE timeline words. smoothCheck / textKeyCheck / designCheck never look at timing - a comp can pass all three and still be AI slop.
-- **Performance gate, in AE, every comp:** `AX.perfCheck(comp, {seqW, seqH})` = `PERF ok` or every HEAVY line fixed the zero-quality-change way (ground rule 22).
-- **ANIMATION QC gate, in AE, every comp (hard rule 26):** `AX.motionCheck(comp, {kind, noShadow})` = MOTION OK, then `AX.motionFrames(comp, "PROJ/_axis/qc/motion")` + `aa_motion_strip.py "PROJ"`, and look at every strip.
-- **Design gate, in AE, every comp:** `AX.designCheck(comp)` = DESIGN OK (ground rule 20), `AX.smoothCheck(comp)` = motion ok and `AX.textKeyCheck(comp)` = text ok (ground rule 15), then after the batch `AX.fingerprints(...)` + `aa_variety.py "PROJ" --built ...` = 0 issues (ground rule 16).
+## Hard graphics checks (every batch; a fail is fixed before anyone sees it)
+In AE, every comp:
+
+| Gate | Must say |
+|---|---|
+| `AX.designCheck(comp)`, `AX.textKeyCheck(comp)`, `AX.smoothCheck(comp)` | DESIGN OK, text ok, motion ok |
+| `AX.motionCheck(comp, {kind, noShadow})` + look at the strip (rule 26) | MOTION OK |
+| `AX.perfCheck(comp, {seqW, seqH})` (rule 22) | PERF ok |
+
+Then, with the timing dump (rule 25):
+
+| Gate | Must say |
+|---|---|
+| `aa_timing.py` | TIMING OK |
+| `python "S/aa_story_check.py" "PROJ" <snapshot.tsv> "PROJ/_axis/qc/timing_*.json" --stills "PROJ/_axis/qc/motion"` | STORY OK: builds up on his words, right order, stays until he is done, readable |
+| `python "S/aa_static_check.py" "PROJ" "PROJ/_axis/qc/timing_*.json" <snapshot.tsv> --stills "PROJ/_axis/qc/motion"` | STATIC SCENES OK |
+| `python "S/aa_textfit_check.py" "PROJ" "PROJ/_axis/qc/timing_*.json" <snapshot.tsv>` | TEXT FIT OK (AE point text never wraps: break lines with \n) |
+| `python "S/aa_logo_check.py" "PROJ" "PROJ/_axis/qc/timing_*.json" "PROJ/_axis/qc/motion"` | LOGO BALANCE OK (real logo files, same visible size) |
+| `aa_variety.py "PROJ" --built "PROJ/_axis/qc/fingerprints.json"` | 0 issues |
+
+Judged a hit by eye and it is fine: write why in `_axis/story_ok.json`, never just ignore it. All gates green does not mean good. Last question, by eye: does it still show the idea?
+
 - **Stills, before importing:** in AE, `AX.qcFrames(comp, "PROJ/_axis/qc/stills")` for each comp (keep the project open until the PNGs exist), then `aa_still_check.py "PROJ" "PROJ/_axis/qc/stills"`. It fails an empty first frame and overlays over the host's face (needs `faces.json`).
-- **Timeline, after placing:** `AA.snapCuts({frames: 15})`, then `AA.gfxCheck()`. Graphics do NOT have to start on a cut, but one that starts or ends a few frames off a cut (editor's example: an adjustment layer starting 3 frames after the cut into the next clip) reads as a cut error, so it goes exactly onto the cut. `AA.gfxCheck` fails every such NEAR-MISS CUT within 15 frames, on every track above V1 (graphics, adjustment layers, B-roll). `AA.gfxCheck` fails a video that opens on a graphic and any host flash under 10 frames between graphics. Read anything marked NEEDS A LOOK. Also run `AA.snapCuts` after `AA.follow`.
+- **Timeline, after placing:** `AA.snapCuts({frames: 15})`, then `AA.gfxCheck()`. `AA.gfxCheck` fails a start or end within 15 frames of a cut but not on it (every track above V1), a video that opens on a graphic, and a host flash under 10 frames between graphics. Read anything marked NEEDS A LOOK. Also run `AA.snapCuts` after `AA.follow`.
 
 ## Phase 5: SFX and final QC
 1. SFX:
@@ -357,6 +324,7 @@ Nothing goes into After Effects until the editor has approved these. **Gates fir
    - In AE, per .aep: `AX.prerenderInfo([<every comp on the timeline from this aep>], "PROJ/_axis/prerender_info_<aep>.json")` (save first). Close Premiere and AE (`AA.quit`, `AX.quit`).
    - `aa_prerender.py render "PROJ" "PROJ/_axis/prerender_info_*.json"` (one path per file; Premiere closed; full = ProRes 422 LT, overlay = ProRes 4444 alpha; long: run in the background) -> `aa_prerender.py jsx "PROJ"`.
    - Open Premiere, `$.evalFile("PROJ/_axis/prerender.jsx"); $.evalFile("S/aa_build.jsx"); AA.prerenderTracks()`, then `AA.prerenderCheck()` = TWIN TRACKS OK, `AA.save()`, `aa_prerender.py done "PROJ"`.
+   - **Look at the rendered movies, not only AE stills:** per movie, an 8 fps strip (ffmpeg `fps=8,scale=320:-1,tile=8x8`) and every frame of the first and last 0.5 s, next to `event_plan.md`. Fix, re-render that comp, look again. Claude sees frames, not playback: say so in the report, and list which movies were looked at.
    - `aa_gates.py weight "PROJ"` = 0 HEAVY. Tell the editor: "Graphics play from the pre-rendered tracks (V<n>+). The Dynamic Link copies are underneath, disabled - enable one and Edit Original to change it in AE, then ask me to re-render it."
 4. Final HANDOVER and a short report to the editor:
    - what was built, by sequence and track

@@ -1,9 +1,11 @@
 // Action Axis - After Effects project handling with NO dialogs (every modal box blocks full automation).
-// Run inside AE (AE MCP run-script, or BridgeTalk from Premiere). Wrap your own build code the same way:
+// Run inside AE: AA.ae(...) from Premiere, or a separate instance (AfterFX -m -r <path without spaces>). Not the AE MCP: it cannot set easing. Wrap your own build code the same way:
 //   $.evalFile("<skill>/scripts/aa_ae.jsx"); AX.run(function () { ...build comps...; });  AX.saveAs("<path>_V2.aep"); AX.close();
 // Rules: one AE project per graphics group, kept small; save + close before Premiere imports it (Dynamic Link);
 // never open a group .aep just to look at it (it knocks its Dynamic Link items offline); never render unless the editor asks.
 // DESIGN GATE (every comp, before save/import): AX.designCheck(comp) = AX.startCheck + AX.layoutCheck + AX.textKeyCheck; batch: AX.fingerprints -> aa_variety.py --built
+// AE crashes on "text" + e ("Object of type Error found where a Number, Array, or Property is needed"), which hides the real error. This makes it join as text.
+Error.prototype["+"] = function (o, rev) { var s = this.toString(); return rev ? String(o) + s : s + String(o); };
 var AX = {};
 AX.run = function (fn) {
     app.beginSuppressDialogs();
@@ -119,7 +121,7 @@ AX.textEvo = function (layer, o) {
     if (layer.parent) L.parent = layer.parent;
     L.startTime = layer.startTime; L.inPoint = layer.inPoint; L.outPoint = layer.outPoint;
     L.moveBefore(layer);
-    L.motionBlur = true;
+    L.motionBlur = false; // animation.md: motion blur off (AX.motionCheck fails it)
     var fx = L.property("ADBE Effect Parade").property("TextEvo");
     var byWhat = o.by || "words", nUnits = String(L.property("Source Text").value.text).replace(/^\s+|\s+$/g, "").split(/\s+/).length;
     L.property("ADBE Text Properties").property("ADBE Text Animators").property(1).property("ADBE Text Selectors").property(1)
@@ -134,7 +136,7 @@ AX.textEvo = function (layer, o) {
     var pick = cycle[(seen - 1 + h) % cycle.length], come = o.come === "right" || o.come === "down" ? o.come : pick[0], dist = Math.abs(o.dist !== undefined ? o.dist : pick[1]);
     fx.property(13).setValue(come === "right" ? dist : 0);
     fx.property(14).setValue(come === "down" ? dist : 0);
-    fx.property(3).setValue(1); // HARD RULE: words always left -> right in spoken order. dir 2-6 (right-left, centre out, edges in, random) made text "animate randomly" (Nelson, Bible); o.dir is ignored on purpose
+    fx.property(3).setValue(1); // HARD RULE: words always left -> right in spoken order. dir 2-6 (right-left, centre out, edges in, random) made text "animate randomly"; o.dir is ignored on purpose
     for (var nm in (o.set || {})) { var pr = fx.property(isNaN(nm) ? nm : Number(nm)); if (pr) pr.setValue(o.set[nm]); } // use the index from AX.textEvoParams: names like "Y" repeat
     var prog = AX._tevoProgress(fx), t0 = o.start !== undefined ? o.start : layer.inPoint, d = o.dur || 1.5; // owner 2026-12-10: 1.5 s reveal; 0.4 s and 1.0 s both read as too fast / AI slop
     var v0 = prog.numKeys ? prog.keyValue(1) : 0, v1 = prog.numKeys ? prog.keyValue(prog.numKeys) : 100;
@@ -228,7 +230,7 @@ AX.textKeyCheck = function (comp) {
         try { if (tfx.property(3).value !== 1) bad.push(T.name + " (TextEvo direction " + tfx.property(3).value + ": must be 1, left -> right; others look random)"); } catch (x2) {}
         var pg = AX._tevoProgress(tfx); if (!pg || pg.numKeys < 2) continue;
         var span = pg.keyTime(pg.numKeys) - pg.keyTime(1), o1 = pg.keyOutTemporalEase(1)[0].influence, iN = pg.keyInTemporalEase(pg.numKeys)[0].influence;
-        var tmin = 1.5; if (/\bfast\b/i.test(T.comment)) tmin = 1.0; if (/\bsnappy\b/i.test(T.comment)) tmin = 0.5; // no nested ?: (ExtendScript evaluates it wrongly) // tempo per motion-standard.md rule 4 // host speaks fast: layer comment "fast" allows 1.0 s (motion-standard.md rule 4)
+        var tmin = 1.5; if (/\bfast\b/i.test(T.comment)) tmin = 1.0; if (/\bsnappy\b/i.test(T.comment)) tmin = 0.5; // no nested ?: (ExtendScript evaluates it wrongly) // tempo per animation.md rule 4 // host speaks fast: layer comment "fast" allows 1.0 s (animation.md rule 4)
         if (span < tmin - comp.frameDuration / 2) bad.push(T.name + " (TextEvo " + span.toFixed(2) + " s, must be >= " + tmin + " s)");
         if (o1 > 1) bad.push(T.name + " (TextEvo first key out " + o1.toFixed(0) + " %, must be 0.1)");
         if (iN < 95) bad.push(T.name + " (TextEvo last key in " + iN.toFixed(0) + " %, must be 100)");
@@ -236,9 +238,10 @@ AX.textKeyCheck = function (comp) {
     return bad.length ? "TEXT RULE BROKEN in " + comp.name + ": " + bad.join(", ") : "text ok in " + comp.name;
 };
 // HARD RULE (owner 2026-12-10, "you place keyframes so close, that's why it doesn't look smooth"):
-// references/motion-standard.md: every move on a non-text layer (position, scale, rotation, size, trim, effect values...) spans >= 1.6 s
+// references/animation.md: every move on a non-text layer (position, scale, rotation, size, trim, effect values...) spans >= 1.6 s
 // (layer comment "fast" = host speaks fast: 1.0 s), exits (layer ends invisible) = 84 out then leave fast between the keys
-// that change value, and its graph is either the 84/84 S-curve or a full-speed whip (out <= 1) into a >= 75 % landing.
+// that change value, and its graph is a soft start (>= 25 %) or a full-speed whip (out <= 1) into a >= 70 % landing.
+// 2026-12-20 (editor: "not smooth, no motion"): moves from 1.0 s, 35/75 allowed, and no jump over 90 px per frame (84/84 over a long way jumps).
 // Opacity fades may be short. Hold keys and expressions are skipped. Returns "motion ok in ..." or the offenders.
 AX.smoothCheck = function (comp) {
     var bad = [];
@@ -255,19 +258,34 @@ AX.smoothCheck = function (comp) {
                 if (typeof v0 !== "number" && !(v0 instanceof Array)) break;
                 if (same(v0, v1) || p.keyOutInterpolationType(k) === KeyframeInterpolationType.HOLD) continue;
                 var dt = p.keyTime(k + 1) - p.keyTime(k), out = p.keyOutTemporalEase(k)[0].influence, inn = p.keyInTemporalEase(k + 1)[0].influence;
-                var where = L.name + " > " + p.name + " @" + p.keyTime(k).toFixed(2) + "s", snappy = /\bsnappy\b/i.test(L.comment), mmin = 1.6; if (/\bfast\b/i.test(L.comment)) mmin = 1.0; if (snappy) mmin = 0.17; // no nested ?:
+                var where = L.name + " > " + p.name + " @" + p.keyTime(k).toFixed(2) + "s", snappy = /\bsnappy\b/i.test(L.comment), mmin = 1.0; if (/\bfast\b/i.test(L.comment)) mmin = 1.0; if (snappy) mmin = 0.17; // no nested ?:
                 var op = L.property("ADBE Transform Group") ? L.property("ADBE Transform Group").property("ADBE Opacity") : null;
                 var exit = op && op.valueAtTime(p.keyTime(k + 1), false) <= 1 && op.valueAtTime(p.keyTime(k), false) > 1; // ends invisible = an exit
                 if (dt < mmin - comp.frameDuration / 2) bad.push(where + " move " + dt.toFixed(2) + " s (min " + mmin + ")");
                 if (snappy) { if (!/velocityAtTime/.test(p.expressionEnabled ? p.expression : "")) bad.push(where + " snappy move without the inertial settle expression"); if (inn < 75) bad.push(where + " landing " + inn.toFixed(0) + " % (min 75)"); continue; }
                 if (exit) { if (out < 75) bad.push(where + " exit start " + out.toFixed(0) + " % (84, then leave fast)"); continue; }
-                if (inn < 75) bad.push(where + " landing " + inn.toFixed(0) + " % (min 75)");
-                if (out > 1 && out < 75) bad.push(where + " start " + out.toFixed(0) + " % (84 soft or 0.1 whip)");
+                if (inn < 70) bad.push(where + " landing " + inn.toFixed(0) + " % (min 70)");
+                if (out > 1 && out < 25) bad.push(where + " start " + out.toFixed(0) + " % (35 soft or 0.1 whip)");
+                if (p.matchName === "ADBE Position") { var fdj = comp.frameDuration, jmp = 0, jt = 0, lim = 90 * comp.width / 1920;
+                    for (var tj = p.keyTime(k); tj < p.keyTime(k + 1) - fdj / 2; tj += fdj) { var ja = p.valueAtTime(tj, false), jb = p.valueAtTime(tj + fdj, false), jd = Math.sqrt((ja[0] - jb[0]) * (ja[0] - jb[0]) + (ja[1] - jb[1]) * (ja[1] - jb[1])); if (jd > jmp) { jmp = jd; jt = tj; } }
+                    if (jmp > lim) bad.push(where + " jumps " + Math.round(jmp) + " px in one frame at " + jt.toFixed(2) + " s (max " + Math.round(lim) + ": longer move or 35/75)"); }
             }
         }
     }
     for (var l = 1; l <= comp.numLayers; l++) { var L = comp.layer(l); if (L instanceof TextLayer) continue; walk(L, L); }
     return bad.length ? "MOTION RULE BROKEN in " + comp.name + ": " + bad.slice(0, 12).join(" | ") + (bad.length > 12 ? " | +" + (bad.length - 12) + " more" : "") : "motion ok in " + comp.name;
+};
+// Keeps a landed object a little alive (animation.md). o = {rot: degrees, x: px, y: px, period: s, seed: 0-1}. Expressions, no keys.
+AX.life = function (L, o) {
+    o = o || {}; var per = o.period || 4, s = o.seed || 0, tr = L.property("ADBE Transform Group");
+    function w(a) { return a + "*Math.sin((time/" + per + "+" + s + ")*2*Math.PI)"; }
+    if (o.rot) tr.property("ADBE Rotate Z").expression = "value+" + w(o.rot);
+    if (o.x || o.y) tr.property("ADBE Position").expression = "value+[" + w(o.x || 0) + "," + w(o.y || 0) + (L.threeDLayer ? ",0" : "") + "]";
+};
+// A push that swings and dies out, from time t (comp s). prop = rotation property (Rotate Z; Rotate X on a 3D layer = a hinge). deg = first swing.
+// Put the anchor point on the chain / hinge first. Replaces an AX.life on the same property: pass life = degrees to keep the sway.
+AX.swing = function (prop, t, deg, o) {
+    o = o || {}; prop.expression = "var u=time-" + t + ";value+" + (o.life || 0) + "*Math.sin(time/4*2*Math.PI)+(u<0?0:" + deg + "*Math.exp(-u*" + (o.decay || 1.4) + ")*Math.sin(u*" + (o.freq || 0.6) + "*2*Math.PI))";
 };
 // Template packs (references/template-catalog.md): import ONE comp from a pack .aep, keep only what it uses, return it.
 // aep = the catalogue's "aep" path (relative to the new-edit skill folder) or an absolute path; compName = its "comp".
@@ -975,7 +993,7 @@ AX.prerenderInfo = function (names, path) {
     var fo = new File(path); fo.parent.create(); fo.encoding = "UTF-8"; fo.open("w"); fo.write("[\n" + rows.join(",\n") + "\n]\n"); fo.close();
     return rows.length + " comps -> " + path + (miss.length ? " | missing: " + miss.join(", ") : "");
 };
-// ANIMATION QC (hard rule 26, owner 2026-12-18, references/animation-principles.md). Reads every keyframe, fails what the
+// ANIMATION QC (hard rule 26, owner 2026-12-18, references/animation.md). Reads every keyframe, fails what the
 // principles forbid. o = {kind: "full"|"overlay", noShadow: true (brand has no shadows), allowTravel: false}
 // Layer comment tags: "travel: <why>" = a move that IS the idea (connect / send / make room / swap); "focus" = the one camera move
 // that changes what we look at. Anything else that moves is drift.
@@ -1003,7 +1021,9 @@ AX.motionCheck = function (comp, o) {
         if (isText) {
             if (keyed(pos) || keyed(sc) || keyed(rot)) bad.push(L.name + ": TEXT MOVES (position/scale/rotation keys) - words appear in place and stay still");
             var ch = chain(L); for (var c = 0; c < ch.length; c++) { var pt = ch[c].property("ADBE Transform Group"), ft = tags(ch[c]);
-                if (!ft.focus && !ft.travel && (keyed(pt.property("ADBE Position")) || keyed(pt.property("ADBE Scale")))) { bad.push(L.name + ": TEXT RIDES A MOVING PARENT (" + ch[c].name + ")"); break; } }
+                var ppos = pt.property("ADBE Position"), psc = pt.property("ADBE Scale"), big = false; // a card may rise <= 24 px / settle <= 12 % with its text on it (animation.md)
+                try { big = (keyed(ppos) && !ppos.dimensionsSeparated && span(ppos) > 24) || (keyed(psc) && span(psc) > 12) || (ppos.dimensionsSeparated && (pt.property("ADBE Position_0").numKeys > 1 || pt.property("ADBE Position_1").numKeys > 1)); } catch (eB) { big = true; }
+                if (!ft.focus && !ft.travel && big) { bad.push(L.name + ": TEXT RIDES A MOVING PARENT (" + ch[c].name + ")"); break; } }
             if (o.kind === "overlay" && (keyed(pos) || keyed(sc))) bad.push(L.name + ": CAPTION MOVES - captions are dead still");
         }
         // drift: position travel without a reason

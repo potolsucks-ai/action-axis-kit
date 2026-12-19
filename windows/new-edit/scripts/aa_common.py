@@ -204,6 +204,24 @@ def transcript_words(project, path):
     return out, bool(T.get("aligned_ok"))
 
 
+def between_aligned(words):
+    """words = [start, end, text, prob, aligned?] in spoken order. Numbers and symbols cannot be aligned and keep Whisper's
+    time, which can land before the word in front of them: hold each one between its aligned neighbours. Used for the
+    graphics clock (cut_words), not for cutting."""
+    out = [list(w) for w in words]
+    for i, w in enumerate(out):
+        if w[4]:
+            continue
+        lo = next((out[k][1] for k in range(i - 1, -1, -1) if out[k][4]), None)
+        hi = next((out[k][0] for k in range(i + 1, len(out)) if out[k][4]), None)
+        if lo is not None:
+            w[0] = max(w[0], lo)
+        if hi is not None:
+            w[0], w[1] = min(w[0], hi), min(w[1], hi)
+        w[1] = max(w[1], w[0])
+    return out
+
+
 def env_db10(project, path):
     """10 ms RMS envelope in dBFS of a media file (cached 16 kHz audio)."""
     a = np.asarray(audio16(project, path)).astype(np.float32) / 32768.0

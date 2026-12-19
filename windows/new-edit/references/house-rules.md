@@ -7,7 +7,7 @@ These come from about 20 delivered client videos. A client kit's rules **overrid
 - Fillers (um, uh, erm), false starts, stutters and retakes come out. **The last good take wins.** If an earlier take is clearly better, keep that one and say so.
 - Production talk comes out: "let me start again", "is it recording", directions to the camera, "cut that".
 - Never cut mid-word. Each cut point sits in the quietest spot within a few frames of the word edge.
-- 2-cam:
+- 2+ cameras, one or several people: SKILL rule 3 and `aa_multicam.py` decide the angles. Only for the plain 2-cam plan (`aa_plan.py`):
   - V1 = cam 1 with every cut.
   - **V2 = cam 2 switched in on cuts** (enabled, whole sentences, about 30%). Direct-to-camera lines such as the CTA, link and subscribe stay on cam 1.
   - **V3 = cam 2 un-switched full copy**, same cuts, synced, **disabled**, as the editor's backup.
@@ -17,31 +17,21 @@ These come from about 20 delivered client videos. A client kit's rules **overrid
 - Sony and some other cameras write **drop-frame timecode**. Any re-encoded or relinked copy must keep drop-frame (`-timecode "HH:MM:SS;FF"`), or every in-point shifts.
 - Never touch the original media. Save every pass as a new `_V` number with Save As, and never overwrite.
 
-## Graphics (Phases 3–4)
-0. **Built as After Effects comps and brought in with Dynamic Link. Never rendered** (no aerender, AME, Premiere export or Python renders) unless the editor asks. Every animation follows the `ae-smooth-animation` skill: designed easing, never linear or default keys, motion blur on moves.
-1. A graphic starts **on the A-roll cut** where its footage clip begins, never mid-clip. Word reveals inside the comp still land on the spoken word.
-2. The most visuals go in the **first 3 minutes**. That is where retention is won. Overall, animation covers **40 % of the runtime: 10 % on the A-roll (cards, overlays) + 30 % full-screen** (`aa_gates.py coverage`, SKILL ground rule 24.4; a client guide can set other numbers).
-3. Animate only the **important lines**, plus the moments the speaker looks down (reading, writing, showing something). Do not animate every beat, and never on a fixed timer. Cutaways and B-roll come in on story cues.
-4. Visuals are **practical and literal**. Each one shows the thing being said: a chart, timeline, gauge, receipt, the real app UI, a phone. No mood cards, no "boxes and shapes", no random stock. Widgets stay small, about half the frame or less.
-5. When the speaker names a platform or tool (YouTube, Instagram, Stripe…), show its **real UI**, faithfully recreated, with the host's own footage inside it where that fits.
-6. Motion is smooth, with soft ease-in AND ease-out. Element moves take at least 1 s and camera moves at least 1.2 s. One move at a time, no wobble, and hold still after the last beat. Entrances start on the word, are short (~0.3 s), and are varied, never the same move every time.
-7. **No empty or static frames.** Something is visible from the first frame and something keeps moving. A full-screen scene cuts back to the host about 3 s after its last reveal.
-8. Text is minimal and animated **only with TextEvo 2** (`AX.sentence`): one layer per full sentence, revealed by words, Opacity 0, coming only from down or right, with the direction and distance varied per sentence. **Never** Scale or Position keyframes on text, and never letter-tracking or spread-in. Variety rules: `references/animation-ideas.md`.
-9. **No shadows** (unless the client brand asks for them). Use hairline borders instead. Text never overlaps other elements. The hierarchy is kicker > title > one subtitle line > visual.
-10. Never show the same words twice. If a headline repeats the caption, drop one of them.
-11. Captions, if any, are plain white: no shadow, stroke, box or colour highlight.
-12. **No zooms, punch-ins, crops or camera moves on the A-roll.** The editor does those. Add graphics only.
-
-## Hook (Phase 3)
-- The hook is the most important part of the video. It gets the highest effort and the most creative, highest-impact animation.
-- Pacing is fast and tight, with minimal text, and the visuals sit on the strongest words.
-- Pitch 2–3 concepts in a few lines, build the strongest one, then **stop for the editor's approval** before body animations.
+## Graphics
+What to show: `scene-ideas.md`. How it moves: `animation.md`. Alignment: `design-rules.md`. Only these house points are extra:
+1. A graphic may start anywhere on its word. Within ~15 frames of an A-roll cut it goes exactly on that cut.
+2. The best and most visuals go in the **first 3 minutes**. Coverage numbers: SKILL rule 24.4.
+3. Animate only the important lines and the moments he looks down. Never on a fixed timer.
+4. A platform or tool he names is shown as its real UI, with his own footage inside where it fits.
+5. No drop shadows on text, cards or panels unless the client asks. A real object standing on a surface may have its own soft contact shadow. Nothing on screen says the same words twice.
+6. Captions only when asked: plain white, no box.
+7. No zooms, punch-ins or crops on the A-roll. The editor does those.
 
 ## From client reviews (Frame.io, 2026-11-08: repeated across clients, so they hold for everyone)
 - Every word and sentence finishes. Never cut through a spoken number or name.
 - The host sits properly centred (unless the kit places them elsewhere), and the head never touches the top of the frame.
 - Check alignment and margins on every scene: centre what should be centred, keep consistent spacing, stay away from the frame edge.
-- Scenes start with everything in place: no white or grey lead-in, and elements meant to appear together do. A scene ends when it is done, with no empty tail.
+- A scene opens on its setting, never on an empty white or grey lead-in. Each item then arrives on its word. No empty tail.
 - Real proof beats generic visuals: real screenshots, real posts, real results, and each person's real profile picture.
 - Everything on screen must be true and consistent: right year, right direction of a number, right terms and spelling. Check it against what is being said.
 - Show a thing at the moment it is talked about and hold it long enough to read. Let an on-screen action finish before cutting away.
@@ -65,12 +55,3 @@ These come from about 20 delivered client videos. A client kit's rules **overrid
 ## A-roll cut (audio-accurate, patch 2026-11-06)
 - The transcript decides WHAT is cut; the audio decides WHERE (forced-aligned word edges + measured silence). Never cut on Whisper word times alone.
 - Tight but never clipped: about 0.12-0.16 s of air at a cut, no pause of 0.25 s or more left in, soft endings (s / t / th / f) keep their tail, and no kept word is ever lost. The pipeline fixes this itself; the editor never reviews cut points.
-
-## SMOOTH MOTION + TextEvo timing (owner hard rule for EVERY animation, 2026-12-10) — full spec `references/motion-standard.md`
-- Every move >= 1.6 s between value keys (growth / entrances 1.8–2.2 s). Graph 84/84, or out 0.1 whip into >= 84 % landing. Only opacity may be short.
-- TextEvo Strength >= 1.5 s, first key out 0.1, last key in 100, Opacity 0. Never pass `dur` < 1.5.
-- Host speaks fast: start on the word, overlap; a move may drop to 1.0 s only with layer comment `fast`.
-- Gate: `AX.smoothCheck(comp)` = motion ok, `AX.textKeyCheck(comp)` = text ok, on every comp.
-
-## SIMPLE PREMIUM (owner hard rule, 2026-12-14) — full spec `references/simple-premium.md`
-- Container + content in together; each text line sweeps in whole (<= 0.6 s) then holds; rows one at a time top to bottom; repeated items as one group; one accent per scene; no placeholder squiggles; still background; ~5 reveals per scene max.

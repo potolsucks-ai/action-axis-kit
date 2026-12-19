@@ -5,7 +5,7 @@ early after pauses). Use when the GPU is not available; aa_qa.py remains the pro
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from aa_common import work, load  # noqa
+from aa_common import between_aligned, transcript_words, work, load  # noqa
 
 project = sys.argv[1]
 W = work(project)
@@ -14,8 +14,7 @@ segs = cut["segments"]
 cache = {}
 def words_of(f):
     if f not in cache:
-        stem = os.path.splitext(os.path.basename(f))[0]
-        cache[f] = load(os.path.join(W, "transcripts", stem + ".json"))["words"]
+        cache[f] = between_aligned(transcript_words(project, f)[0])   # forced-aligned edges where they exist, not Whisper's drifting ones
     return cache[f]
 out, pos_f = [], 0
 seq0s = []
@@ -30,7 +29,7 @@ for f in {s["file"] for s in segs}:
         for i in idx:
             s = segs[i]; o = min(w[1], s["out"]) - max(w[0], s["in"])
             if o > bo: best, bo = i, o
-        if best is None or bo < 0.03: continue
+        if best is None or bo < min(0.03, (w[1] - w[0]) / 2): continue   # aligned 'I' / 'a' last 0.02 s: keep them
         s = segs[best]; st = max(w[0], s["in"]); en = min(w[1], s["out"])
         out.append([round(seq0s[best] + st - s["in"], 3), round(seq0s[best] + en - s["in"], 3), w[2].strip(), w[3]])
 out.sort(key=lambda w: w[0])

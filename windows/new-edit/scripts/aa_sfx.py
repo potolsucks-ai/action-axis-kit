@@ -41,7 +41,7 @@ def sound_for(c):
     txt = " ".join(str(c.get(k, "")) for k in ("device", "entrance", "visual", "idea", "kind")).lower()
     if "ui tick" in rule or "ui ticks only" in rule:
         return "tick", "a small soft user interface tick"
-    if re.search(r"(pen|marker|pencil)", rule) and "paper" in rule:
+    if re.search(r"\b(pen|marker|pencil)\b", rule) and "paper" in rule:
         return ("cap", "a marker cap click") if "cap" in rule and re.search(r"card|label|box|tag", txt) else ("pen", "a pen or marker writing on paper, soft")
     if "shopify" in rule and re.search(r"revenue|sale|\$|dashboard|order", txt):
         return "ding", "a short cash register sale notification ding"
